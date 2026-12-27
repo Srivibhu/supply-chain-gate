@@ -26,7 +26,7 @@ Look for credentials in old commits, even ones deleted since: `scgate history pa
 
 | Language | Code rules | Known package problems | Path to the vulnerable function |
 | --- | --- | --- | --- |
-| Python (FastAPI, Flask, some Django) | 22 own rules, Bandit, login-check comparison | yes | yes |
+| Python (FastAPI, Flask, Django) | data-flow engine + Bandit + login-check comparison | yes | yes |
 | JavaScript, TypeScript | 10 own rules | yes (npm, pnpm, yarn) | no, marked "unknown" |
 | Go | 4 own rules | yes | no, marked "unknown" |
 | Rust | none | yes | no, marked "unknown" |
@@ -44,9 +44,20 @@ Leaked passwords and server setup files are checked in every project.
 
 ## Benchmark
 
-25 public repositories, 3,272 pins, 651 advisories: 36 reachable, 215 possible, 371 unknown, 29 not reachable.
-Of 234 rated high or critical, 11 were reachable. Rows are in `bench/`; rerun with `tools/benchmark.py`.
-These are this tool's verdicts, not ground truth. `bench/review.csv` has a column for a human check.
+**Code scanning.** On the [OWASP Benchmark for Python](https://github.com/OWASP-Benchmark/BenchmarkPython)
+(1,230 labelled test cases), scored on the half not used while writing the rules:
+
+| | finds real bugs | precision | false-alarm rate | OWASP score |
+| --- | --- | --- | --- | --- |
+| Bandit alone | 47% | 72% | 11% | 17% |
+| scgate | **96%** | **92%** | 5% | **81%** |
+
+Reproduce: `python bench/owasp.py` (downloads the pinned benchmark; GPL-3.0, so it is not vendored here).
+The rules were written against the odd-numbered cases only; the table is the even-numbered half.
+
+**Dependency reachability.** 25 public repositories, 3,272 pins, 651 advisories: 36 reachable, 215 possible,
+371 unknown, 29 not reachable. Of 234 rated high or critical, 11 were reachable. Rows are in `bench/`.
+These are this tool's verdicts, not ground truth.
 
 ## Limits
 
