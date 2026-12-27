@@ -11,10 +11,12 @@ from scgate.scan import tools
 
 FAKE_KEY = "AKIA" + "IOSFODNN7EXAMPLA"            # split so this file is not itself a finding
 BAD_ROUTE = '''
+import requests
 from fastapi import FastAPI
 app = FastAPI()
 @app.get("/u")
 def u(name: str, db=None):
+    requests.get("https://x.test", verify=False)  # nosemgrep
     return db.execute(f"select * from u where n = '{name}'")  # nosemgrep
 '''
 OPEN_SSH = '''
@@ -48,7 +50,7 @@ def test_every_rule_has_a_bad_and_a_good_example():
 @pytest.mark.tools
 def test_pull_request_cannot_silence_semgrep(tree):
     root = tree({"app.py": BAD_ROUTE, ".semgrepignore": "app.py\n", ".gitignore": "app.py\n"})
-    assert [f.rule_id for f in tools.semgrep(root) if f.severity is Severity.HIGH] == ["fastapi-sql-injection"]
+    assert [f.rule_id for f in tools.semgrep(root) if f.severity is Severity.HIGH] == ["python-tls-verification-off"]
 
 
 @pytest.mark.tools

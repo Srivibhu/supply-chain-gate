@@ -73,6 +73,9 @@ def semgrep(root: Path, rules: Path | None = None) -> list[Finding]:
 
 
 BANDIT_NOISY = {"B324"}     # md5 and sha1 are mostly cache keys, so show them but don't block
+# These fire on every use of a function, safe or not. flow.py reports the uses a request can reach, so Bandit's version
+# stays as a note. (Python's own XML parsers ignore external entities by default.)
+BANDIT_NOTE = {"B102", "B307", *(f"B{n}" for n in range(313, 321))}
 
 
 def bandit(root: Path) -> list[Finding]:
@@ -87,6 +90,8 @@ def bandit(root: Path) -> list[Finding]:
         level, sure = r["issue_severity"], r["issue_confidence"] == "HIGH"
         sev = {"HIGH": Severity.HIGH if sure and r["test_id"] not in BANDIT_NOISY else Severity.MEDIUM,
                "MEDIUM": Severity.MEDIUM if sure else Severity.LOW}.get(level, Severity.INFO)
+        if r["test_id"] in BANDIT_NOTE:
+            sev = min(sev, Severity.LOW)
         path = r["filename"].removeprefix("./")
         found.append(Finding("bandit", f"{r['test_id']}-{r['test_name']}".replace("_", "-"), sev, r["issue_text"],
                              path, r["line_number"], _line(root, path, r["line_number"]),
