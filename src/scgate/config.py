@@ -38,6 +38,7 @@ class Config:
     only_new: bool = True
     exclude: list[str] = field(default_factory=lambda: [
         "tests/*", "*/tests/*", "test/*", "*/test/*", "test_*.py", "*/test_*.py", "docs/*", "examples/*",
+        "*.test.[jt]s*", "*.spec.[jt]s*", "*/__tests__/*", "*_test.go",
         ".venv/*", "*/.venv/*", "*/site-packages/*"])
     waivers: list[Waiver] = field(default_factory=list)
 

@@ -39,9 +39,9 @@ def test_semgrep_rule_pack():
 def test_every_rule_has_a_bad_and_a_good_example():
     import yaml
     for f in tools.rules_dir().rglob("*.yaml"):
-        text = f.with_suffix(".py").read_text()
+        text = next(p for p in f.parent.glob(f.stem + ".*") if p != f).read_text()
         for rule in yaml.safe_load(f.read_text())["rules"]:
-            assert f"# ruleid: {rule['id']}" in text and f"# ok: {rule['id']}" in text, rule["id"]
+            assert f" ruleid: {rule['id']}" in text and f" ok: {rule['id']}" in text, rule["id"]
             assert rule["metadata"]["cwe"].startswith("CWE-") and ":2025" in rule["metadata"]["owasp"]
 
 

@@ -57,3 +57,24 @@ LOGIN = 'def login():\n    return redirect(f"https://x.example/authorize?client_
 def test_oauth_state(tree):
     assert ids(tree({"a.py": LOGIN})) == [("oauth-login-without-state", "a.py")]
     assert ids(tree({"a.py": LOGIN.replace("=code", "=code&state={s}")})) == []
+
+
+FLASK = """
+from flask import Blueprint
+bp = Blueprint("notes", __name__, url_prefix="/notes")
+@bp.route("/<int:nid>")
+@login_required
+def show(nid): ...
+@bp.route("/<int:nid>/export")
+def export(nid): ...
+"""
+
+
+def test_flask(tree):
+    got = scan(tree({"a.py": FLASK}))
+    assert [(f.rule_id, f.line) for f in got] == [("inconsistent-auth", 7)]
+
+
+def test_flask_hook_that_checks_every_request(tree):
+    hook = "\n@bp.before_request\n@login_required\ndef check(): ...\n"
+    assert ids(tree({"a.py": FLASK + hook})) == []

@@ -137,20 +137,25 @@ class GhsaDB:
         self.root = root / "advisories" / "github-reviewed"
         if not self.root.is_dir():
             raise FileNotFoundError(f"GitHub advisory database not found at {root}")
-        self._index: dict[str, list[dict]] | None = None
+        self._index: dict[tuple[str, str], list[dict]] | None = None
 
     def lookup(self, name: str) -> list[Advisory]:
+        return [from_osv(d, name) for d in self.records("PyPI", name)]
+
+    def records(self, ecosystem: str, name: str) -> list[dict]:
         if self._index is None:
             self._index = {}
             for p in sorted(self.root.rglob("*.json")):
                 raw = p.read_bytes()
-                if b'"PyPI"' not in raw:
+                if not any(e in raw for e in (b'"PyPI"', b'"npm"', b'"Go"', b'"crates.io"')):
                     continue
                 d = json.loads(raw)
-                for pkg in {canonicalize_name(a["package"]["name"]) for a in d.get("affected", [])
-                            if a.get("package", {}).get("ecosystem") == "PyPI"}:
-                    self._index.setdefault(pkg, []).append(d)
-        return [from_osv(d, name) for d in self._index.get(name, [])]
+                d.pop("details", None)                         # long text, never shown
+                keys = {(a["package"]["ecosystem"], a["package"]["name"]) for a in d.get("affected", []) if a.get("package")}
+                for eco, pkg in keys:
+                    if eco in ("PyPI", "npm", "Go", "crates.io"):
+                        self._index.setdefault((eco, canonicalize_name(pkg) if eco == "PyPI" else pkg), []).append(d)
+        return self._index.get((ecosystem, name), [])
 
 
 class Combined:
@@ -161,6 +166,9 @@ class Combined:
 
     def lookup(self, name: str) -> list[Advisory]:
         return [a for db in self.dbs for a in db.lookup(name)]
+
+    def records(self, ecosystem: str, name: str) -> list[dict]:
+        return [r for db in self.dbs if hasattr(db, "records") for r in db.records(ecosystem, name)]
 
 
 def open_local(paths: list[Path]) -> Combined:
@@ -174,14 +182,17 @@ class OsvApi:
         self.open = opener
 
     def lookup(self, name: str) -> list[Advisory]:
+        return [from_osv(v, name) for v in self.records("PyPI", name)]
+
+    def records(self, ecosystem: str, name: str) -> list[dict]:
         out, token = [], None
         while True:
-            body = {"package": {"name": name, "ecosystem": "PyPI"}, **({"page_token": token} if token else {})}
+            body = {"package": {"name": name, "ecosystem": ecosystem}, **({"page_token": token} if token else {})}
             req = urllib.request.Request(self.URL, json.dumps(body).encode(),  # noqa: S310
                                          {"Content-Type": "application/json"})
             with self.open(req, timeout=20) as r:
                 data = json.loads(r.read())
-            out += [from_osv(v, name) for v in data.get("vulns", [])]
+            out += data.get("vulns", [])
             token = data.get("next_page_token")
             if not token:
                 return out

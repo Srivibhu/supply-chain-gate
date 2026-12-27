@@ -94,3 +94,52 @@ rules:
                 except: pass
                 ...
       - metavariable-regex: {metavariable: $F, regex: "(?i).*(auth|verify|permission|login|token).*"}
+
+  - id: login-shortcut-with-fixed-token
+    languages: [python]
+    severity: ERROR
+    message: "A fixed value written in the code is accepted as a login token, so anyone who knows it gets in."
+    metadata: {cwe: "CWE-798", owasp: "A07:2025 Authentication Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: |
+              if $T == "$V": ...
+          - pattern: |
+              if $T == "$V":
+                ...
+              else:
+                ...
+      - metavariable-regex: {metavariable: $T, regex: "(?i)^[\\w.]*(token|api_key|apikey|password|passwd)$"}
+      - metavariable-regex: {metavariable: $V, regex: ".{2,}"}
+      - pattern-not: |
+          if $T == "$V":
+            raise $E
+      - pattern-not: |
+          if $T == "$V":
+            raise $E
+          else:
+            ...
+
+  - id: signing-key-in-settings
+    languages: [python]
+    severity: WARNING
+    message: "The default signing key is in the code. Leave it empty and refuse to start until one is set."
+    metadata: {cwe: "CWE-1392", owasp: "A07:2025 Authentication Failures"}
+    patterns:
+      - pattern-inside: |
+          class $C(...): ...
+      - pattern-either:
+          - pattern: '$K: $T = "$V"'
+          - pattern: '$K = "$V"'
+      - metavariable-regex: {metavariable: $K, regex: "^(JWT_|TOKEN_|APP_)?(SECRET_KEY|SIGNING_KEY|JWT_SECRET)$"}
+      - metavariable-regex: {metavariable: $V, regex: ".{4,}"}
+
+  - id: fixed-password-for-new-user
+    languages: [python]
+    severity: WARNING
+    message: "An account is created or reset with a password written in the code. Generate one, or require it to be set."
+    metadata: {cwe: "CWE-1392", owasp: "A07:2025 Authentication Failures"}
+    patterns:
+      - pattern: $F(..., password="$V", ...)
+      - metavariable-regex: {metavariable: $F, regex: "(?i).*(user|hash|account).*"}
+      - metavariable-regex: {metavariable: $V, regex: ".{3,}"}

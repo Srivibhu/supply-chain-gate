@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import Config
+from .deps import ecosystems
 from .deps import scan as deps_scan
 from .deps.advisories import OsvApi, open_local
 from .deps.symbols import SymbolSource
@@ -27,7 +28,8 @@ def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = 
         db = open_local(advisory_db) if advisory_db else OsvApi()
         found, res.stats["deps"] = deps_scan.scan(root, db, SymbolSource(curated, cache / "symbols"),
                                                   cache / "wheels", cfg.excluded)
-        return found
+        more, res.stats["other_deps"] = ecosystems.scan(root, db.records)
+        return found + more
 
     jobs = {"semgrep": lambda: tools.semgrep(root), "bandit": lambda: tools.bandit(root),
             "authz": lambda: authz.scan(root, cfg.excluded), "secrets": lambda: tools.secrets(root),

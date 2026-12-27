@@ -74,3 +74,19 @@ def sql_ok_query_builder(user_id: int, name: str, db=None):
     q = select(User).where(User.name == name)
     # ok: fastapi-sql-injection
     return db.execute(q)
+
+import flask
+from flask import request
+
+@app.route("/j")
+def flask_sql_bad():
+    # ruleid: fastapi-sql-injection
+    db.execute("SELECT * FROM users WHERE name = '" + request.args.get("n") + "'")
+    # ok: fastapi-sql-injection
+    db.execute("SELECT * FROM users WHERE name = ?", (request.args.get("n"),))
+
+def django_view(request):
+    # ruleid: fastapi-sql-injection
+    cursor.execute(f"SELECT * FROM users WHERE name = '{request.GET['n']}'")
+    # ok: fastapi-sql-injection
+    cursor.execute("SELECT * FROM users WHERE name = %s", [request.GET["n"]])

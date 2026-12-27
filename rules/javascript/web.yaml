@@ -1,0 +1,166 @@
+rules:
+  - id: js-sql-injection
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Request data is built into a SQL string. Use placeholders and pass the values separately."
+    metadata: {cwe: "CWE-89", owasp: "A05:2025 Injection"}
+    pattern-sources: &request
+      - patterns:
+          - pattern-either:
+              - pattern: $REQ.query
+              - pattern: $REQ.body
+              - pattern: $REQ.params
+              - pattern: $REQ.headers
+              - pattern: $REQ.json()
+              - pattern: $REQ.formData()
+          - metavariable-regex: {metavariable: $REQ, regex: "^(req|request|ctx\\.request|c\\.req)$"}
+      - pattern: $URL.searchParams.get(...)
+    pattern-sanitizers: &numbers
+      - pattern: parseInt(...)
+      - pattern: Number(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.query($Q, ...)
+              - pattern: $DB.execute($Q, ...)
+              - pattern: $DB.raw($Q, ...)
+              - pattern: $DB.$queryRawUnsafe($Q, ...)
+              - pattern: $DB.$executeRawUnsafe($Q, ...)
+          - focus-metavariable: $Q
+          - pattern-either:
+              - pattern: "`...${$X}...`"
+              - pattern: $A + $B
+              - pattern: $NAME
+
+  - id: js-command-injection
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Request data reaches a shell. Use execFile or spawn with a list of arguments."
+    metadata: {cwe: "CWE-78", owasp: "A05:2025 Injection"}
+    pattern-sources: *request
+    pattern-sanitizers: *numbers
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: child_process.exec($C, ...)
+              - pattern: child_process.execSync($C, ...)
+              - pattern: exec($C, ...)
+              - pattern: execSync($C, ...)
+          - focus-metavariable: $C
+
+  - id: js-code-injection
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Request data is run as code. Never evaluate user input."
+    metadata: {cwe: "CWE-94", owasp: "A05:2025 Injection"}
+    pattern-sources: *request
+    pattern-sinks:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+
+  - id: js-html-injection
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Request data is sent back as HTML. Escape it, or send JSON."
+    metadata: {cwe: "CWE-79", owasp: "A05:2025 Injection"}
+    pattern-sources: *request
+    pattern-sanitizers:
+      - pattern: parseInt(...)
+      - pattern: escapeHtml(...)
+      - pattern: DOMPurify.sanitize(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.send($H)
+              - pattern: $RES.write($H)
+          - metavariable-regex: {metavariable: $RES, regex: "^(res|response|reply)$"}
+          - focus-metavariable: $H
+          - pattern-either:
+              - pattern: "`...${$X}...`"
+              - pattern: $A + $B
+
+  - id: js-path-traversal
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Request data chooses a file path. Resolve it and check it stays inside one folder."
+    metadata: {cwe: "CWE-22", owasp: "A01:2025 Broken Access Control"}
+    pattern-sources: *request
+    pattern-sanitizers:
+      - pattern: parseInt(...)
+      - pattern: path.basename(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: fs.$F($P, ...)
+              - pattern: fs.promises.$F($P, ...)
+              - pattern: $RES.sendFile($P)
+              - pattern: $RES.download($P, ...)
+          - focus-metavariable: $P
+
+  - id: js-ssrf
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Request data chooses the address this server calls. Allow only known hosts."
+    metadata: {cwe: "CWE-918", owasp: "A01:2025 Broken Access Control"}
+    pattern-sources: *request
+    pattern-sanitizers:
+      - pattern: parseInt(...)
+      - pattern: encodeURIComponent(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: fetch($U, ...)
+              - pattern: axios.$M($U, ...)
+              - pattern: axios($U, ...)
+          - focus-metavariable: $U
+          # a fixed host at the start is fine: `https://api.example.com/...${x}`
+          - metavariable-regex: {metavariable: $U, regex: "^(?![`'\"]https?://[^$`'\"/]+/)"}
+
+  - id: js-open-redirect
+    mode: taint
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Request data chooses the redirect target. Redirect only to known paths."
+    metadata: {cwe: "CWE-601", owasp: "A01:2025 Broken Access Control"}
+    pattern-sources: *request
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: res.redirect($U)
+              - pattern: NextResponse.redirect($U, ...)
+          - focus-metavariable: $U
+
+  - id: js-known-default-signing-key
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "If this variable is unset the app runs with a key anyone can read here. Refuse to start instead."
+    metadata: {cwe: "CWE-1392", owasp: "A07:2025 Authentication Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: process.env.$NAME || "$DEFAULT"
+          - pattern: process.env.$NAME ?? "$DEFAULT"
+      - metavariable-regex: {metavariable: $NAME, regex: "(?i).*(jwt|secret|signing)_?(key|secret)?$"}
+      - metavariable-regex: {metavariable: $DEFAULT, regex: ".{4,}"}
+
+  - id: js-hardcoded-jwt-secret
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "The signing key is in the source. Anyone who can read the code can mint tokens."
+    metadata: {cwe: "CWE-798", owasp: "A07:2025 Authentication Failures"}
+    pattern: jwt.sign($P, "...", ...)
+
+  - id: js-tls-verification-off
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "TLS verification is off, so anyone on the network can read or change this traffic."
+    metadata: {cwe: "CWE-295", owasp: "A04:2025 Cryptographic Failures"}
+    pattern-either:
+      - pattern: |
+          ({..., rejectUnauthorized: false, ...})
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"

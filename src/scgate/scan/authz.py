@@ -1,6 +1,6 @@
 """Checks that need to compare functions with each other, which a single-pattern rule can't do.
 
-inconsistent-auth: a FastAPI route on /things/{id} has no login check, while another route on the same resource does.
+inconsistent-auth: a FastAPI or Flask route on /things/{id} has no login check, but another route on that resource does.
 oauth-login-without-state: a function builds an OAuth authorization-code URL and never mentions `state`.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from ..models import Finding, Severity
 
-METHODS = {"get", "post", "put", "patch", "delete"}
+METHODS = {"get", "post", "put", "patch", "delete", "route"}
 AUTH = re.compile(r"(?i)user|auth|token|admin|permission|principal|login|credential|api_?key|require_|scope")
 FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
 
@@ -32,7 +32,7 @@ class Route:
     @property
     def resource(self) -> str:
         """'/api/sessions/{id}/events' -> '/api/sessions/'. A bare '/{id}' is only comparable within its own file."""
-        head = self.path.split("{")[0]
+        head = re.split(r"[{<]", self.path)[0]
         return head if head.strip("/") else f"{self.file}:{head}"
 
 
@@ -88,8 +88,18 @@ def _routes(rel: str, tree: ast.Module, lines: list[str]) -> list[Route]:
     routers: dict[str, tuple[str, bool]] = {}
     for st in ast.walk(tree):
         if isinstance(st, ast.Assign) and isinstance(st.value, ast.Call) and isinstance(st.targets[0], ast.Name):
-            if getattr(st.value.func, "id", getattr(st.value.func, "attr", "")) in ("APIRouter", "FastAPI"):
+            kind = getattr(st.value.func, "id", getattr(st.value.func, "attr", ""))
+            if kind in ("Flask", "Blueprint"):
+                routers[st.targets[0].id] = (_text(_kw(st.value, "url_prefix")), False)
+            if kind in ("APIRouter", "FastAPI"):
                 routers[st.targets[0].id] = (_text(_kw(st.value, "prefix")), _guards(_kw(st.value, "dependencies")))
+    for fn in ast.walk(tree):                                  # a Flask hook that checks every request
+        if isinstance(fn, FUNC):
+            hooks = [d for d in fn.decorator_list if getattr(d, "attr", "") == "before_request"]
+            if hooks and (len(fn.decorator_list) > 1 or AUTH.search(ast.unparse(fn))):
+                for d in hooks:
+                    name = ast.unparse(d.value)
+                    routers[name] = (routers.get(name, ("", False))[0], True)
     out = []
     for fn in ast.walk(tree):
         if not isinstance(fn, FUNC):
@@ -104,7 +114,8 @@ def _routes(rel: str, tree: ast.Module, lines: list[str]) -> list[Route]:
             safe = (all_guarded or _guards(_kw(d, "dependencies")) or _protected(fn)
                     or any(AUTH.search(ast.unparse(x)) for x in others if getattr(getattr(x, "func", x), "attr", "")
                            not in METHODS))
-            out.append(Route(rel, d.lineno, d.func.attr.upper(), path, safe, lines[d.lineno - 1].strip()[:200]))
+            method = "ANY" if d.func.attr == "route" else d.func.attr.upper()
+            out.append(Route(rel, d.lineno, method, path, safe, lines[d.lineno - 1].strip()[:200]))
     return out
 
 
@@ -115,7 +126,7 @@ def scan(root: Path, excluded: Callable[[str], bool] = lambda p: False) -> list[
     global_auth = False
     for rel, source, tree in _modules(root, excluded):
         lines = source.split("\n")
-        if "fastapi" in source:
+        if "fastapi" in source or "flask" in source:
             routes += _routes(rel, tree, lines)
             origin = {a.asname or a.name: (n.module or "").split(".")[-1] or a.name for n in ast.walk(tree)
                       if isinstance(n, ast.ImportFrom) for a in n.names}
@@ -145,7 +156,7 @@ def scan(root: Path, excluded: Callable[[str], bool] = lambda p: False) -> list[
     groups: dict[str, list[Route]] = defaultdict(list)
     for r in routes:
         r.guarded = r.guarded or Path(r.file).stem in guarded_modules
-        if "{" in r.path:
+        if re.search(r"[{<]", r.path):
             groups[r.resource].append(r)
     for group in groups.values():
         peer = next((r for r in group if r.guarded), None)

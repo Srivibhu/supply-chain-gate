@@ -1,0 +1,68 @@
+rules:
+  - id: go-sql-injection
+    mode: taint
+    languages: [go]
+    severity: ERROR
+    message: "Request data is built into a SQL string. Use placeholders and pass the values separately."
+    metadata: {cwe: "CWE-89", owasp: "A05:2025 Injection"}
+    pattern-sources: &request
+      - pattern: $R.FormValue(...)
+      - pattern: $R.URL.Query()
+      - pattern: $R.PathValue(...)
+      - pattern: mux.Vars(...)
+      - pattern: chi.URLParam(...)
+      - patterns:
+          - pattern-either:
+              - pattern: $C.Query($K)
+              - pattern: $C.Param($K)
+          - pattern-inside: |
+              func $F(..., $C $T, ...) { ... }
+          - metavariable-regex: {metavariable: $T, regex: ".*(gin|echo|fiber)\\..*"}
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.Query($Q, ...)
+              - pattern: $DB.QueryRow($Q, ...)
+              - pattern: $DB.Exec($Q, ...)
+              - pattern: $DB.QueryContext($CTX, $Q, ...)
+              - pattern: $DB.ExecContext($CTX, $Q, ...)
+          - focus-metavariable: $Q
+
+  - id: go-command-injection
+    mode: taint
+    languages: [go]
+    severity: ERROR
+    message: "Request data reaches a shell. Call the program directly with separate arguments."
+    metadata: {cwe: "CWE-78", owasp: "A05:2025 Injection"}
+    pattern-sources: *request
+    pattern-sinks:
+      - patterns:
+          - pattern: exec.Command("$SH", "-c", $C)
+          - metavariable-regex: {metavariable: $SH, regex: "(.*/)?(sh|bash)$"}
+          - focus-metavariable: $C
+
+  - id: go-path-traversal
+    mode: taint
+    languages: [go]
+    severity: ERROR
+    message: "Request data chooses a file path. Use os.Root, or check the result stays inside one folder."
+    metadata: {cwe: "CWE-22", owasp: "A01:2025 Broken Access Control"}
+    pattern-sources: *request
+    pattern-sanitizers:
+      - pattern: filepath.Base(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: os.Open($P)
+              - pattern: os.ReadFile($P)
+              - pattern: os.Remove($P)
+              - pattern: http.ServeFile($W, $R, $P)
+          - focus-metavariable: $P
+
+  - id: go-tls-verification-off
+    languages: [go]
+    severity: ERROR
+    message: "TLS verification is off, so anyone on the network can read or change this traffic."
+    metadata: {cwe: "CWE-295", owasp: "A04:2025 Cryptographic Failures"}
+    pattern: |
+      tls.Config{..., InsecureSkipVerify: true, ...}

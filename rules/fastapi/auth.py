@@ -69,3 +69,26 @@ C = os.environ.get("JWT_SECRET", "")
 D = os.environ.get("JWT_ALGORITHM", "HS256")
 # ok: known-default-signing-key
 E = os.environ["JWT_SECRET"]
+
+def check(token, users):
+    # ruleid: login-shortcut-with-fixed-token
+    if token == "letmein":
+        return users[0]
+    # ok: login-shortcut-with-fixed-token
+    if token == "":
+        return None
+    # ok: login-shortcut-with-fixed-token
+    if token == "undefined":
+        raise ValueError("no token")
+
+class Settings(BaseSettings):
+    # ruleid: signing-key-in-settings
+    SECRET_KEY: str = "not-a-real-key"
+    # ok: signing-key-in-settings
+    JWT_SECRET: str = ""
+
+def seed(pw):
+    # ruleid: fixed-password-for-new-user
+    create_user(UserCreate(username="admin", password="hunter22"))
+    # ok: fixed-password-for-new-user
+    create_user(username="admin", password=pw)
