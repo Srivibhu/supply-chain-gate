@@ -50,7 +50,7 @@ p{margin:0}
 .group span:last-child{margin-left:auto;font-weight:400;color:var(--dim)}
 .group::before{content:"";flex:none;border:4px solid transparent;border-left-color:var(--dim);transform:translateX(2px)}
 .group[aria-expanded=true]::before{transform:rotate(90deg) translateX(2px)}
-.row{display:grid;grid-template-columns:16px 66px 1fr auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--soft);cursor:pointer}
+.row{display:grid;grid-template-columns:16px 66px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--soft);cursor:pointer}
 .row:hover{background:var(--panel)}
 .row.on{background:var(--pick)}
 .row input{margin:0;align-self:center;accent-color:var(--link)}
@@ -124,6 +124,6 @@ p{margin:0}
   .top{grid-template-columns:1fr;gap:4px}#verdict{order:-1;padding:0}
   .work,.work.filters{display:block}.list{border:0}.work>*{overflow:visible}
   .detail{border-top:2px solid var(--rule)}.pair{grid-template-columns:1fr}.tabs button{padding:8px 9px}
-  .row .side{white-space:normal;max-width:90px}}
+  .row .side{white-space:normal;max-width:76px}}
 @media print{.work{display:block}.work>*{overflow:visible}#filters,.bar{display:none}}
 @media (max-width:760px){.detail{overflow:hidden!important;padding:16px 14px 40px}.triage input{min-width:0;flex-basis:100%}.pair>*{min-width:0}.trail li{padding-left:18px}}
