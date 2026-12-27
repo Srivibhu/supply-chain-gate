@@ -34,6 +34,7 @@ FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
 DOTTED = re.compile(r"[A-Za-z_]\w*(\.[A-Za-z_]\w*)+(:[A-Za-z_]\w*)?")
 # Programs that run the app rather than being imported by it. If one is installed, all of it is an entry point.
 RUNNERS = ("uvicorn", "gunicorn", "hypercorn", "daphne", "waitress", "celery", "rq", "granian")
+MAX_SOURCE = 100_000_000   # bytes of source kept parsed; 40 MB took about 1.4 GB of memory
 MAX_NODES = 400_000   # beyond this the graph is cut short and nothing is called unreachable
 EXTERNAL = object()   # a value known to be a builtin: its methods are not ours
 
@@ -71,6 +72,8 @@ class SourceIndex:
         self.exclude = exclude
         self._cache: dict[str, Module | None] = {}
         self.parse_errors: list[str] = []
+        self.parsed_bytes = 0
+        self.skipped: list[str] = []       # modules left out because of MAX_SOURCE
         self._exports: dict = {}
         self._mros: dict = {}
         self._where: dict = {}
@@ -119,6 +122,11 @@ class SourceIndex:
 
     def _parse(self, name: str, path: Path, is_pkg: bool) -> Module | None:
         try:
+            size = path.stat().st_size
+            if self.parsed_bytes + size > MAX_SOURCE:
+                self.skipped.append(name)
+                return None
+            self.parsed_bytes += size
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")                # bad escapes in other people's code
                 tree = ast.parse(path.read_bytes())
@@ -354,6 +362,8 @@ class Builder:
                 self.visit(node)
             except RecursionError:
                 self.g.incomplete.append(node)
+        if self.ix.skipped:
+            self.g.incomplete.append(f"{len(self.ix.skipped)} modules (project too large)")
         return self.g
 
     def once(self, key, make) -> list:

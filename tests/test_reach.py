@@ -188,6 +188,13 @@ def test_fix_that_touched_c_code_is_never_called_safe(judge):
     assert judge("import lib\nlib.bad()", {**BAD, "(native code)": ["src/enc.c"]}).reach is Reach.REACHABLE
 
 
+def test_source_budget_is_never_called_safe(tree, monkeypatch):
+    """Real case: two large projects ran out of memory while their dependencies were parsed."""
+    monkeypatch.setattr("scgate.reach.callgraph.MAX_SOURCE", 400)
+    e = Engine(SourceIndex(tree({"app.py": "import lib\n"}, "app"), tree(LIB, "site")))
+    assert e.ix.skipped and e.judge({"lib/registry.py": ["lookup"]}, "t").reach is Reach.UNKNOWN
+
+
 def test_trace_names_each_step_with_a_location(judge):
     v = judge("import lib\ndef handler():\n    lib.wrapper()", BAD)
     assert v.trace == ["app:handler -> lib.core:wrapper  [app.py:3]", "lib.core:wrapper -> lib.core:bad  [lib/core.py:4]"]
