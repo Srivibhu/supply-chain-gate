@@ -9,7 +9,7 @@ from .deps import scan as deps_scan
 from .deps.advisories import OsvApi, open_local
 from .deps.symbols import SymbolSource
 from .models import Finding, number_occurrences
-from .scan import tools
+from .scan import authz, tools
 
 
 @dataclass
@@ -29,7 +29,8 @@ def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = 
                                                   cache / "wheels", cfg.excluded)
         return found
 
-    jobs = {"semgrep": lambda: tools.semgrep(root), "secrets": lambda: tools.secrets(root),
+    jobs = {"semgrep": lambda: tools.semgrep(root), "bandit": lambda: tools.bandit(root),
+            "authz": lambda: authz.scan(root, cfg.excluded), "secrets": lambda: tools.secrets(root),
             "iac": lambda: tools.iac(root), "deps": deps}
     for name in cfg.scanners:
         try:
@@ -39,5 +40,7 @@ def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = 
             continue
         # secrets are never excluded: a key in tests/ is still a leaked key
         res.findings += [f for f in got if name in ("secrets", "deps") or not cfg.excluded(f.path)]
+    ours = {(f.path, f.line) for f in res.findings if f.scanner == "semgrep"}      # say each problem once
+    res.findings = [f for f in res.findings if f.scanner != "bandit" or (f.path, f.line) not in ours]
     number_occurrences(res.findings)
     return res

@@ -81,6 +81,21 @@ def test_tests_are_excluded_except_for_secrets(tree):
     assert {f.scanner for f in res.findings} == {"secrets"}
 
 
+@pytest.mark.tools
+def test_bandit_blocks_only_when_sure_and_cannot_be_silenced(tree):
+    root = tree({"a.py": "import subprocess, hashlib\ndef f(x):\n    subprocess.run(x, shell=True)  # nosec\n    hashlib.md5(x)\n",
+                 ".bandit": "[bandit]\nskips: B602,B324\n"})
+    got = {f.rule_id[:4]: f.severity for f in tools.bandit(root)}
+    assert got["B602"] is Severity.HIGH and got["B324"] is Severity.MEDIUM
+
+
+@pytest.mark.tools
+def test_same_line_is_reported_once(tree):
+    root = tree({"a.py": "import pickle\ndef f(x):\n    return pickle.loads(x)\n"})
+    got = scan(root, Config(scanners=["semgrep", "bandit"]), root / ".c").findings
+    assert [f.scanner for f in got if f.line == 3] == ["semgrep"]
+
+
 def test_missing_tool_is_an_error_not_a_pass(tree, monkeypatch):
     monkeypatch.setenv("PATH", "")
     res = scan(tree({"a.py": "x=1"}), Config(scanners=["semgrep", "secrets"]), tree({}, "c"))
@@ -119,3 +134,14 @@ def test_zap_report(tmp_path):
         {"pluginid": "10049", "alert": "Cacheable", "riskcode": "0", "instances": []}]}]}))
     got = tools.zap(p)
     assert [(f.rule_id, f.severity) for f in got] == [("zap-40018", Severity.HIGH), ("zap-10049", Severity.INFO)]
+
+
+@pytest.mark.tools
+def test_entropy_noise_in_fixtures_is_dropped_but_real_keys_stay(tree):
+    """A high-entropy hash in third_party/ or tests/ is noise; a real key there is still a leak."""
+    root = tree({"third_party/gtest/VERSION": "a" + "0123456789abcdef" * 3 + "\n",
+                 "tests/vectors_test.go": 'want := "' + "deadbeef" * 8 + '"\n',
+                 "tests/conf_test.py": f'AWS = "{FAKE_KEY}"\n'})
+    got = tools.secrets(root)
+    assert not any(f.rule_id.endswith("high-entropy-string") for f in got)
+    assert any(f.rule_id == "aws-access-key" for f in got)

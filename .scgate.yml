@@ -1,5 +1,5 @@
 # Read from the base branch only. Unknown keys are errors.
-scanners: [semgrep, secrets, iac, deps]
+scanners: [semgrep, bandit, authz, secrets, iac, deps]
 block_severity: high
 block_reach: [reachable]        # add possible and unknown for strict mode
 only_new: true

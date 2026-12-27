@@ -72,6 +72,35 @@ def semgrep(root: Path, rules: Path | None = None) -> list[Finding]:
     return found
 
 
+BANDIT_NOISY = {"B324"}     # md5 and sha1 are mostly cache keys, so show them but don't block
+
+
+def bandit(root: Path) -> list[Finding]:
+    """Bandit's own checks (Apache-2.0), run as a tool. Blocks only when it is both severe and sure."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ini = Path(tmp) / "none.ini"                 # an explicit file stops a repo's .bandit from loading
+        ini.write_text("[bandit]\n")
+        out = _run(["bandit", "-r", ".", "-f", "json", "-q", "--ignore-nosec", "--ini", str(ini), "-x", "./.git"],
+                   root, (0, 1))
+    found = []
+    for r in _json(out, "bandit")["results"]:
+        level, sure = r["issue_severity"], r["issue_confidence"] == "HIGH"
+        sev = {"HIGH": Severity.HIGH if sure and r["test_id"] not in BANDIT_NOISY else Severity.MEDIUM,
+               "MEDIUM": Severity.MEDIUM if sure else Severity.LOW}.get(level, Severity.INFO)
+        path = r["filename"].removeprefix("./")
+        found.append(Finding("bandit", f"{r['test_id']}-{r['test_name']}".replace("_", "-"), sev, r["issue_text"],
+                             path, r["line_number"], _line(root, path, r["line_number"]),
+                             extra={"cwe": f"CWE-{r['issue_cwe']['id']}" if r.get("issue_cwe") else ""}))
+    return found
+
+
+# detect-secrets' entropy detectors fire on test vectors and vendored hashes. Keep keyword and
+# known-format secrets everywhere; drop only the two entropy rules in test or third-party paths.
+ENTROPY_RULES = {"hex-high-entropy-string", "base64-high-entropy-string"}
+NOISE_PATH = re.compile(r"(^|/)(tests?|testdata|fixtures?|seeds|third_party|vendor|node_modules|__snapshots__)/"
+                        r"|(^|/)(test_[^/]*|[^/]*_test)\.\w+$")
+
+
 def secrets(root: Path) -> list[Finding]:
     out = _run(["detect-secrets", "scan", "--all-files", "--no-verify",
                 "--disable-filter", "detect_secrets.filters.allowlist.is_line_allowlisted", "--exclude-files",
@@ -81,8 +110,11 @@ def secrets(root: Path) -> list[Finding]:
     for path, hits in data["results"].items():
         for h in hits:
             strong = h["type"] not in ("Base64 High Entropy String", "Hex High Entropy String", "Secret Keyword")
+            rid = h["type"].lower().replace(" ", "-")
+            if rid in ENTROPY_RULES and NOISE_PATH.search(path.removeprefix("./")):
+                continue
             found.append(Finding(
-                "secrets", h["type"].lower().replace(" ", "-"), Severity.CRITICAL if strong else Severity.MEDIUM,
+                "secrets", rid, Severity.CRITICAL if strong else Severity.MEDIUM,
                 f"{h['type']} committed to the repository. Revoke it: deleting the line leaves it in history.",
                 path.removeprefix("./"), h["line_number"],
                 "sha256:" + hashlib.sha256(h["hashed_secret"].encode()).hexdigest()[:16]))   # never the value

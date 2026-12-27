@@ -17,6 +17,18 @@ rules:
     metadata: {cwe: "CWE-798", owasp: "A07:2025 Authentication Failures"}
     pattern: jwt.encode($P, "...", ...)
 
+  - id: known-default-signing-key
+    languages: [python]
+    severity: WARNING
+    message: "If this variable is unset the app runs with a key anyone can read here. Refuse to start instead."
+    metadata: {cwe: "CWE-1392", owasp: "A07:2025 Authentication Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: os.environ.get("$NAME", "$DEFAULT")
+          - pattern: os.getenv("$NAME", "$DEFAULT")
+      - metavariable-regex: {metavariable: $NAME, regex: "(?i).*(jwt|secret|signing)_?(key|secret)?$"}
+      - metavariable-regex: {metavariable: $DEFAULT, regex: ".{4,}"}
+
   - id: fastapi-write-route-without-auth
     languages: [python]
     severity: INFO

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Pull-request gate: SAST, secrets, IaC, and dependency advisories filtered by reachability"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-dependencies = ["packaging>=23", "PyYAML>=6"]
+dependencies = ["bandit>=1.8", "packaging>=23", "PyYAML>=6"]
 
 [project.optional-dependencies]
 app = ["fastapi>=0.115", "httpx>=0.27", "PyJWT[crypto]>=2.8", "uvicorn>=0.30"]

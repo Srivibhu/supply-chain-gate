@@ -58,3 +58,14 @@ def verify_user2(tok):
         return jwt.decode(tok, "k", algorithms=["HS256"])
     except Exception:
         return None
+
+# ruleid: known-default-signing-key
+A = os.environ.get("JWT_SECRET", "dev-secret-change-in-production")
+# ruleid: known-default-signing-key
+B = os.getenv("FLASK_SECRET_KEY", "dev-secret")
+# ok: known-default-signing-key
+C = os.environ.get("JWT_SECRET", "")
+# ok: known-default-signing-key
+D = os.environ.get("JWT_ALGORITHM", "HS256")
+# ok: known-default-signing-key
+E = os.environ["JWT_SECRET"]

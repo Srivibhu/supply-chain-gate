@@ -10,7 +10,7 @@ import yaml
 
 from .models import Severity
 
-SCANNERS = ("semgrep", "secrets", "iac", "deps")
+SCANNERS = ("semgrep", "bandit", "authz", "secrets", "iac", "deps")
 VERDICTS = ("reachable", "possible", "unknown", "not_reachable")
 
 
