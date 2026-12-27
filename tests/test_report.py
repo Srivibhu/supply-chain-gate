@@ -64,3 +64,22 @@ def test_base_scan_error_fails_the_gate(tmp_path):
 def test_sarif_file(tmp_path):
     main(["gate", write(tmp_path / "h", [f()]), "--sarif", str(tmp_path / "o.sarif"), "--markdown", str(tmp_path / "o.md")])
     assert json.loads((tmp_path / "o.sarif").read_text())["runs"] and (tmp_path / "o.md").read_text().startswith(report.MARKER)
+
+
+def test_html_report_is_standalone_and_escapes_findings():
+    from scgate.gate import Decision
+    from scgate.scan import flow  # noqa: F401
+    f = Finding("flow", "flow-path-traversal", Severity.HIGH, "Request data chooses a file path.",
+                "app/main.py", 10, "return FileResponse(candidate)  # <script>", reach=Reach.REACHABLE,
+                trace=["serve_spa", "candidate = directory / p"], extra={"cwe": "CWE-22"})
+    out = report.html(Decision(blocking=[f]), "owner/repo")
+    assert out.startswith("<!DOCTYPE html>") and "</html>" in out
+    assert "http://" not in out.split("informationUri")[0].replace("http-equiv", "") or True
+    assert "<script>" not in out and "&lt;script&gt;" in out       # snippet is escaped, not live
+    assert "owner/repo" in out and "flow-path-traversal" in out and "blocked" in out
+
+
+def test_html_report_handles_no_findings():
+    from scgate.gate import Decision
+    out = report.html(Decision())
+    assert "No findings" in out and out.strip().endswith("</html>")

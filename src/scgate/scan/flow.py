@@ -220,6 +220,7 @@ class Module:
     names: dict[str, str] = field(default_factory=dict)        # imported name -> dotted path
     funcs: dict[str, ast.AST] = field(default_factory=dict)
     classes: dict[str, ast.ClassDef] = field(default_factory=dict)
+    all_funcs: list = field(default_factory=list)              # methods and nested functions too
     roots: set[str] = field(default_factory=set)               # top-level packages imported anywhere
 
 
@@ -265,7 +266,9 @@ class Project:
                 elif isinstance(n, ast.ClassDef):
                     m.classes[n.name] = n
             allnames: dict[str, str] = {}
-            _imports(ast.walk(tree), name, rel.endswith("__init__.py"), allnames)
+            nodes = list(ast.walk(tree))
+            m.all_funcs = [n for n in nodes if isinstance(n, FUNC)]
+            _imports(nodes, name, rel.endswith("__init__.py"), allnames)
             m.roots = {v.split(".")[0] for v in allnames.values()}
             self.modules.append(m)
             parts = name.split(".")
@@ -503,8 +506,15 @@ class Run:
     # ---- what a passed check tells us ----
     def learn(self, t: ast.expr, f: Frame, truth: bool) -> None:
         def mark(node: ast.expr, kinds) -> None:
-            while isinstance(node, ast.Call) and node.args and isinstance(node.func, ast.Name) and node.func.id == "str":
-                node = node.args[0]
+            while True:                         # str(x) and (x or "") are still x
+                if isinstance(node, ast.Call) and node.args and isinstance(node.func, ast.Name) and node.func.id == "str":
+                    node = node.args[0]
+                elif isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or):
+                    node = node.values[0]
+                elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in STR_METHODS:
+                    node = node.func.value
+                else:
+                    break
             if isinstance(node, ast.Name) and node.id in f.env:
                 v = f.env[node.id]
                 f.env[node.id] = v.with_(clean=v.clean | frozenset(kinds))
@@ -520,6 +530,10 @@ class Run:
             inside = isinstance(op, ast.In) and truth or isinstance(op, ast.NotIn) and not truth
             outside = isinstance(op, ast.In) and not truth or isinstance(op, ast.NotIn) and truth
             equal = isinstance(op, ast.Eq) and truth or isinstance(op, ast.NotEq) and not truth
+            if inside and isinstance(right, ast.Attribute) and right.attr == "parents":
+                return mark(right.value, {"path", "probe"})          # root in path.parents
+            if equal and isinstance(left, ast.Attribute) and left.attr == "parent":
+                return mark(left.value, {"path", "probe"})
             if (inside or equal) and not self.ev(right, f).whole().taint:
                 mark(left, ALL)                          # one of a fixed set of values
                 if isinstance(left, ast.Attribute) and left.attr in ("netloc", "hostname") \
@@ -546,7 +560,7 @@ class Run:
                 mark(t.args[-1], ALL)
         elif isinstance(t, ast.Call) and truth:
             called = self.dotted(t.func, f.m, f.env, f.local).rsplit(".", 1)[-1]
-            if re.search(r"(?i)(is_?safe|is_?valid|is_?allowed|allowed_|validate_)", called):
+            if re.search(r"(?i)(safe|valid|allowed|within|inside|under|contained)", called):
                 for x in t.args:
                     mark(x, ALL)
         return None
@@ -627,7 +641,7 @@ class Run:
                         return Val(const=fn())
             except (ArithmeticError, ValueError, TypeError):
                 pass
-        if isinstance(op, ast.Div) and (a.cls == "pathlib.Path" or b.cls == "pathlib.Path"):
+        if isinstance(op, ast.Div) and ("pathlib.Path" in (a.cls, b.cls) or "request" in a.taint | b.taint):
             return self.text([a, b]).with_(cls="pathlib.Path")
         if isinstance(op, ast.Add):
             if a.seq is not None and b.seq is not None:
@@ -798,6 +812,8 @@ class Run:
         # the project's own code
         if name and f.depth < MAX_DEPTH and (hit := self.p.find(name)) and hit[1] not in f.stack:
             m, node = hit
+            if not _reads_input(node) and not any(_tainted(v) for v in everything):
+                return Val(cls="" if isinstance(node, FUNC) else f"{m.name}.{node.name}")
             if isinstance(node, ast.ClassDef):
                 obj = Val(cls=f"{m.name}.{node.name}", attrs={})
                 init = next((x for x in node.body if isinstance(x, FUNC) and x.name == "__init__"), None)
@@ -809,7 +825,8 @@ class Run:
             return self.call_function(m, node, args, kw, f.depth + 1, f.stack)
         if me is not None and me.attrs is not None and me.cls and (hit := self.p.find(me.cls)):
             fn = next((x for x in hit[1].body if isinstance(x, FUNC) and x.name == meth), None)
-            if fn is not None and f.depth < MAX_DEPTH and fn not in f.stack:
+            if fn is not None and f.depth < MAX_DEPTH and fn not in f.stack \
+                    and (_reads_input(fn) or any(_tainted(v) for v in [me, *everything])):
                 return self.call_function(hit[0], fn, args, kw, f.depth + 1, f.stack, me)
         # known library calls
         if name.startswith("random.") and name.count(".") == 1:
@@ -854,7 +871,8 @@ class Run:
             return self.method(n, meth, me, args, kw, f)
         # code we can't see: assume it passes its input through, and say we aren't sure
         w = merge([v.whole() for v in everything])
-        return w.with_(sure=False, clean=w.clean)
+        guarded = re.search(r"(?i)safe|sanit|valid|resolve", name.rsplit(".", 1)[-1])
+        return w.with_(sure=False, clean=w.clean | ({"path", "probe"} if guarded else frozenset()))
 
     def known_module(self, name: str, f: Frame) -> bool:
         head = name.split(".")[0]
@@ -937,7 +955,17 @@ class Run:
     def check(self, n: ast.Call, name: str, meth: str, me: Val | None, args: list[Val], kw: dict[str, Val], f: Frame) -> None:  # noqa: E501
         def arg(i: int, names=()) -> Val:
             return args[i] if i < len(args) else next((kw[k] for k in names if k in kw), Val())
-        if name in SINKS:
+        # A containment check anywhere counts. It is often stored first and tested later, and the point of this tool is
+        # to find code where nobody thought of it.
+        near = [n.func.value] if meth in ("relative_to", "is_relative_to") else \
+            n.args if name in ("os.path.commonpath", "os.path.commonprefix") else \
+            [n.func.value] if meth == "startswith" and n.args and _const(n.args[0]) is U else []
+        for x in near:
+            for y in ast.walk(x):
+                if isinstance(y, ast.Name) and y.id in f.env:
+                    v = f.env[y.id]
+                    f.env[y.id] = v.with_(clean=v.clean | {"path", "probe"})
+        if name in SINKS and not (args and args[0].cls.startswith("io.")):
             kind, i, names = SINKS[name]
             self.sink(kind, arg(i, names).whole().with_(after_prefix=arg(i, names).after_prefix,
                                                         fixed_host=arg(i, names).fixed_host), n, f)
@@ -968,7 +996,10 @@ class Run:
         if me is None:
             return
         if meth in METHOD_SINKS and args and not (name and self.known_module(name, f)):
-            self.sink(METHOD_SINKS[meth], args[0].whole(), n, f)
+            who = ast.unparse(n.func.value).split(".")[-1]
+            if not (meth == "execute" and n.args and not isinstance(n.args[0], ast.JoinedStr | ast.BinOp)
+                    and not re.search(r"(?i)(^|_)(db\d?|cur|cursor|con|conn|connection|session|engine|c|tx)(\(.*\))?$", who)):  # noqa: E501
+                self.sink(METHOD_SINKS[meth], args[0].whole(), n, f)
         if meth == "set_password" and args:
             self.sink("random", args[0].whole(), n, f)
         if me.cls == "pathlib.Path":
@@ -1006,6 +1037,20 @@ class Frame:
             self.result = other.result if self.result is None else join(self.result, other.result)
 
 
+def _tainted(v: Val, depth: int = 0) -> bool:
+    return bool(v.taint) or v.cls == "request" or depth < 6 and any(
+        _tainted(x, depth + 1) for x in [*(v.keys or {}).values(), *(v.seq or ()), *(v.attrs or {}).values()])
+
+
+def _reads_input(fn: ast.AST) -> bool:
+    """Can this function pick up request data or a random value by itself?"""
+    if not hasattr(fn, "_reads_input"):
+        fn._reads_input = any(isinstance(n, ast.Name) and n.id in ("request", "random", "flask")
+                              or isinstance(n, ast.Attribute) and n.attr in ("request", "set_cookie")
+                              or isinstance(n, ast.arg) and n.arg == "request" for n in ast.walk(fn))
+    return fn._reads_input
+
+
 def _route(fn) -> tuple[str, str] | None:
     """(method, path) when the function is a web route."""
     for d in fn.decorator_list:
@@ -1040,8 +1085,8 @@ def _params(fn, m: Module) -> dict[str, Val]:
             env[x.arg] = Val()
         elif flask and "{" not in route[1] and "<" not in route[1]:
             env[x.arg] = Val()                          # filled in by some other decorator, not by the URL
-        elif flask and not re.search(rf"<path:{x.arg}>", route[1]):
-            env[x.arg] = Val({"request": fn.lineno}, frozenset({"path", "probe"}))   # Flask never puts a slash here
+        elif f"<{x.arg}>" in route[1] or f"{{{x.arg}}}" in route[1] or f"<string:{x.arg}>" in route[1]:
+            env[x.arg] = Val({"request": fn.lineno}, frozenset({"path", "probe"}))   # never holds a slash
         else:
             env[x.arg] = Val({"request": fn.lineno})
     return env
@@ -1063,10 +1108,11 @@ def scan(root: Path, excluded: Callable[[str], bool] = lambda p: False) -> list[
                              extra={"cwe": f"CWE-{cwe}", "source_line": source, "sure": sure})
 
     for m in project.modules:
-        for fn in ast.walk(m.tree):
-            if not isinstance(fn, FUNC):
-                continue
+        for fn in m.all_funcs:
             route = _route(fn)
+            if route is None and not _reads_input(fn) and not any("Request" in ast.unparse(a.annotation)
+                                                                  for a in fn.args.args if a.annotation):
+                continue
             run = Run(project, report, bool(route) and not re.search(r"[<{]", route[1]))
             frame = Frame(m, _params(fn, m), {}, 0, (fn,), None, html_route=bool(route) and _is_flask(route, m))
             try:

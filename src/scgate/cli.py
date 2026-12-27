@@ -47,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--config", type=Path)
     g.add_argument("--markdown")
     g.add_argument("--sarif")
+    g.add_argument("--html", help="write a standalone HTML report")
+    g.add_argument("--repo", default="", help="repo name shown on the HTML report")
     t = sub.add_parser("threat", help="STRIDE checklist for a unified diff")
     t.add_argument("diff", type=Path)
     h = sub.add_parser("history", help="look for credentials in every commit, including deleted ones")
@@ -79,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
         _write(a.markdown, report.markdown(d))
         if a.sarif:
             Path(a.sarif).write_text(json.dumps(report.sarif(d.blocking + d.advisory + d.existing), indent=1))
+        if a.html:
+            _write(a.html, report.html(d, a.repo))
         return 0 if d.passed else 1
     except (ConfigError, OSError, KeyError, ValueError, subprocess.SubprocessError, tools.ScanError) as e:
         print(f"scgate: {e}", file=sys.stderr)
