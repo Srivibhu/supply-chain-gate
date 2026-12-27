@@ -1,0 +1,80 @@
+name: Supply-Chain Security Gate
+description: Scan code, credentials and packages. Block a pull request only for what it adds, and list the rest in the Security tab.
+author: Srivibhu
+branding: {icon: shield, color: blue}
+inputs:
+  upload:
+    description: Send the results to GitHub's Security tab. Needs the security-events write permission.
+    default: "true"
+outputs:
+  report:
+    description: Path of the HTML dashboard
+    value: ${{ steps.decide.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.12"}
+    - uses: actions/cache@v4
+      with:
+        path: ~/.cache/scgate
+        key: scgate-${{ hashFiles('**/requirements*.txt', '**/uv.lock', '**/poetry.lock') }}
+        restore-keys: scgate-
+    - shell: bash
+      env: {ACTION: "${{ github.action_path }}"}
+      run: |
+        pipx install semgrep==1.190.0
+        pipx install checkov
+        pipx install detect-secrets==1.5.0
+        python -m venv "$RUNNER_TEMP/scgate"
+        "$RUNNER_TEMP/scgate/bin/pip" install -q "$ACTION"
+    - id: decide
+      shell: bash
+      env:
+        BASE: ${{ github.event.pull_request.base.sha }}
+        HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        TOKEN: ${{ github.token }}
+      run: |
+        export PATH="$RUNNER_TEMP/scgate/bin:$PATH"
+        out="$RUNNER_TEMP/scgate-out"; mkdir -p "$out"
+        copy() {                 # one commit in a clean folder, without leaving the token in it
+          git init -q "$2"
+          git -C "$2" -c "http.extraheader=Authorization: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$1"
+          git -C "$2" checkout -q FETCH_HEAD
+        }
+        copy "$HEAD" "$RUNNER_TEMP/head"
+        policy="$RUNNER_TEMP/head/.scgate.yml"; compare=()
+        if [ -n "$BASE" ]; then  # the base branch sets the rules, so a pull request can't loosen them
+          copy "$BASE" "$RUNNER_TEMP/base"
+          policy="$RUNNER_TEMP/base/.scgate.yml"
+          scgate scan "$RUNNER_TEMP/base" --config "$policy" -o "$out/base.json" || true
+          compare=(--base "$out/base.json")
+        fi
+        scgate scan "$RUNNER_TEMP/head" --config "$policy" -o "$out/head.json" || true
+        rc=0
+        scgate gate "$out/head.json" "${compare[@]}" --config "$policy" --markdown "$out/report.md" --sarif "$out/scgate.sarif" \
+          --html "$out/dashboard.html" --root "$RUNNER_TEMP/head" --repo "$GITHUB_REPOSITORY" --commit "$HEAD" || rc=$?
+        [ -f "$out/report.md" ] && cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "report=$out/dashboard.html" >> "$GITHUB_OUTPUT"
+        echo "code=$rc" >> "$GITHUB_OUTPUT"
+    - if: inputs.upload == 'true' && steps.decide.outputs.code != '2'
+      uses: github/codeql-action/upload-sarif@v4
+      continue-on-error: true    # pull requests from forks get a read-only token
+      with:
+        sarif_file: ${{ runner.temp }}/scgate-out/scgate.sarif
+        category: scgate
+        ref: ${{ github.event.pull_request && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+        sha: ${{ github.event.pull_request.head.sha || github.sha }}
+    - uses: actions/upload-artifact@v4
+      with: {name: scgate-dashboard, path: "${{ runner.temp }}/scgate-out/"}
+    - shell: bash
+      env: {CODE: "${{ steps.decide.outputs.code }}", PR: "${{ github.event.pull_request.number }}"}
+      run: |                     # an unfinished scan always fails; older findings on a branch only get listed
+        if [ "$CODE" = 2 ] || { [ -n "$PR" ] && [ "$CODE" != 0 ]; }; then exit 1; fi
+        python - <<'PY'
+        import json, os, sys
+        errors = json.load(open(os.environ["RUNNER_TEMP"] + "/scgate-out/head.json"))["errors"]
+        print("\n".join(errors) or "Every check finished.")
+        sys.exit(bool(errors))
+        PY

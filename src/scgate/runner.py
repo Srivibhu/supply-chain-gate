@@ -1,6 +1,7 @@
 """Run every enabled scanner over one checkout."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -20,7 +21,8 @@ class ScanResult:
     stats: dict = field(default_factory=dict)
 
 
-def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = None) -> ScanResult:
+def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = None,
+         say: Callable[[str], None] = lambda name: None) -> ScanResult:
     res = ScanResult()
     curated = Path(__file__).parent / "deps" / "symbols.yaml"
 
@@ -36,6 +38,7 @@ def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = 
             "authz": lambda: authz.scan(root, cfg.excluded), "secrets": lambda: tools.secrets(root),
             "iac": lambda: tools.iac(root), "deps": deps}
     for name in cfg.scanners:
+        say(name)
         try:
             got = jobs[name]()
         except Exception as e:  # noqa: BLE001 - any scanner failure must surface as a failed gate
@@ -45,5 +48,7 @@ def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = 
         res.findings += [f for f in got if name in ("secrets", "deps") or not cfg.excluded(f.path)]
     ours = {(f.path, f.line) for f in res.findings if f.scanner in ("flow", "semgrep")}      # say each problem once
     res.findings = [f for f in res.findings if f.scanner != "bandit" or (f.path, f.line) not in ours]
+    done = [s for s in cfg.scanners if not any(e.startswith(f"{s}: ") for e in res.errors)]
+    res.stats["scanners"] = {s: sum(f.scanner == s and f.severity > 0 for f in res.findings) for s in done}
     number_occurrences(res.findings)
     return res

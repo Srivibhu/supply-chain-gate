@@ -135,8 +135,8 @@ U = _Unknown()
 
 @dataclass
 class Val:
-    """What we know about a value. `taint` maps a kind ("request" or "random") to the line it came from."""
-    taint: dict[str, int] = field(default_factory=dict)
+    """What we know about a value. `taint` maps a kind ("request" or "random") to the file and line it came from."""
+    taint: dict[str, tuple[str, int]] = field(default_factory=dict)
     clean: frozenset = frozenset()      # kinds of sink this value is safe for
     sure: bool = True                   # False once it has been through code we can't see
     const: object = U
@@ -165,7 +165,7 @@ def merge(vals: list[Val]) -> Val:
     dirty = [v for v in vals if v.taint]
     if not dirty:
         return Val()
-    taint: dict[str, int] = {}
+    taint: dict[str, tuple[str, int]] = {}
     for v in dirty:
         for k, line in v.taint.items():
             taint.setdefault(k, line)
@@ -304,6 +304,7 @@ class Run:
 
     def __init__(self, project: Project, report: Callable, fixed_path: bool = False):
         self.p, self.report, self.steps, self.fixed_path = project, report, 0, fixed_path
+        self.calls: list[tuple[str, int]] = []       # where each project call we are inside of was made
 
     # ---- names ----
     def dotted(self, n: ast.AST, m: Module, env: dict, local: dict) -> str:
@@ -321,6 +322,12 @@ class Run:
         return ""
 
     # ---- running a function ----
+    def enter(self, n: ast.Call, f: Frame, m: Module, fn, args: list[Val], kw: dict[str, Val], me: Val | None = None) -> Val:
+        self.calls.append((f.m.path, n.lineno))
+        out = self.call_function(m, fn, args, kw, f.depth + 1, f.stack, me)
+        self.calls.pop()
+        return out
+
     def call_function(self, m: Module, fn, args: list[Val], kw: dict[str, Val], depth: int, stack: tuple,
                       me: Val | None = None, line_from: int = 0) -> Val:
         a = fn.args
@@ -683,7 +690,7 @@ class Run:
             o = self.ev(n.value, f)
             if o.cls == "request":
                 if n.attr in REQUEST_ATTRS and not (n.attr == "path" and self.fixed_path):
-                    return Val({"request": n.lineno})
+                    return Val({"request": (f.m.path, n.lineno)})
                 return Val()
             if o.attrs is not None:
                 return o.attrs.get(n.attr, Val())
@@ -796,7 +803,8 @@ class Run:
             return
         if kind in ("ssrf", "redirect") and v.fixed_host:
             return
-        self.report(kind, f.m, node.lineno, v.taint[want], v.sure, [getattr(x, "name", "?") for x in f.stack])
+        self.report(kind, f.m, node.lineno, v.taint[want], v.sure, [getattr(x, "name", "?") for x in f.stack],
+                    tuple(self.calls))
 
     def call(self, n: ast.Call, f: Frame) -> Val:
         args = [self.ev(a.value if isinstance(a, ast.Starred) else a, f) for a in n.args]
@@ -808,7 +816,8 @@ class Run:
         self.check(n, name, meth, me, args, kw, f)
 
         if me is not None and me.cls == "request":
-            return Val({"request": n.lineno}) if meth in REQUEST_ATTRS or meth in ("form", "json", "body") else Val()
+            known = meth in REQUEST_ATTRS or meth in ("form", "json", "body")
+            return Val({"request": (f.m.path, n.lineno)}) if known else Val()
         # the project's own code
         if name and f.depth < MAX_DEPTH and (hit := self.p.find(name)) and hit[1] not in f.stack:
             m, node = hit
@@ -820,19 +829,19 @@ class Run:
                 if init is None:                            # a dataclass or model: keep what was passed in
                     w = merge([v.whole() for v in everything])
                     return Val(w.taint, w.clean, w.sure)
-                self.call_function(m, init, args, kw, f.depth + 1, f.stack, obj)
+                self.enter(n, f, m, init, args, kw, obj)
                 return obj
-            return self.call_function(m, node, args, kw, f.depth + 1, f.stack)
+            return self.enter(n, f, m, node, args, kw)
         if me is not None and me.attrs is not None and me.cls and (hit := self.p.find(me.cls)):
             fn = next((x for x in hit[1].body if isinstance(x, FUNC) and x.name == meth), None)
             if fn is not None and f.depth < MAX_DEPTH and fn not in f.stack \
                     and (_reads_input(fn) or any(_tainted(v) for v in [me, *everything])):
-                return self.call_function(hit[0], fn, args, kw, f.depth + 1, f.stack, me)
+                return self.enter(n, f, hit[0], fn, args, kw, me)
         # known library calls
         if name.startswith("random.") and name.count(".") == 1:
             if meth in ("SystemRandom", "seed", "shuffle") or meth[:1].isupper():
                 return Val()
-            return Val({"random": n.lineno})
+            return Val({"random": (f.m.path, n.lineno)})
         if name in CLEAN_CALLS:
             if name in ("len", "bool", "int") and len(args) == 1 and isinstance(args[0].const, str | int):
                 try:
@@ -992,7 +1001,8 @@ class Run:
         if meth == "set_cookie":
             self.sink("random", arg(1, ("value",)).whole(), n, f)
             if kw.get("secure", Val()).const is False:
-                self.report("cookie", f.m, n.lineno, n.lineno, True, [getattr(x, "name", "?") for x in f.stack])
+                names = [getattr(x, "name", "?") for x in f.stack]
+                self.report("cookie", f.m, n.lineno, (f.m.path, n.lineno), True, names, ())
         if me is None:
             return
         if meth in METHOD_SINKS and args and not (name and self.known_module(name, f)):
@@ -1086,9 +1096,9 @@ def _params(fn, m: Module) -> dict[str, Val]:
         elif flask and "{" not in route[1] and "<" not in route[1]:
             env[x.arg] = Val()                          # filled in by some other decorator, not by the URL
         elif f"<{x.arg}>" in route[1] or f"{{{x.arg}}}" in route[1] or f"<string:{x.arg}>" in route[1]:
-            env[x.arg] = Val({"request": fn.lineno}, frozenset({"path", "probe"}))   # never holds a slash
+            env[x.arg] = Val({"request": (m.path, fn.lineno)}, frozenset({"path", "probe"}))   # never holds a slash
         else:
-            env[x.arg] = Val({"request": fn.lineno})
+            env[x.arg] = Val({"request": (m.path, fn.lineno)})
     return env
 
 
@@ -1096,7 +1106,7 @@ def scan(root: Path, excluded: Callable[[str], bool] = lambda p: False) -> list[
     project = Project(root, excluded)
     found: dict[tuple, Finding] = {}
 
-    def report(kind: str, m: Module, line: int, source: int, sure: bool, stack: list[str]) -> None:
+    def report(kind: str, m: Module, line: int, source: tuple[str, int], sure: bool, stack: list[str], calls: tuple) -> None:
         rule, sev, cwe, message = RULES[kind]
         if not sure:
             sev = Severity(max(sev - 1, Severity.INFO))
@@ -1104,8 +1114,16 @@ def scan(root: Path, excluded: Callable[[str], bool] = lambda p: False) -> list[
         if key in found and found[key].severity >= sev:
             return
         text = m.lines[line - 1].strip()[:200] if line <= len(m.lines) else ""
+        # the input, each call that carries it, then the dangerous call
+        first = "Random value is made here" if kind == "random" else "Request data comes in here"
+        steps = [(*source, first),
+                 *((p, n, f"Passed into {name}()") for (p, n), name in zip(calls, stack[1:], strict=False)),
+                 (m.path, line, "Used here")]
+        if len(steps) > 1 and source == (m.path, line):
+            steps = steps[1:]
         found[key] = Finding("flow", rule, sev, message, m.path, line, text, trace=[*stack, text],
-                             extra={"cwe": f"CWE-{cwe}", "source_line": source, "sure": sure})
+                             extra={"cwe": f"CWE-{cwe}", "sure": sure,
+                                    "steps": [{"path": p, "line": n, "label": t} for p, n, t in steps]})
 
     for m in project.modules:
         for fn in m.all_funcs:

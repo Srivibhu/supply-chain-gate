@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src %%CSS_HASH%%; script-src %%JS_HASH%%; img-src data:; base-uri 'none'; form-action 'none'">
+<title>scgate report</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header class="top">
+  <div class="where"><h1 id="repo"></h1><p id="meta"></p></div>
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="findings" aria-current="page">Findings <b id="n-findings"></b></button>
+    <button data-tab="packages">Packages <b id="n-packages"></b></button>
+    <button data-tab="checks">Checks <b id="n-checks"></b></button>
+  </nav>
+  <p id="verdict"></p>
+</header>
+
+<main id="findings" class="work">
+  <aside id="filters" aria-label="Filters"></aside>
+  <section class="list" aria-label="Findings">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search rule, file or text" aria-label="Search findings">
+      <label>Group <select id="group"><option value="rule">by problem</option><option value="path">by file</option><option value="">off</option></select></label>
+      <button id="toggle-filters" class="narrow">Filters</button>
+      <button id="csv">Export CSV</button>
+    </div>
+    <div class="bar picked" id="picked" hidden></div>
+    <div id="rows"></div>
+  </section>
+  <section id="detail" class="detail" aria-label="Selected finding" tabindex="-1"></section>
+</main>
+<main id="packages" class="page" hidden></main>
+<main id="checks" class="page" hidden></main>
+<p id="toast" role="status"></p>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>%%JS%%</script>
+</body>
+</html>

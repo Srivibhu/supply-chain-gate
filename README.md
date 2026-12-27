@@ -20,6 +20,28 @@ scgate scan demo -o base.json
 
 `demo/bad.patch` is a change the gate blocks. `demo/expected-report.md` is the result.
 
+## See the results
+
+**Paste a link.** `scgate serve` opens a page on your own computer. Paste a public GitHub link and read the dashboard.
+The project's code is downloaded and read, never run. For one file instead: `scgate report https://github.com/owner/name`
+
+**On every pull request.** Results appear on the pull request and in the repository's Security tab.
+
+```yaml
+# .github/workflows/scgate.yml
+on: {pull_request: {}, push: {branches: [main]}}
+permissions: {contents: read, security-events: write}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Srivibhu/supply-chain-gate@main
+```
+
+The dashboard shows each value's path through the code, why it matters and a fix. You can search, filter, group, mark
+findings as ignored with a reason, copy them as waivers, and export CSV. Your marks stay in your browser.
+
 Look for credentials in old commits, even ones deleted since: `scgate history path/to/repo`
 
 ## What it covers
@@ -49,11 +71,14 @@ Leaked passwords and server setup files are checked in every project.
 
 | | finds real bugs | precision | false-alarm rate | OWASP score |
 | --- | --- | --- | --- | --- |
-| Bandit alone | 47% | 72% | 11% | 17% |
+| scgate before the data-flow engine | 29% | 56% | 13% | 13% |
+| Semgrep's public Python rules | 32% | 58% | 14% | 16% |
+| Bandit alone | 46% | 70% | 11% | 17% |
 | scgate | **96%** | **92%** | 5% | **81%** |
 
 Reproduce: `python bench/owasp.py` (downloads the pinned benchmark; GPL-3.0, so it is not vendored here).
-The rules were written against the odd-numbered cases only; the table is the even-numbered half.
+The rules were written against the odd-numbered cases only; the table is the even-numbered half. Both halves come from
+the same generator, so expect lower numbers on real projects.
 
 **Dependency reachability.** 25 public repositories, 3,272 pins, 651 advisories: 36 reachable, 215 possible,
 371 unknown, 29 not reachable. Of 234 rated high or critical, 11 were reachable. Rows are in `bench/`.

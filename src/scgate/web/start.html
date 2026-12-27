@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src %%CSS_HASH%%; script-src %%JS_HASH%%; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>scgate</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<main class="start">
+  <h1>Scan a GitHub repository</h1>
+  <p class="hint">Paste a link to a public repository. scgate downloads it to this computer, reads the code without running it, and shows what it finds.</p>
+  <form id="form"><input id="link" placeholder="https://github.com/owner/name" aria-label="GitHub link" autocomplete="off" required><button class="main" id="go">Scan</button></form>
+  <p id="progress" role="status"></p>
+  <h2>Earlier scans</h2>
+  <div id="past"></div>
+  <p class="hint">Results stay on this computer. If you find a serious problem in someone else's project, tell them privately first.</p>
+</main>
+<script>%%JS%%</script>
+</body>
+</html>

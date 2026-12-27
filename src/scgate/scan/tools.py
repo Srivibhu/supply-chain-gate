@@ -106,6 +106,19 @@ NOISE_PATH = re.compile(r"(^|/)(tests?|testdata|fixtures?|seeds|third_party|vend
                         r"|(^|/)(test_[^/]*|[^/]*_test)\.\w+$")
 
 
+# A name like "password" next to a string is weak evidence. These are labels, form fields and test logins.
+LABEL_PATH = re.compile(r"(^|/)(i18n|locales?|translations?|lang|e2e|__tests__)/|\.(spec|test)\.\w+$|(^|/)conftest\.py$")
+QUOTED = re.compile(r"""[:=,(]\s*[rbuf]?(["'`])(.*?)\1""")
+FIELD_NAME = re.compile(r"(?i)[a-z_. -]*(password|passwd|token|secret|key)[a-z_. -]*")
+
+
+def _just_a_label(path: str, line: str) -> bool:
+    if NOISE_PATH.search(path) or LABEL_PATH.search(path):
+        return True
+    values = [m[1] for m in QUOTED.findall(line)]
+    return bool(values) and all(" " in v.strip() or FIELD_NAME.fullmatch(v) for v in values)
+
+
 def secrets(root: Path) -> list[Finding]:
     out = _run(["detect-secrets", "scan", "--all-files", "--no-verify",
                 "--disable-filter", "detect_secrets.filters.allowlist.is_line_allowlisted", "--exclude-files",
@@ -118,9 +131,14 @@ def secrets(root: Path) -> list[Finding]:
             rid = h["type"].lower().replace(" ", "-")
             if rid in ENTROPY_RULES and NOISE_PATH.search(path.removeprefix("./")):
                 continue
+            sev, text = Severity.CRITICAL if strong else Severity.MEDIUM, \
+                f"{h['type']} committed to the repository. Revoke it: deleting the line leaves it in history."
+            if rid == "secret-keyword":
+                text = "A password or key looks to be written in the code. If it is real, revoke it."
+                if _just_a_label(path.removeprefix("./"), _line(root, path.removeprefix("./"), h["line_number"])):
+                    sev = Severity.INFO
             found.append(Finding(
-                "secrets", rid, Severity.CRITICAL if strong else Severity.MEDIUM,
-                f"{h['type']} committed to the repository. Revoke it: deleting the line leaves it in history.",
+                "secrets", rid, sev, text,
                 path.removeprefix("./"), h["line_number"],
                 "sha256:" + hashlib.sha256(h["hashed_secret"].encode()).hexdigest()[:16]))   # never the value
     return found
