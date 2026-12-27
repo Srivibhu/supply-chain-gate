@@ -66,3 +66,11 @@ def html_bad(name: str):
 def html_ok(name: str):
     # ok: fastapi-html-injection
     return HTMLResponse(f"<h1>{html.escape(name)}</h1>")
+
+@app.put("/i")
+def sql_ok_query_builder(user_id: int, name: str, db=None):
+    # ok: fastapi-sql-injection
+    db.execute(users.update().where(users.c.id == user_id), {"name": name})
+    q = select(User).where(User.name == name)
+    # ok: fastapi-sql-injection
+    return db.execute(q)

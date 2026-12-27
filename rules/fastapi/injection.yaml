@@ -29,6 +29,12 @@ rules:
           - metavariable-regex: {metavariable: $METHOD, regex: "^(get|post|put|patch|delete|websocket|route|api_route)$"}
           - pattern: $P
     pattern-sanitizers: &numbers
+      # Query builders bind their values. Raw text inside one still goes through text(), which is a sink.
+      - pattern-either:
+          - pattern: $T.where(...)
+          - pattern: $T.values(...)
+          - pattern: $T.filter(...)
+          - pattern: $T.from_select(...)
       - pattern: int(...)
       - pattern: float(...)
       - pattern: uuid.UUID(...)
