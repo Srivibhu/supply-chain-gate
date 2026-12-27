@@ -1,0 +1,445 @@
+{
+ "repo": "lk-geimfari/mimesis",
+ "sha": "46fa294b37c2567b8f8e0cf3f4525a79bdd42311",
+ "seconds": 23,
+ "stats": {
+  "pins": 80,
+  "unpinned": 0,
+  "advisories": 14,
+  "no_source": [],
+  "graph_nodes": 1596
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4320",
+   "severity": "CRITICAL",
+   "message": "certifi 2026.6.17: certifi bundles emSign root CAs with compromised intermediate CA keys",
+   "path": "uv.lock",
+   "line": 62,
+   "snippet": "certifi==2026.6.17",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144304",
+     "GHSA-6q48-6c7w-9gw2"
+    ],
+    "fixed": [
+     "2026.10.18"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "certifi",
+    "version": "2026.6.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "62208c8ebf1b010147a5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3552",
+   "severity": "HIGH",
+   "message": "cryptography 49.0.0: cryptography: PKCS#7 EnvelopedData decryption exposes a Bleichenbacher oracle through distinguishable errors and timing",
+   "path": "uv.lock",
+   "line": 325,
+   "snippet": "cryptography==49.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-69247",
+     "GHSA-g6cj-pr64-35w5"
+    ],
+    "fixed": [
+     "50.0.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "cryptography",
+    "version": "49.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c34395e23c586279def6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c3cf-rq9c-2hg9",
+   "severity": "MEDIUM",
+   "message": "docutils 0.21.2: Docutils has TeX injection in the LaTeX writer through image URIs",
+   "path": "uv.lock",
+   "line": 377,
+   "snippet": "docutils==0.21.2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144963"
+    ],
+    "fixed": [
+     "0.23.1"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "docutils.writers.latex2e:LaTeXTranslator.visit_image",
+     "docutils.writers.latex2e:LaTeXTranslator.visit_system_message"
+    ],
+    "package": "docutils",
+    "version": "0.21.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5e814923f91d334d5fa3"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-v94f-35v7-v735",
+   "severity": "MEDIUM",
+   "message": "docutils 0.21.2: Docutils: HTML writers allow XSS through unescaped image alt text",
+   "path": "uv.lock",
+   "line": 377,
+   "snippet": "docutils==0.21.2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144966"
+    ],
+    "fixed": [
+     "0.23.1"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "docutils.writers._html_base:HTMLTranslator.visit_image",
+     "docutils.writers.html4css1:HTMLTranslator",
+     "docutils.writers.html4css1:HTMLTranslator.visit_image"
+    ],
+    "package": "docutils",
+    "version": "0.21.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c67e98caad1474e3c6ea"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1845",
+   "severity": "MEDIUM",
+   "message": "pytest 7.4.4: pytest has vulnerable tmpdir handling",
+   "path": "uv.lock",
+   "line": 1009,
+   "snippet": "pytest==7.4.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-71176",
+     "GHSA-6w46-j5rx-g56g"
+    ],
+    "fixed": [
+     "9.0.3"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "_pytest.tmpdir:TempPathFactory.getbasetemp"
+    ],
+    "package": "pytest",
+    "version": "7.4.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bfbc7151ba8bf4dfc046"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4170",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.8.4: Soup Sieve: Polynomial-time ReDoS (O(n\u00b2)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+   "path": "uv.lock",
+   "line": 1219,
+   "snippet": "soupsieve==2.8.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-86000",
+     "GHSA-gjv8-xp57-g29c"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_parser:IDENTIFIER"
+    ],
+    "package": "soupsieve",
+    "version": "2.8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d1e29b38a46e2a4ef79b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4171",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.8.4: Soup Sieve: Polynomial-time ReDoS (O(n\u00b2)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+   "path": "uv.lock",
+   "line": 1219,
+   "snippet": "soupsieve==2.8.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-85999",
+     "GHSA-j934-xhv5-fg8f"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_parser:COMMENTS",
+     "soupsieve.css_parser:CSSParser.selector_iter",
+     "soupsieve.css_parser:RE_WS_END"
+    ],
+    "package": "soupsieve",
+    "version": "2.8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "da1dac8b6bbba9226457"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-4j63-6c4x-wfg4",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.8.4: Soup Sieve: General sibling combinator inside :has() matches untrusted HTML in quadratic time",
+   "path": "uv.lock",
+   "line": 1219,
+   "snippet": "soupsieve==2.8.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126192"
+    ],
+    "fixed": [
+     "2.10.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.match_future_child",
+     "soupsieve.css_match:CSSMatch.match_future_relations",
+     "soupsieve.css_match:CSSMatch.match_past_relations"
+    ],
+    "package": "soupsieve",
+    "version": "2.8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0d7cff27066d9bedaa14"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6655-6qjp-jx7x",
+   "severity": "HIGH",
+   "message": "soupsieve 2.8.4: Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
+   "path": "uv.lock",
+   "line": 1219,
+   "snippet": "soupsieve==2.8.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126191"
+    ],
+    "fixed": [
+     "3.0.2"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_parser:ATTR",
+     "soupsieve.css_parser:COMMENTS",
+     "soupsieve.css_parser:CSS_ESCAPES",
+     "soupsieve.css_parser:CSS_STRING_ESCAPES",
+     "soupsieve.css_parser:IDENTIFIER",
+     "soupsieve.css_parser:NEWLINE",
+     "soupsieve.css_parser:NTH",
+     "soupsieve.css_parser:PAT_ATTR",
+     "soupsieve.css_parser:PAT_COMBINE",
+     "soupsieve.css_parser:PAT_PSEUDO_CLASS",
+     "soupsieve.css_parser:PAT_PSEUDO_CLASS_SPECIAL",
+     "soupsieve.css_parser:PAT_PSEUDO_CLOSE"
+    ],
+    "package": "soupsieve",
+    "version": "2.8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e927f231fa7edcfe71f5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7g44-g9rc-x53w",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.8.4: Soup Sieve: Uncontrolled recursion in CSS parser lets nested pseudo-class selectors exhaust the Python call stack",
+   "path": "uv.lock",
+   "line": 1219,
+   "snippet": "soupsieve==2.8.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126193"
+    ],
+    "fixed": [
+     "3.0.2"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "soupsieve:closest",
+     "soupsieve:compile",
+     "soupsieve:filter",
+     "soupsieve:iselect",
+     "soupsieve:match",
+     "soupsieve:select",
+     "soupsieve:select_one",
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.closest",
+     "soupsieve.css_match:CSSMatch.find_bidi",
+     "soupsieve.css_match:CSSMatch.match_contains",
+     "soupsieve.css_match:CSSMatch.match_default"
+    ],
+    "package": "soupsieve",
+    "version": "2.8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "766721f13858d188c4ca"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mmhr-3c5m-f64f",
+   "severity": "HIGH",
+   "message": "soupsieve 2.8.4: Soup Sieve: Polynomial-time denial of service in the descendant combinator",
+   "path": "uv.lock",
+   "line": 1219,
+   "snippet": "soupsieve==2.8.4",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126190"
+    ],
+    "fixed": [
+     "4.0.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.match_past_relations"
+    ],
+    "package": "soupsieve",
+    "version": "2.8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "61511b2f72f8ec42cf86"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4175",
+   "severity": "HIGH",
+   "message": "urllib3 2.7.0: urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "path": "uv.lock",
+   "line": 1462,
+   "snippet": "urllib3==2.7.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97687",
+     "GHSA-8988-9cw3-xx77"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "urllib3.connection:HTTPSConnection._connect_tls_proxy",
+     "urllib3.connection:HTTPSConnection.connect",
+     "urllib3.poolmanager:ProxyManager.__init__"
+    ],
+    "package": "urllib3",
+    "version": "2.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e15e87a6ac2440d3fa26"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4176",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.7.0: urllib3: Chunked Deflate streaming can enter an infinite loop",
+   "path": "uv.lock",
+   "line": 1462,
+   "snippet": "urllib3==2.7.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97688",
+     "GHSA-gh4c-6fx4-qh6g"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:DeflateDecoder.decompress",
+     "urllib3.response:DeflateDecoder.has_unconsumed_tail"
+    ],
+    "package": "urllib3",
+    "version": "2.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ace3106fcdb85761cf31"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4177",
+   "severity": "HIGH",
+   "message": "urllib3 2.7.0: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "path": "uv.lock",
+   "line": 1462,
+   "snippet": "urllib3==2.7.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97689",
+     "GHSA-vxq7-64xx-v4gw"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:HTTPResponse._update_chunk_length",
+     "urllib3.response:HTTPResponse.read_chunked"
+    ],
+    "package": "urllib3",
+    "version": "2.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5e029eaadb334b139d5e"
+  }
+ ]
+}

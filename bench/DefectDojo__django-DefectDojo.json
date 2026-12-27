@@ -1,0 +1,38 @@
+{
+ "repo": "DefectDojo/django-DefectDojo",
+ "sha": "a1d2157e100a88719f1f7f29319449094a9b4928",
+ "seconds": 59,
+ "stats": {
+  "pins": 76,
+  "unpinned": 1,
+  "advisories": 1,
+  "no_source": [],
+  "graph_nodes": 71314
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "requirements.txt",
+   "line": 37,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ea899f03c58a02c3f032"
+  }
+ ]
+}

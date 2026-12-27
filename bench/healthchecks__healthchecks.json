@@ -1,0 +1,12 @@
+{
+ "repo": "healthchecks/healthchecks",
+ "sha": "54c16e9243a4e43a695ca24b1d547f266aa7fe17",
+ "seconds": 1,
+ "stats": {
+  "pins": 22,
+  "unpinned": 3,
+  "advisories": 0,
+  "no_source": []
+ },
+ "findings": []
+}

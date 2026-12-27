@@ -1,0 +1,12 @@
+{
+ "repo": "MaxHalford/chime",
+ "sha": "fb3089d4319e4bb5aad731bacb9f2cf678aa2e9a",
+ "seconds": 1,
+ "stats": {
+  "pins": 6,
+  "unpinned": 2,
+  "advisories": 0,
+  "no_source": []
+ },
+ "findings": []
+}

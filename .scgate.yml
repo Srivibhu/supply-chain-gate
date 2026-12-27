@@ -1,0 +1,8 @@
+# Read from the base branch only. Unknown keys are errors.
+scanners: [semgrep, secrets, iac, deps]
+block_severity: high
+block_reach: [reachable]        # add possible and unknown for strict mode
+only_new: true
+exclude: ["tests/*", "rules/*", "demo/*", "docs/*"]
+waivers: []
+#  - {rule: fastapi-ssrf, path: "src/proxy.py", reason: "host is checked in allowed()", expires: 2027-03-01}

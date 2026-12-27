@@ -1,0 +1,15 @@
+# Hand-checked entries for advisories whose fix commit is missing or misleading.
+# key: advisory id or alias. symbols: module -> names. source: where a reader can check it.
+# safe_wrappers: functions that call an affected symbol with safe arguments; paths through them are ignored.
+CVE-2020-14343:
+  symbols: {yaml: [load, load_all, full_load, full_load_all]}
+  safe_wrappers: ['yaml:safe_load', 'yaml:safe_load_all']
+  source: https://github.com/advisories/GHSA-8q59-q68h-6hv4
+CVE-2020-1747:
+  symbols: {yaml: [load, load_all, full_load, full_load_all]}
+  safe_wrappers: ['yaml:safe_load', 'yaml:safe_load_all']
+  source: https://github.com/advisories/GHSA-6757-jp84-gxfx
+CVE-2017-18342:
+  symbols: {yaml: [load, load_all]}
+  safe_wrappers: ['yaml:safe_load', 'yaml:safe_load_all']
+  source: https://github.com/advisories/GHSA-rprw-h62v-c2w7

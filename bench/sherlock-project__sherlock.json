@@ -1,0 +1,12 @@
+{
+ "repo": "sherlock-project/sherlock",
+ "sha": "05851590f188a082147c249d9491b4746e2431f5",
+ "seconds": 1,
+ "stats": {
+  "pins": 0,
+  "unpinned": 0,
+  "advisories": 0,
+  "no_source": []
+ },
+ "findings": []
+}

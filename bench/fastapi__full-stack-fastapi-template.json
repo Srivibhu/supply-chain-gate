@@ -1,0 +1,12 @@
+{
+ "repo": "fastapi/full-stack-fastapi-template",
+ "sha": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+ "seconds": 1,
+ "stats": {
+  "pins": 94,
+  "unpinned": 0,
+  "advisories": 0,
+  "no_source": []
+ },
+ "findings": []
+}

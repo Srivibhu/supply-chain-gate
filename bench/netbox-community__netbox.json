@@ -1,0 +1,68 @@
+{
+ "repo": "netbox-community/netbox",
+ "sha": "6fd1a1bdbd30354dbd76f8d0487361d72b46b719",
+ "seconds": 45,
+ "stats": {
+  "pins": 48,
+  "unpinned": 0,
+  "advisories": 2,
+  "no_source": [],
+  "graph_nodes": 50950
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "requirements.txt",
+   "line": 30,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ea899f03c58a02c3f032"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-h2r5-x5m7-3935",
+   "severity": "MEDIUM",
+   "message": "social-auth-core 5.2.0: Python Social Auth: OpenID Connect nonce is not bound to the browser session, so a stolen authorization code logs the attacker in as the victim",
+   "path": "requirements.txt",
+   "line": 38,
+   "snippet": "social-auth-core==5.2.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-115910"
+    ],
+    "fixed": [
+     "6.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at jobs.py:116 import of a computed name",
+    "symbols": [
+     "social_core.backends.open_id_connect:OpenIdConnectAuth.__init__",
+     "social_core.backends.open_id_connect:OpenIdConnectAuth.auth_params",
+     "social_core.backends.open_id_connect:OpenIdConnectAuth.validate_claims"
+    ],
+    "package": "social-auth-core",
+    "version": "5.2.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "560492a4ab45d16a9c01"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+rules:
+  - id: fastapi-cors-any-origin-with-credentials
+    languages: [python]
+    severity: ERROR
+    message: "Any website can make logged-in requests to this API. List the allowed origins."
+    metadata: {cwe: "CWE-942", owasp: "A02:2025 Security Misconfiguration"}
+    patterns:
+      - pattern-either:
+          - pattern: $APP.add_middleware(..., allow_origins=["*"], ..., allow_credentials=True, ...)
+          - pattern: $APP.add_middleware(..., allow_origin_regex=".*", ..., allow_credentials=True, ...)
+
+  - id: fastapi-debug-enabled
+    languages: [python]
+    severity: WARNING
+    message: "Debug mode sends stack traces to clients. Read it from the environment and default to off."
+    metadata: {cwe: "CWE-489", owasp: "A02:2025 Security Misconfiguration"}
+    pattern: fastapi.FastAPI(..., debug=True, ...)
+
+  - id: fastapi-insecure-cookie
+    languages: [python]
+    severity: WARNING
+    message: "A session cookie is set without secure=True and httponly=True."
+    metadata: {cwe: "CWE-614", owasp: "A02:2025 Security Misconfiguration"}
+    patterns:
+      - pattern: $R.set_cookie($K, ...)
+      - metavariable-regex: {metavariable: $K, regex: "(?i).*(sess|token|auth|jwt).*"}
+      - pattern-not: $R.set_cookie(..., secure=True, ..., httponly=True, ...)
+
+  - id: python-tls-verification-off
+    languages: [python]
+    severity: ERROR
+    message: "TLS verification is off, so anyone on the network can read or change this traffic."
+    metadata: {cwe: "CWE-295", owasp: "A04:2025 Cryptographic Failures"}
+    pattern-either:
+      - pattern: requests.$M(..., verify=False, ...)
+      - pattern: httpx.$M(..., verify=False, ...)
+
+  - id: python-weak-password-hash
+    languages: [python]
+    severity: ERROR
+    message: "A fast hash is used on a password. Use argon2 or bcrypt."
+    metadata: {cwe: "CWE-916", owasp: "A04:2025 Cryptographic Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5($X)
+          - pattern: hashlib.sha1($X)
+          - pattern: hashlib.sha256($X)
+      - metavariable-regex: {metavariable: $X, regex: "(?i).*(passw|pwd).*"}

@@ -1,0 +1,6012 @@
+{
+ "repo": "freedomofpress/securedrop",
+ "sha": "58ac287a6a520fc65c20ff01691d5d687446444c",
+ "seconds": 330,
+ "stats": {
+  "pins": 230,
+  "unpinned": 1,
+  "advisories": 200,
+  "no_source": [],
+  "graph_nodes": 32338
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-69hj-f68j-2879",
+   "severity": "MEDIUM",
+   "message": "filelock 3.20.3: filelock: UnixFileLock truncates and chmods any regular file another user renames or hard-links onto the lock path",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112909"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "filelock._util:raise_on_not_writable_file",
+     "filelock._windows:WindowsFileLock._acquire",
+     "filelock._windows:WindowsFileLock._release"
+    ],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b2106261bb119e7cb79f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8mx5-7m5m-r77g",
+   "severity": "MEDIUM",
+   "message": "filelock 3.20.3: filelock: WindowsFileLock ignores mode: a 0o600 lock file and the ReadWriteLock database inherit the directory ACL",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112910"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "filelock._util:raise_on_not_writable_file",
+     "filelock._windows:WindowsFileLock._acquire",
+     "filelock._windows:WindowsFileLock._release"
+    ],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b69d0f41411d61f528c2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-22wc-j8c9-7gxg",
+   "severity": "MEDIUM",
+   "message": "filelock 3.20.3: filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144395"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "33e5cfa20aff09bda0e8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-386w-3w6q-9c53",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144405"
+    ],
+    "fixed": [
+     "4.2.12"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3c018541baeb146e5dae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-57mc-wxv7-332q",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144339"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "filelock._windows:WindowsFileLock._acquire"
+    ],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "33b8fb01d0b6d643976d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-5qxg-3g64-7g62",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Shared-directory entries delay read-write locks beyond timeout",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144338"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b876ad974ecd73af268d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6hxh-7x44-pwfg",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144389"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9a37ef39cb0cd46236c6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6w8w-m5rc-xhvp",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144403"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c46bb8d9dfd70926ecaa"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7mx6-8qvh-pvc4",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Linux overflow UID can admit attacker-owned lock trees",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144382"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "97cfae3feed3f85c6ad3"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8f2v-28m2-26xx",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144388"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f3c02722b498d7478caf"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8gxc-gmm5-cjc4",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Failed async release can unlock under a later holder",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144383"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ad59f173de9e24713422"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c7vg-7rqj-fjhq",
+   "severity": "MEDIUM",
+   "message": "filelock 3.20.3: filelock: Untrusted lock waits can stall release of private async locks",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144340"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9837b7de2624114ccecf"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cx2x-xp53-fq3w",
+   "severity": "MEDIUM",
+   "message": "filelock 3.20.3: filelock: Failed async lock construction disables fork resets for other locks",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144335"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "185f7494a379ec1901d5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f37p-fqrx-f498",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144392"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "821bcfe70208e936de85"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f65c-c2qh-wf3m",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144333"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bf7fb37e1ab5013d2292"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fff3-xpx8-wvvv",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144394"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ea2763b145d72fd66fb4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fmp2-7mgr-gp5h",
+   "severity": "MEDIUM",
+   "message": "filelock 3.20.3: filelock: Planted Windows path prevents private soft-lock recovery",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144334"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5f1ef8373c2ed733c095"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gqj6-5294-r46r",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Strict soft lock can chmod unrelated directory",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144381"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9e12f7375202455d516c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-h4mc-mqxc-5vrm",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144384"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "396dfce4e4b0b49dbc5f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-hjx8-83j4-9x3q",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144353"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acb5dc7f1a4716876ee9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-j77v-qg7h-37qr",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: SoftReadWriteLock timeout overrun on growing generation log",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144387"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8e46e73e49d9e56ddade"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jcqr-c9r9-vgjh",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Read-only local account can stall strict lock acquisition on Windows",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144342"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9d74ed875103a95147bb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jw9g-h6rh-jp8v",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144393"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bf87345f5135531ba1f6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q5j8-xrw5-8mhf",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Writable strict sentinel can admit a soft lock beside its holder",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144391"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4d09ea152831b16b9b9f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qg3h-xpfc-449f",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Crafted lock database delays free ReadWriteLock acquisition",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144336"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "55f62c284bf5443fdc72"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qhq2-c99f-cqjv",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: Read-only handles can strand strict lock claims on Windows",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144404"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "filelock._api:FileLockContext"
+    ],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3933da316ba77a02b025"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-v72p-9mx4-gh3c",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144352"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "33104fba62c03cc73154"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vggp-mrgc-7g8j",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: ReadWriteLock write holds overlap after WAL header race",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144385"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7995fe0d7b82cf68c8e7"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-x3f4-g3q6-f985",
+   "severity": "LOW",
+   "message": "filelock 3.20.3: filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+   "path": "admin/requirements-dev.txt",
+   "line": 194,
+   "snippet": "filelock==3.20.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144386"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.20.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c73a2d447da0b85388af"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-196",
+   "severity": "HIGH",
+   "message": "pip 26.1.1: pip would treat console_scripts and gui_scripts as paths instead of file names without sanitizing the resolved absolute path to the installation directory, leading to entry points being installed outs",
+   "path": "admin/requirements-dev.txt",
+   "line": 235,
+   "snippet": "pip==26.1.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-8643",
+     "GHSA-wf93-45jw-7689"
+    ],
+    "fixed": [
+     "26.1.2"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pip",
+    "version": "26.1.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e6521a3f5a81dcb6c33d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3721",
+   "severity": "MEDIUM",
+   "message": "pip 26.1.1: pip would incorrectly handle doubly-encoded package URLs from indexes allowing for files to be installed to arbitrary locations on disk even when installing wheels.",
+   "path": "admin/requirements-dev.txt",
+   "line": 235,
+   "snippet": "pip==26.1.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-13346",
+     "GHSA-qwm4-qh6w-59xr"
+    ],
+    "fixed": [
+     "26.2",
+     "26.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "pip._internal.models.link:Link.filename",
+     "pip._internal.network.download:Downloader.__call__",
+     "pip._internal.network.download:_get_http_response_filename",
+     "pip._internal.operations.prepare:RequirementPreparer.save_linked_requirement",
+     "pip._internal.operations.prepare:_check_download_dir"
+    ],
+    "package": "pip",
+    "version": "26.1.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "39c52957ad8e9e575298"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-22qq-2fwx-7p67",
+   "severity": "MEDIUM",
+   "message": "pylint 3.3.8: Pylint: Arbitrary code execution via pickle deserialization of the stats cache in PYLINT_HOME",
+   "path": "admin/requirements-dev.txt",
+   "line": 261,
+   "snippet": "pylint==3.3.8",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114608"
+    ],
+    "fixed": [
+     "4.0.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "pylint.lint.caching:load_results",
+     "pylint.lint.caching:save_results"
+    ],
+    "package": "pylint",
+    "version": "3.3.8",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c3f34a321f67d89a62b6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1845",
+   "severity": "MEDIUM",
+   "message": "pytest 7.2.0: pytest has vulnerable tmpdir handling",
+   "path": "admin/requirements-dev.txt",
+   "line": 265,
+   "snippet": "pytest==7.2.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-71176",
+     "GHSA-6w46-j5rx-g56g"
+    ],
+    "fixed": [
+     "9.0.3"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "_pytest.tmpdir:TempPathFactory.getbasetemp"
+    ],
+    "package": "pytest",
+    "version": "7.2.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9ac752137eb99b1da011"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2275",
+   "severity": "MEDIUM",
+   "message": "requests 2.32.5: Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te",
+   "path": "admin/requirements-dev.txt",
+   "line": 269,
+   "snippet": "requests==2.32.5",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.lifespan.on:LifespanOn.main -> requests.adapters:HTTPAdapter.send (dispatch)  [uvicorn/lifespan/on.py:86]",
+    "requests.adapters:HTTPAdapter.send -> requests.adapters:HTTPAdapter.cert_verify  [requests/adapters.py:616]",
+    "requests.adapters:HTTPAdapter.cert_verify -> requests.utils:extract_zipped_paths  [requests/adapters.py:300]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-25645",
+     "GHSA-gc5v-m9x4-r6x2"
+    ],
+    "fixed": [
+     "2.33.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "requests.utils:extract_zipped_paths"
+    ],
+    "package": "requests",
+    "version": "2.32.5",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5d5f7f8f45df9ea615ca"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3447",
+   "severity": "MEDIUM",
+   "message": "setuptools 80.9.0: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude,",
+   "path": "admin/requirements-dev.txt",
+   "line": 273,
+   "snippet": "setuptools==80.9.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59890",
+     "GHSA-h35f-9h28-mq5c"
+    ],
+    "fixed": [
+     "83.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "setuptools.command.egg_info:translate_pattern"
+    ],
+    "package": "setuptools",
+    "version": "80.9.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d78ebbfcc0620afdb616"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 80.9.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "admin/requirements-dev.txt",
+   "line": 273,
+   "snippet": "setuptools==80.9.0",
+   "reach": "reachable",
+   "trace": [
+    "admin.setup -> setuptools:setup  [admin/setup.py:20]",
+    "setuptools:setup -> setuptools:_install_setup_requires  [setuptools/__init__.py:114]",
+    "setuptools:_install_setup_requires -> setuptools:_fetch_build_eggs  [setuptools/__init__.py:87]",
+    "setuptools:_fetch_build_eggs -> setuptools.dist:Distribution.fetch_build_eggs  [setuptools/__init__.py:92]",
+    "setuptools.dist:Distribution.fetch_build_eggs -> setuptools.installer:_fetch_build_eggs  [setuptools/dist.py:766]",
+    "setuptools.installer:_fetch_build_eggs -> setuptools.installer:_fetch_build_egg_no_warn  [setuptools/installer.py:54]",
+    "setuptools.installer:_fetch_build_egg_no_warn -> setuptools.wheel:Wheel.install_as_egg  [setuptools/installer.py:126]",
+    "setuptools.wheel:Wheel.install_as_egg -> setuptools.wheel:Wheel._install_as_egg  [setuptools/wheel.py:125]",
+    "setuptools.wheel:Wheel._install_as_egg -> setuptools.wheel:Wheel._fix_namespace_packages  [setuptools/wheel.py:135]"
+   ],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "80.9.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "940fd858d9d95b7b50e5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-141",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.6.3: urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=Fal",
+   "path": "admin/requirements-dev.txt",
+   "line": 289,
+   "snippet": "urllib3==2.6.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44431",
+     "GHSA-qccp-gfcp-xxvc"
+    ],
+    "fixed": [
+     "2.7.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "urllib3",
+    "version": "2.6.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c63f25f837f4fd215e06"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-142",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.3: urllib3 is an HTTP client library for Python. From 2.6.0 to before 2.7.0, urllib3 could decompress the whole response instead of the requested portion (1) during the second HTTPResponse.read(amt=N) ca",
+   "path": "admin/requirements-dev.txt",
+   "line": 289,
+   "snippet": "urllib3==2.6.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44432",
+     "GHSA-mf9v-mfxr-j63j"
+    ],
+    "fixed": [
+     "2.7.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "urllib3",
+    "version": "2.6.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "475886583db6cc03b3ed"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4175",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.3: urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "path": "admin/requirements-dev.txt",
+   "line": 289,
+   "snippet": "urllib3==2.6.3",
+   "reach": "possible",
+   "trace": [
+    "securedrop.alembic.env:run_migrations_online -> urllib3.connection:HTTPSConnection.connect (dispatch)  [securedrop/alembic/env.py:67]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97687",
+     "GHSA-8988-9cw3-xx77"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.connection:HTTPSConnection._connect_tls_proxy",
+     "urllib3.connection:HTTPSConnection.connect",
+     "urllib3.poolmanager:ProxyManager.__init__"
+    ],
+    "package": "urllib3",
+    "version": "2.6.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "82c9780ef101bb861799"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4176",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.6.3: urllib3: Chunked Deflate streaming can enter an infinite loop",
+   "path": "admin/requirements-dev.txt",
+   "line": 289,
+   "snippet": "urllib3==2.6.3",
+   "reach": "possible",
+   "trace": [
+    "admin.securedrop_admin:OSType.detect -> urllib3.response:HTTPResponse.read (dispatch)  [admin/securedrop_admin/__init__.py:57]",
+    "urllib3.response:HTTPResponse.read -> urllib3.response:DeflateDecoder.has_unconsumed_tail (dispatch)  [urllib3/response.py:1101]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97688",
+     "GHSA-gh4c-6fx4-qh6g"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:DeflateDecoder.decompress",
+     "urllib3.response:DeflateDecoder.has_unconsumed_tail"
+    ],
+    "package": "urllib3",
+    "version": "2.6.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a71f3cdc1e1d7645acb8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4177",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.3: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "path": "admin/requirements-dev.txt",
+   "line": 289,
+   "snippet": "urllib3==2.6.3",
+   "reach": "possible",
+   "trace": [
+    "rq.utils:ColorizingStreamHandler.is_tty -> urllib3.response:HTTPResponse.stream (dispatch)  [rq/utils.py:109]",
+    "urllib3.response:HTTPResponse.stream -> urllib3.response:HTTPResponse.read_chunked  [urllib3/response.py:1250]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97689",
+     "GHSA-vxq7-64xx-v4gw"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:HTTPResponse._update_chunk_length",
+     "urllib3.response:HTTPResponse.read_chunked"
+    ],
+    "package": "urllib3",
+    "version": "2.6.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f13ffbe4e34c8a17cd49"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4011",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: Downloaded seed wheels (pip/setuptools) are not integrity-checked before use",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102930",
+     "GHSA-94p9-xgh2-xp45"
+    ],
+    "fixed": [
+     "21.7.12"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.seed.wheels.acquire:download_wheel"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4d62efad9a721937b560"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4012",
+   "severity": "MEDIUM",
+   "message": "virtualenv 20.36.1: virtualenv writes prompt values into pyvenv.cfg without sanitizing line boundaries, allowing configuration injection",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102938",
+     "GHSA-9h9j-4vrj-gf7g"
+    ],
+    "fixed": [
+     "21.7.11"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.create.pyenv_cfg:PyEnvCfg.write"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6bd9eaed455db2d81eb2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4013",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv bash and fish activation scripts execute commands embedded in paths",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102925",
+     "GHSA-p58f-9548-mpm2"
+    ],
+    "fixed": [
+     "21.7.13"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7547ffcb9904f9c4b3a2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4014",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: Command injection via --prompt in activate.bat (batch activator)",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102937",
+     "GHSA-x78j-v8h9-3j2q"
+    ],
+    "fixed": [
+     "21.7.12"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.activation.batch:BatchActivator.quote",
+     "virtualenv.create.pyenv_cfg:PyEnvCfg.write"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ce365a8d9810e4db18dd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4372",
+   "severity": "MEDIUM",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. From 21.14.8 until 21.14.10, the app-data seeder can leave an environment linked to temporary package files that virtualenv dele",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113713",
+     "GHSA-4f8h-vr72-p32c"
+    ],
+    "fixed": [
+     "21.14.10"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.seed.embed.via_app_data.via_app_data:FromAppData.__init__"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a85e75b8e5a7886e81cb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4374",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, the stdlib venv creator reads generated pyvenv.cfg with str.splitlines() and merges parsed keys over virtualen",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113715",
+     "GHSA-qmx5-4p3x-wvqf"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.create.via_global_ref.venv:Venv.set_pyenv_cfg"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "221b3a60de8e303baffb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4375",
+   "severity": "MEDIUM",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, the builtin creator calls ensure_dir() for executable, library, and package directories, and ensure_dir() acce",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113716",
+     "GHSA-cw65-gx24-rc82"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.create.via_global_ref.builtin.via_global_self_do:ViaGlobalRefVirtualenvBuiltin.create",
+     "virtualenv.create.via_global_ref.venv:Venv.create"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "eb1d7ff842cd8328de63"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4378",
+   "severity": "MEDIUM",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, PipInstall._uninstall_previous_version() accepts existing seed-package metadata and _uninstall_dist() joins en",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113719",
+     "GHSA-hhxq-47xx-j5xx"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.seed.embed.via_app_data.pip_install.base:PipInstall._uninstall_dist",
+     "virtualenv.seed.embed.via_app_data.pip_install.base:PipInstall._uninstall_previous_version"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "54ecc32f68cde43ee96c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4379",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, the app-data copy seeder uses shutil.copy() to copy cached package files into later environments, causing cach",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113720",
+     "GHSA-fc2g-4w5p-6whm"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.util.path._sync:copy",
+     "virtualenv.util.path._sync:copytree"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2d795e54fead868463ab"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4380",
+   "severity": "MEDIUM",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, ViaTemplateActivator._generate() removes an existing output only when Path.exists() is true, allowing a dangli",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113721",
+     "GHSA-558c-9hv2-4prj"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.activation.via_template:ViaTemplateActivator._generate",
+     "virtualenv.create.creator:Creator.add_cachedir_tag",
+     "virtualenv.create.creator:Creator.setup_ignore_vcs",
+     "virtualenv.create.pyenv_cfg:PyEnvCfg.write",
+     "virtualenv.create.via_global_ref.api:ViaGlobalRefApi.install_patch",
+     "virtualenv.create.via_global_ref.venv:Venv.create",
+     "virtualenv.seed.embed.via_app_data.pip_install.base:ScriptMakerCustom._write_script"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "964d985d7b48dcc3efd0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4381",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, virtualenv's ScriptMakerCustom and pip pass an incompletely quoted interpreter path to distlib ScriptMaker whe",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113722",
+     "GHSA-c978-59m8-c77v"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.seed.embed.pip_invoke:PipInvoke.run",
+     "virtualenv.seed.embed.via_app_data.pip_install.base:ScriptMakerCustom.__init__"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9cbab8266cf141399971"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4382",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.9, caller-supplied prompt text can become executable syntax in the bash activation prompt. An attacker must influ",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113723",
+     "GHSA-6w3r-xr62-4xcp"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5e72715d4e801dc26db2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4384",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.7, the bash activate script escapes the environment name for only one of the two passes bash makes over PS1, so a",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113725",
+     "GHSA-vxj4-q4g9-crj7"
+    ],
+    "fixed": [
+     "21.14.7"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4b7cc0da2fbd5ffa417f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4385",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.13.0, the bash activate script that zsh also sources leaves the environment name unescaped; from 21.13.0 until 21.14",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113726",
+     "GHSA-5vjq-rrrf-7h2q"
+    ],
+    "fixed": [
+     "21.14.4"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e7304463da1f900d4a8c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4386",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. Prior to 21.14.2, FishActivator inherits ViaTemplateActivator.quote(), which uses POSIX shlex.quote() even though fish interpret",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113732",
+     "GHSA-c947-3pg5-gm8q"
+    ],
+    "fixed": [
+     "21.14.2"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e7fd2611ecb4a4d79d03"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4387",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv is a tool for creating isolated virtual python environments. From 20.26.6 until 21.14.2, ViaTemplateActivator.instantiate_template() replaces placeholders one key at a time across the compl",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113776",
+     "GHSA-8rjx-v5ww-45pp"
+    ],
+    "fixed": [
+     "21.14.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.activation.via_template:ViaTemplateActivator.instantiate_template"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5138b3c44408cb7781f5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-394h-qwmc-48pf",
+   "severity": "HIGH",
+   "message": "virtualenv 20.36.1: virtualenv: Xonsh activation literals depend on the script decoding codec",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113718"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8f55ee43975b3445890f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-43mp-35q3-x3fq",
+   "severity": "MEDIUM",
+   "message": "virtualenv 20.36.1: virtualenv: Deletion recovery can change a symlink target's mode",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113724"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.util.path._sync:safe_delete",
+     "virtualenv.util.path._win:get_short_path_name"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b94501fa1f8083868b66"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-494p-63j8-28p3",
+   "severity": "LOW",
+   "message": "virtualenv 20.36.1: virtualenv: Downloaded wheel selection and caching precede verification",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113714"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.seed.embed.pip_invoke:PipInvoke.get_pip_install_cmd",
+     "virtualenv.seed.wheels.acquire:_find_downloaded_wheel",
+     "virtualenv.seed.wheels.acquire:download_wheel"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dd7ff0b3ddbed2147752"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cx28-75q4-x26q",
+   "severity": "LOW",
+   "message": "virtualenv 20.36.1: virtualenv: Pip seeding with download omits wheel digest verification",
+   "path": "admin/requirements-dev.txt",
+   "line": 314,
+   "snippet": "virtualenv==20.36.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113717"
+    ],
+    "fixed": [
+     "21.14.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "virtualenv.seed.embed.pip_invoke:PipInvoke.get_pip_install_cmd",
+     "virtualenv.seed.wheels.acquire:_find_downloaded_wheel",
+     "virtualenv.seed.wheels.acquire:download_wheel"
+    ],
+    "package": "virtualenv",
+    "version": "20.36.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0d8987344b27d507bfd5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1119",
+   "severity": "MEDIUM",
+   "message": "ansible 8.7.0: Ansible Community General Collection is vulnerable to exposure of sensitive information",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 3,
+   "snippet": "ansible==8.7.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-14010",
+     "GHSA-8ggh-xwr9-3373"
+    ],
+    "fixed": [
+     "12.2.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "ansible",
+    "version": "8.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e72afaf97d5169e8c3e4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1123",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.15.13: Ansible-Core vulnerable to content protections bypass",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 7,
+   "snippet": "ansible-core==2.15.13",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.callback_plugins.ansible_version_check -> ansible.plugins.callback  [install_files/ansible-base/callback_plugins/ansible_version_check.py:7]",
+    "ansible.plugins.callback -> ansible.parsing.yaml.dumper  [ansible/plugins/callback/__init__.py:36]",
+    "ansible.parsing.yaml.dumper -> ansible.template:AnsibleUndefined (ref)  [ansible/parsing/yaml/dumper.py:114]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-11079",
+     "GHSA-99w6-3xph-cx78"
+    ],
+    "fixed": [
+     "2.16.14rc1",
+     "2.17.7rc1",
+     "2.18.1rc1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "ansible.template:AnsibleUndefined",
+     "ansible.template:AnsibleUndefined.__contains__",
+     "ansible.template:AnsibleUndefined.__getattr__",
+     "ansible.template:AnsibleUndefined.__getitem__",
+     "ansible.template:AnsibleUndefined.__repr__",
+     "ansible.template.native_helpers:ansible_concat",
+     "ansible.template.native_helpers:ansible_eval_concat",
+     "ansible.template.native_helpers:ansible_native_concat",
+     "ansible.vars.hostvars:HostVars.__iter__",
+     "ansible.vars.hostvars:HostVars.__len__"
+    ],
+    "package": "ansible-core",
+    "version": "2.15.13",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9c11917b51b6f1a724fb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1124",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.15.13: Ansible vulnerable to Insertion of Sensitive Information into Log File",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 7,
+   "snippet": "ansible-core==2.15.13",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-8775",
+     "GHSA-jpxc-vmjf-9fcj"
+    ],
+    "fixed": [
+     "2.16.13",
+     "2.17.6"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.module_utils.basic:AnsibleModule._return_formatted"
+    ],
+    "package": "ansible-core",
+    "version": "2.15.13",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d9822cc8afa21836ea46"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3458",
+   "severity": "HIGH",
+   "message": "ansible-core 2.15.13: ansible-core: Argument injection in ansible-galaxy role install leads to arbitrary code execution",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 7,
+   "snippet": "ansible-core==2.15.13",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-11332",
+     "GHSA-w8p5-mx5w-cpqj"
+    ],
+    "fixed": [
+     "2.16.19rc1",
+     "2.18.18rc1",
+     "2.19.11rc1",
+     "2.20.7rc1",
+     "2.21.1rc1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.utils.galaxy:scm_archive_resource"
+    ],
+    "package": "ansible-core",
+    "version": "2.15.13",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "19688e778b9407b83099"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3552",
+   "severity": "HIGH",
+   "message": "cryptography 46.0.7: cryptography: PKCS#7 EnvelopedData decryption exposes a Bleichenbacher oracle through distinguishable errors and timing",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 157,
+   "snippet": "cryptography==46.0.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-69247",
+     "GHSA-g6cj-pr64-35w5"
+    ],
+    "fixed": [
+     "50.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "cryptography",
+    "version": "46.0.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d07f415decb95d26213b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3553",
+   "severity": "HIGH",
+   "message": "cryptography 46.0.7: python-cryptography: Duplicate self-signed intermediates can cause exponential path-building",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 157,
+   "snippet": "cryptography==46.0.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-69249",
+     "GHSA-jwv3-5hgf-82ww"
+    ],
+    "fixed": [
+     "49.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "cryptography",
+    "version": "46.0.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7910931e705a627e4956"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3554",
+   "severity": "MEDIUM",
+   "message": "cryptography 46.0.7: python-cryptography verifier accepts wildcard DNS names allowing escape from permittedSubtrees",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 157,
+   "snippet": "cryptography==46.0.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-69248",
+     "GHSA-m2h6-j472-rp4c"
+    ],
+    "fixed": [
+     "49.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "cryptography",
+    "version": "46.0.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b2951f20daccbdd24d33"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-537c-gmf6-5ccf",
+   "severity": "HIGH",
+   "message": "cryptography 46.0.7: Vulnerable OpenSSL included in cryptography wheels",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 157,
+   "snippet": "cryptography==46.0.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "48.0.1"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "cryptography",
+    "version": "46.0.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f461227b3faa3c900900"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2858",
+   "severity": "LOW",
+   "message": "paramiko 4.0.0: Paramiko rsakey.py allows the SHA-1 algorithm",
+   "path": "admin/requirements-testinfra.txt",
+   "line": 334,
+   "snippet": "paramiko==4.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44405",
+     "GHSA-r374-rxx8-8654"
+    ],
+    "fixed": [
+     "5.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "paramiko.client:SSHClient.connect",
+     "paramiko.rsakey:RSAKey",
+     "paramiko.rsakey:RSAKey.identifiers",
+     "paramiko.transport:Transport",
+     "paramiko.transport:Transport.connect"
+    ],
+    "package": "paramiko",
+    "version": "4.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "af6335dbb3c480fe7ee3"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3447",
+   "severity": "MEDIUM",
+   "message": "setuptools 79.0.1: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude,",
+   "path": "securedrop/requirements/bootstrap-requirements.txt",
+   "line": 14,
+   "snippet": "setuptools==79.0.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59890",
+     "GHSA-h35f-9h28-mq5c"
+    ],
+    "fixed": [
+     "83.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "setuptools.command.egg_info:translate_pattern"
+    ],
+    "package": "setuptools",
+    "version": "79.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "135135e24074ab9ab8f2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 79.0.1: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "securedrop/requirements/bootstrap-requirements.txt",
+   "line": 14,
+   "snippet": "setuptools==79.0.1",
+   "reach": "reachable",
+   "trace": [
+    "admin.setup -> setuptools:setup  [admin/setup.py:20]",
+    "setuptools:setup -> setuptools:_install_setup_requires  [setuptools/__init__.py:114]",
+    "setuptools:_install_setup_requires -> setuptools:_fetch_build_eggs  [setuptools/__init__.py:87]",
+    "setuptools:_fetch_build_eggs -> setuptools.dist:Distribution.fetch_build_eggs  [setuptools/__init__.py:92]",
+    "setuptools.dist:Distribution.fetch_build_eggs -> setuptools.installer:_fetch_build_eggs  [setuptools/dist.py:766]",
+    "setuptools.installer:_fetch_build_eggs -> setuptools.installer:_fetch_build_egg_no_warn  [setuptools/installer.py:54]",
+    "setuptools.installer:_fetch_build_egg_no_warn -> setuptools.wheel:Wheel.install_as_egg  [setuptools/installer.py:126]",
+    "setuptools.wheel:Wheel.install_as_egg -> setuptools.wheel:Wheel._install_as_egg  [setuptools/wheel.py:125]",
+    "setuptools.wheel:Wheel._install_as_egg -> setuptools.wheel:Wheel._fix_namespace_packages  [setuptools/wheel.py:135]"
+   ],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "79.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "eb82c1b98dcd0dbb280c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1119",
+   "severity": "MEDIUM",
+   "message": "ansible 6.7.0: Ansible Community General Collection is vulnerable to exposure of sensitive information",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 7,
+   "snippet": "ansible==6.7.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-14010",
+     "GHSA-8ggh-xwr9-3373"
+    ],
+    "fixed": [
+     "12.2.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "ansible",
+    "version": "6.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d7ba2a49b3e5b8faf355"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1120",
+   "severity": "MEDIUM",
+   "message": "ansible 6.7.0: Ansible symlink attack vulnerability",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 7,
+   "snippet": "ansible==6.7.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2023-5115",
+     "GHSA-jpvw-p8pr-9g2x"
+    ],
+    "fixed": [
+     "8.5.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.galaxy.role:GalaxyRole.install"
+    ],
+    "package": "ansible",
+    "version": "6.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "99e20ee4682d55ffa9e0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-768",
+   "severity": "HIGH",
+   "message": "ansible 6.7.0: Ansible leaks password to logs",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 7,
+   "snippet": "ansible==6.7.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2022-3697",
+     "GHSA-cpx3-93w7-457x"
+    ],
+    "fixed": [
+     "7.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "ansible",
+    "version": "6.7.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "55d3c5bb463509e70672"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2024-36",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.13.7: An information disclosure flaw was found in ansible-core due to a failure to respect the ANSIBLE_NO_LOG configuration in some scenarios. It was discovered that information is still included in the out",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-0690",
+     "GHSA-h24r-m9qc-pvpg"
+    ],
+    "fixed": [
+     "2.14.14",
+     "2.14.4",
+     "2.15.9",
+     "2.16.3"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.playbook.base:Base",
+     "ansible.playbook.play_context:PlayContext.set_task_and_variable_override"
+    ],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "095256d937727803ab29"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1121",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.13.7: ansible-core Incorrect Authorization vulnerability",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-9902",
+     "GHSA-32p4-gm2c-wmch"
+    ],
+    "fixed": [
+     "2.14.18rc1",
+     "2.15.13rc1",
+     "2.16.13rc1",
+     "2.17.6rc1",
+     "2.18.0rc2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.modules.user:User.ssh_key_gen"
+    ],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5f048273ef37228fc324"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1122",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.13.7: Ansible template injection vulnerability",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.callback_plugins.ansible_version_check -> ansible.plugins.callback  [install_files/ansible-base/callback_plugins/ansible_version_check.py:7]",
+    "ansible.plugins.callback -> ansible.utils.unsafe_proxy:AnsibleUnsafeText (ref)  [ansible/plugins/callback/__init__.py:53]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2023-5764",
+     "GHSA-7j69-qfc3-2fq9"
+    ],
+    "fixed": [
+     "2.14.12",
+     "2.15.8",
+     "2.16.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "ansible.module_utils.common.json:AnsibleJSONEncoder.default",
+     "ansible.module_utils.common.json:_preprocess_unsafe_encode",
+     "ansible.parsing.yaml.dumper:represent_binary",
+     "ansible.parsing.yaml.dumper:represent_unicode",
+     "ansible.playbook.conditional:Conditional._check_conditional",
+     "ansible.plugins.action.assert:ActionModule.run",
+     "ansible.plugins.callback:_pretty_represent_str",
+     "ansible.plugins.filter.core:from_yaml",
+     "ansible.plugins.filter.core:from_yaml_all",
+     "ansible.plugins.lookup.first_found:_split_on",
+     "ansible.template:AnsibleContext",
+     "ansible.utils.unsafe_proxy:AnsibleUnsafeBytes"
+    ],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "821f1e310fb013356e8f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1123",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.13.7: Ansible-Core vulnerable to content protections bypass",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.callback_plugins.ansible_version_check -> ansible.plugins.callback  [install_files/ansible-base/callback_plugins/ansible_version_check.py:7]",
+    "ansible.plugins.callback -> ansible.parsing.yaml.dumper  [ansible/plugins/callback/__init__.py:36]",
+    "ansible.parsing.yaml.dumper -> ansible.template:AnsibleUndefined (ref)  [ansible/parsing/yaml/dumper.py:114]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-11079",
+     "GHSA-99w6-3xph-cx78"
+    ],
+    "fixed": [
+     "2.16.14rc1",
+     "2.17.7rc1",
+     "2.18.1rc1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "ansible.template:AnsibleUndefined",
+     "ansible.template:AnsibleUndefined.__contains__",
+     "ansible.template:AnsibleUndefined.__getattr__",
+     "ansible.template:AnsibleUndefined.__getitem__",
+     "ansible.template:AnsibleUndefined.__repr__",
+     "ansible.template.native_helpers:ansible_concat",
+     "ansible.template.native_helpers:ansible_eval_concat",
+     "ansible.template.native_helpers:ansible_native_concat",
+     "ansible.vars.hostvars:HostVars.__iter__",
+     "ansible.vars.hostvars:HostVars.__len__"
+    ],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "98b942b4da9edc78974c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1124",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.13.7: Ansible vulnerable to Insertion of Sensitive Information into Log File",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-8775",
+     "GHSA-jpxc-vmjf-9fcj"
+    ],
+    "fixed": [
+     "2.16.13",
+     "2.17.6"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.module_utils.basic:AnsibleModule._return_formatted"
+    ],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1c9cce02860ea37a4854"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1125",
+   "severity": "MEDIUM",
+   "message": "ansible-core 2.13.7: Ansible may expose private key",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2023-4237",
+     "GHSA-ww3m-ffrm-qvqv"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2e2d8d6bd9366c52bf1c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3458",
+   "severity": "HIGH",
+   "message": "ansible-core 2.13.7: ansible-core: Argument injection in ansible-galaxy role install leads to arbitrary code execution",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 19,
+   "snippet": "ansible-core==2.13.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-11332",
+     "GHSA-w8p5-mx5w-cpqj"
+    ],
+    "fixed": [
+     "2.16.19rc1",
+     "2.18.18rc1",
+     "2.19.11rc1",
+     "2.20.7rc1",
+     "2.21.1rc1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "ansible.utils.galaxy:scm_archive_resource"
+    ],
+    "package": "ansible-core",
+    "version": "2.13.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d6ab6979717d299eca24"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4024",
+   "severity": "MEDIUM",
+   "message": "anyio 4.11.0: AnyIO process-pool workers can block indefinitely on undrained stderr",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 27,
+   "snippet": "anyio==4.11.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-64847",
+     "GHSA-5p39-cfhj-2xmp"
+    ],
+    "fixed": [
+     "4.14.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "anyio.to_process:process_worker"
+    ],
+    "package": "anyio",
+    "version": "4.11.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "62d1886f73a167cd665f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4025",
+   "severity": "CRITICAL",
+   "message": "anyio 4.11.0: AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 27,
+   "snippet": "anyio==4.11.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-63374",
+     "GHSA-82r6-8w77-94w6"
+    ],
+    "fixed": [
+     "4.14.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "anyio._core._sockets:getaddrinfo",
+     "anyio.streams.tls:TLSStream.wrap"
+    ],
+    "package": "anyio",
+    "version": "4.11.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a8f705408855859c9f62"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-88pj-cgpg-492r",
+   "severity": "HIGH",
+   "message": "bracex 2.3.post1: Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 119,
+   "snippet": "bracex==2.3.post1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-62980"
+    ],
+    "fixed": [
+     "2.7"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "bracex:ExpandBrace.get_literals"
+    ],
+    "package": "bracex",
+    "version": "2.3.post1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "aa9094a82106282afd45"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f5rx-pv38-28f9",
+   "severity": "HIGH",
+   "message": "bracex 2.3.post1: Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 119,
+   "snippet": "bracex==2.3.post1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-63185"
+    ],
+    "fixed": [
+     "3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "bracex:ExpandBrace.__init__",
+     "bracex:ExpandBrace.expand",
+     "bracex:ExpandBrace.get_char_range",
+     "bracex:ExpandBrace.get_int_range",
+     "bracex:ExpandBrace.get_literals",
+     "bracex:ExpandBrace.get_range",
+     "bracex:ExpandBrace.get_sequence",
+     "bracex:ExpandBrace.squash",
+     "bracex:ExpandBrace.update_count",
+     "bracex:ExpandBrace.update_count_seq",
+     "bracex:expand",
+     "bracex:iexpand"
+    ],
+    "package": "bracex",
+    "version": "2.3.post1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ca31461f2867da3e321b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q3p5-v4g2-85hm",
+   "severity": "HIGH",
+   "message": "bracex 2.3.post1: Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 119,
+   "snippet": "bracex==2.3.post1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-62981"
+    ],
+    "fixed": [
+     "2.7"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "bracex:ExpandBrace.get_sequence"
+    ],
+    "package": "bracex",
+    "version": "2.3.post1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "508d7967e49488cb035a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1307",
+   "severity": "MEDIUM",
+   "message": "dnspython 1.15.0: Potential DoS via the Tudoor mechanism in eventlet and dnspython",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 323,
+   "snippet": "dnspython==1.15.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2023-29483",
+     "GHSA-3rq5-2g8h-59hc"
+    ],
+    "fixed": [
+     "2.6.1"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "dnspython",
+    "version": "1.15.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "54a303cc51006c0330e8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-45c3-73f7-pv4m",
+   "severity": "HIGH",
+   "message": "dnspython 1.15.0: dnspython dns.name.from_wire_parser() excessive CPU use",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 323,
+   "snippet": "dnspython==1.15.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114605"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "dnspython",
+    "version": "1.15.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acee6eb9098c4ef92b75"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vvf4-9x63-8xvv",
+   "severity": "HIGH",
+   "message": "dnspython 1.15.0: dnspython has excessive memory and CPU use",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 323,
+   "snippet": "dnspython==1.15.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-128089"
+    ],
+    "fixed": [
+     "2.9.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "dns.rdtypes.IN.WKS:WKS.__init__",
+     "dns.rdtypes.IN.WKS:WKS.from_text"
+    ],
+    "package": "dnspython",
+    "version": "1.15.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3d49a2a1d9950d812d6d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-87",
+   "severity": "HIGH",
+   "message": "lxml 6.0.2: lxml is a library for processing XML and HTML in the Python language. Prior to 6.1.0, using either of the two parsers in the default configuration (with resolve_entities=True) allows untrusted XML inp",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 428,
+   "snippet": "lxml==6.0.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-41066",
+     "GHSA-vfmq-68hx-4jfw"
+    ],
+    "fixed": [
+     "6.1.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "lxml",
+    "version": "6.0.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b3c58385ac208a6fd49b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1617",
+   "severity": "HIGH",
+   "message": "mcp 1.16.0: Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-66416",
+     "GHSA-9h52-p55h-vw2f"
+    ],
+    "fixed": [
+     "1.23.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.server.fastmcp.server:FastMCP.__init__"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "803341c8a090fe6c8eae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3482",
+   "severity": "HIGH",
+   "message": "mcp 1.16.0: MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-52869",
+     "GHSA-jpw9-pfvf-9f58"
+    ],
+    "fixed": [
+     "1.27.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.server.auth.provider:AccessToken",
+     "mcp.server.auth.provider:AuthorizationCode",
+     "mcp.server.auth.provider:RefreshToken",
+     "mcp.server.sse:SseServerTransport",
+     "mcp.server.sse:SseServerTransport.__init__",
+     "mcp.server.sse:SseServerTransport.connect_sse",
+     "mcp.server.sse:SseServerTransport.handle_post_message",
+     "mcp.server.streamable_http_manager:StreamableHTTPSessionManager.__init__",
+     "mcp.server.streamable_http_manager:StreamableHTTPSessionManager._handle_stateful_request",
+     "mcp.server.streamable_http_manager:StreamableHTTPSessionManager.run"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a881e65ad70bc7ba5017"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3483",
+   "severity": "HIGH",
+   "message": "mcp 1.16.0: MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59950",
+     "GHSA-vj7q-gjh5-988w"
+    ],
+    "fixed": [
+     "1.28.1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.server.transport_security:TransportSecurityMiddleware.validate_request",
+     "mcp.server.websocket:websocket_server"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "68f254eaf739981b1beb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-5h93-6whr-6q8j",
+   "severity": "MEDIUM",
+   "message": "mcp 1.16.0: Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects carrying custom headers and bodies",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-116685"
+    ],
+    "fixed": [
+     "1.30.0",
+     "2.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.client.sse:sse_client",
+     "mcp.client.streamable_http:StreamableHTTPTransport._handle_post_request",
+     "mcp.client.streamable_http:StreamableHTTPTransport._handle_resumption_request",
+     "mcp.client.streamable_http:StreamableHTTPTransport.handle_get_stream",
+     "mcp.client.streamable_http:StreamableHTTPTransport.terminate_session",
+     "mcp.shared._httpx_utils:create_mcp_http_client"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c06e33641fe23a727652"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-84m7-p3x7-pcfv",
+   "severity": "HIGH",
+   "message": "mcp 1.16.0: MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59951"
+    ],
+    "fixed": [
+     "1.30.0",
+     "2.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.server.fastmcp.server:FastMCP.__init__",
+     "mcp.server.fastmcp.server:FastMCP.streamable_http_app",
+     "mcp.server.fastmcp.server:Settings",
+     "mcp.server.streamable_http:StreamableHTTPServerTransport.__init__",
+     "mcp.server.streamable_http:StreamableHTTPServerTransport._handle_get_request",
+     "mcp.server.streamable_http:StreamableHTTPServerTransport._handle_post_request",
+     "mcp.server.streamable_http:StreamableHTTPServerTransport.connect",
+     "mcp.server.streamable_http:StreamableHTTPServerTransport.handle_request",
+     "mcp.server.streamable_http_manager:StreamableHTTPSessionManager.__init__",
+     "mcp.server.streamable_http_manager:StreamableHTTPSessionManager._handle_stateful_request",
+     "mcp.server.streamable_http_manager:StreamableHTTPSessionManager._handle_stateless_request"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5f3c6cd28024278b5226"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rwrf-2pqf-9j8j",
+   "severity": "MEDIUM",
+   "message": "mcp 1.16.0: Model Context Protocol Python SDK: Client fetched server-chosen $ref URLs while validating tool results against output schemas",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-116686"
+    ],
+    "fixed": [
+     "1.30.0",
+     "2.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.client.session:ClientSession._validate_tool_result"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dc1a8666080aff03aa6c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-w4fh-qvv9-3v23",
+   "severity": "MEDIUM",
+   "message": "mcp 1.16.0: Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-116684"
+    ],
+    "fixed": [
+     "1.30.0",
+     "2.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.server.auth.middleware.bearer_auth:BearerAuthBackend.__init__",
+     "mcp.server.auth.middleware.bearer_auth:BearerAuthBackend.authenticate",
+     "mcp.server.auth.provider:RefreshToken",
+     "mcp.server.auth.settings:AuthSettings",
+     "mcp.server.fastmcp.server:FastMCP.sse_app",
+     "mcp.server.fastmcp.server:FastMCP.streamable_http_app"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d5a1b147ab9a7ef89524"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qx49-fqc8-xw99",
+   "severity": "HIGH",
+   "message": "mcp 1.16.0: Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 632,
+   "snippet": "mcp==1.16.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-115563"
+    ],
+    "fixed": [
+     "1.30.0",
+     "2.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "mcp.shared.auth:OAuthClientInformationFull"
+    ],
+    "package": "mcp",
+    "version": "1.16.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "aee09526e0c67c3f66ae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xcq7-p3pf-p88h",
+   "severity": "MEDIUM",
+   "message": "opentelemetry-api 1.37.0: OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 654,
+   "snippet": "opentelemetry-api==1.37.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114603"
+    ],
+    "fixed": [
+     "1.45.1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator.extract",
+     "opentelemetry.trace.span:TraceState.from_header",
+     "opentelemetry.trace.span:_delimiter_pattern",
+     "opentelemetry.trace.span:_member_pattern"
+    ],
+    "package": "opentelemetry-api",
+    "version": "1.37.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ea15643b92a29761e9f1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mf5v-w3w3-f6cg",
+   "severity": "MEDIUM",
+   "message": "opentelemetry-api 1.37.0: OpenTelemetry Python API: Denial of service through quadratic-time traceparent parsing",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 654,
+   "snippet": "opentelemetry-api==1.37.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126360"
+    ],
+    "fixed": [
+     "1.45.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator",
+     "opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator.extract",
+     "opentelemetry.sdk.metrics._internal._view_instrument_match:_ViewInstrumentMatch.__init__",
+     "opentelemetry.sdk.metrics._internal._view_instrument_match:_ViewInstrumentMatch.collect",
+     "opentelemetry.sdk.metrics._internal._view_instrument_match:_ViewInstrumentMatch.consume_measurement",
+     "opentelemetry.sdk.metrics._internal.export:InMemoryMetricReader.__init__",
+     "opentelemetry.sdk.metrics._internal.export:MetricReader.__init__",
+     "opentelemetry.sdk.metrics._internal.export:PeriodicExportingMetricReader.__init__",
+     "opentelemetry.sdk.metrics._internal.measurement_consumer:SynchronousMeasurementConsumer.__init__",
+     "opentelemetry.sdk.metrics._internal.metric_reader_storage:MetricReaderStorage.__init__",
+     "opentelemetry.sdk.metrics._internal.metric_reader_storage:MetricReaderStorage._get_or_init_view_instrument_match",
+     "opentelemetry.sdk.metrics._internal.metric_reader_storage:MetricReaderStorage._handle_view_instrument_match"
+    ],
+    "package": "opentelemetry-api",
+    "version": "1.37.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a739f9e3802213dabf6f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1758",
+   "severity": "MEDIUM",
+   "message": "paramiko 2.12.0: Prefix Truncation Attack against ChaCha20-Poly1305 and Encrypt-then-MAC aka Terrapin",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 713,
+   "snippet": "paramiko==2.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2023-48795",
+     "GHSA-45x7-px36-x8w8"
+    ],
+    "fixed": [
+     "3.4.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "paramiko",
+    "version": "2.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8474281f9b88757fd891"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2858",
+   "severity": "LOW",
+   "message": "paramiko 2.12.0: Paramiko rsakey.py allows the SHA-1 algorithm",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 713,
+   "snippet": "paramiko==2.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44405",
+     "GHSA-r374-rxx8-8654"
+    ],
+    "fixed": [
+     "5.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "paramiko.client:SSHClient.connect",
+     "paramiko.rsakey:RSAKey",
+     "paramiko.rsakey:RSAKey.identifiers",
+     "paramiko.transport:Transport",
+     "paramiko.transport:Transport.connect"
+    ],
+    "package": "paramiko",
+    "version": "2.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "df24c17be9ab7139ae3a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2987",
+   "severity": "LOW",
+   "message": "pygments 2.17.2: Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 916,
+   "snippet": "pygments==2.17.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-4539",
+     "GHSA-5239-wwwm-4pmq"
+    ],
+    "fixed": [
+     "2.20.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "pygments.lexers.archetype:AdlLexer",
+     "pygments.lexers.archetype:AtomsLexer"
+    ],
+    "package": "pygments",
+    "version": "2.17.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "370e08ad6c6f3e169a10"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-22qq-2fwx-7p67",
+   "severity": "MEDIUM",
+   "message": "pylint 3.2.7: Pylint: Arbitrary code execution via pickle deserialization of the stats cache in PYLINT_HOME",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 920,
+   "snippet": "pylint==3.2.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114608"
+    ],
+    "fixed": [
+     "4.0.9"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "pylint.lint.caching:load_results",
+     "pylint.lint.caching:save_results"
+    ],
+    "package": "pylint",
+    "version": "3.2.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "03f408c0246b2f8c8d8b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2270",
+   "severity": "MEDIUM",
+   "message": "python-dotenv 1.2.1: python-dotenv reads key-value pairs from a .env file and can set them as environment variables. Prior to version 1.2.2, `set_key()` and `unset_key()` in python-dotenv follow symbolic links when rewrit",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 972,
+   "snippet": "python-dotenv==1.2.1",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.config:Config.__init__ -> dotenv  [uvicorn/config.py:328]",
+    "dotenv -> dotenv.main  [dotenv/__init__.py:3]",
+    "dotenv.main -> dotenv.main:rewrite (ref)  [dotenv/main.py:142]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-28684",
+     "GHSA-mf9w-mj56-hr94"
+    ],
+    "fixed": [
+     "1.2.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "dotenv.main:rewrite",
+     "dotenv.main:set_key",
+     "dotenv.main:unset_key"
+    ],
+    "package": "python-dotenv",
+    "version": "1.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3939c06680a5cd226827"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3036",
+   "severity": "HIGH",
+   "message": "python-multipart 0.0.22: python-multipart: Quadratic-time querystring parsing with semicolon separators causes CPU denial of service",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 980,
+   "snippet": "python-multipart==0.0.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-53539",
+     "GHSA-5rvq-cxj2-64vf"
+    ],
+    "fixed": [
+     "0.0.30"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "python-multipart",
+    "version": "0.0.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c2e074a5a9a77c1daad5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3037",
+   "severity": "LOW",
+   "message": "python-multipart 0.0.22: python-multipart: Semicolon treated as querystring field separator enables parameter smuggling",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 980,
+   "snippet": "python-multipart==0.0.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-53538",
+     "GHSA-6jv3-5f52-599m"
+    ],
+    "fixed": [
+     "0.0.30"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "python-multipart",
+    "version": "0.0.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2d190d8350db61f406ea"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3038",
+   "severity": "MEDIUM",
+   "message": "python-multipart 0.0.22: python-multipart affected by Denial of Service via large multipart preamble or epilogue data",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 980,
+   "snippet": "python-multipart==0.0.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-40347",
+     "GHSA-mj87-hwqh-73pj"
+    ],
+    "fixed": [
+     "0.0.26"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "python-multipart",
+    "version": "0.0.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1376967542ed6012d1b2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3039",
+   "severity": "HIGH",
+   "message": "python-multipart 0.0.22: python-multipart has Denial of Service via unbounded multipart part headers",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 980,
+   "snippet": "python-multipart==0.0.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-42561",
+     "GHSA-pp6c-gr5w-3c5g"
+    ],
+    "fixed": [
+     "0.0.27"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "python-multipart",
+    "version": "0.0.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9650825b5221dd447e6c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3040",
+   "severity": "LOW",
+   "message": "python-multipart 0.0.22: python-multipart: Negative Content-Length in parse_form buffers the entire body in memory",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 980,
+   "snippet": "python-multipart==0.0.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-53540",
+     "GHSA-v9pg-7xvm-68hf"
+    ],
+    "fixed": [
+     "0.0.31"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "python-multipart",
+    "version": "0.0.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "305bf19c383479751ad4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3041",
+   "severity": "LOW",
+   "message": "python-multipart 0.0.22: python-multipart: Content-Disposition parameter smuggling via RFC 2231/5987 extended parameters",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 980,
+   "snippet": "python-multipart==0.0.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-53537",
+     "GHSA-vffw-93wf-4j4q"
+    ],
+    "fixed": [
+     "0.0.30"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "python-multipart",
+    "version": "0.0.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "02efb0f3111ffc9c3da6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1872",
+   "severity": "MEDIUM",
+   "message": "requests 2.31.0: Requests vulnerable to .netrc credentials leak via malicious URLs",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1060,
+   "snippet": "requests==2.31.0",
+   "reach": "reachable",
+   "trace": [
+    "securedrop.upload-screenshots:WeblateUploader.get_existing_screenshots -> requests.sessions:Session.get  [securedrop/upload-screenshots.py:124]",
+    "requests.sessions:Session.get -> requests.sessions:Session.request  [requests/sessions.py:602]",
+    "requests.sessions:Session.request -> requests.sessions:Session.prepare_request  [requests/sessions.py:575]",
+    "requests.sessions:Session.prepare_request -> requests.utils:get_netrc_auth  [requests/sessions.py:481]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-47081",
+     "GHSA-9hjg-9r4m-mvj7"
+    ],
+    "fixed": [
+     "2.32.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "requests.utils:get_netrc_auth"
+    ],
+    "package": "requests",
+    "version": "2.31.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ed5a355c78ee4d07703c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1873",
+   "severity": "MEDIUM",
+   "message": "requests 2.31.0: Requests `Session` object does not verify requests after making first request with verify=False",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1060,
+   "snippet": "requests==2.31.0",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.lifespan.on:LifespanOn.main -> requests.adapters:HTTPAdapter.send (dispatch)  [uvicorn/lifespan/on.py:86]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-35195",
+     "GHSA-9wx4-h78v-vm56"
+    ],
+    "fixed": [
+     "2.32.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "requests.adapters:HTTPAdapter.send"
+    ],
+    "package": "requests",
+    "version": "2.31.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7c453206b90a8d109b5c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2275",
+   "severity": "MEDIUM",
+   "message": "requests 2.31.0: Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1060,
+   "snippet": "requests==2.31.0",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.lifespan.on:LifespanOn.main -> requests.adapters:HTTPAdapter.send (dispatch)  [uvicorn/lifespan/on.py:86]",
+    "requests.adapters:HTTPAdapter.send -> requests.adapters:HTTPAdapter.cert_verify  [requests/adapters.py:616]",
+    "requests.adapters:HTTPAdapter.cert_verify -> requests.utils:extract_zipped_paths  [requests/adapters.py:300]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-25645",
+     "GHSA-gc5v-m9x4-r6x2"
+    ],
+    "fixed": [
+     "2.33.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "requests.utils:extract_zipped_paths"
+    ],
+    "package": "requests",
+    "version": "2.31.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "92fbb8bb7721dc3b0868"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-161",
+   "severity": "MEDIUM",
+   "message": "starlette 0.50.0: BadHost: Missing Host header validation poisons request.url.path, bypassing path-based security checks",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1316,
+   "snippet": "starlette==0.50.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48710",
+     "GHSA-86qp-5c8j-p5mr",
+     "X41-2026-002"
+    ],
+    "fixed": [
+     "1.0.1"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "starlette.datastructures:URL.__init__"
+    ],
+    "package": "starlette",
+    "version": "0.50.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ecfeeda7c77ad50999bb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2280",
+   "severity": "MEDIUM",
+   "message": "starlette 0.50.0: Starlette is a lightweight ASGI framework/toolkit. In versions 1.0.1 and below, when dispatching a request, HTTPEndpoint selects the handler by lowercasing the HTTP method and looking it up as an attr",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1316,
+   "snippet": "starlette==0.50.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48817",
+     "GHSA-x746-7m8f-x49c"
+    ],
+    "fixed": [
+     "1.1.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "starlette",
+    "version": "0.50.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "74ebae67196733625408"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2281",
+   "severity": "HIGH",
+   "message": "starlette 0.50.0: Starlette is a lightweight ASGI framework/toolkit. In versions 1.0.1 and earlier, StaticFiles on Windows is vulnerable to SSRF. An UNC path such as \\\\attacker.com\\share can cause os.path.realpath to i",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1316,
+   "snippet": "starlette==0.50.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48818",
+     "GHSA-wqp7-x3pw-xc5r"
+    ],
+    "fixed": [
+     "1.1.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "starlette.staticfiles:StaticFiles.lookup_path"
+    ],
+    "package": "starlette",
+    "version": "0.50.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3a268e420263d049cfc9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-248",
+   "severity": "MEDIUM",
+   "message": "starlette 0.50.0: Starlette is a lightweight ASGI framework/toolkit. Prior to 1.3.0, the HTTP request path is not validated before being used to reconstruct request.url. Because request.url is rebuilt by concatenating ",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1316,
+   "snippet": "starlette==0.50.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-54282",
+     "GHSA-jp82-jpqv-5vv3"
+    ],
+    "fixed": [
+     "1.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "starlette",
+    "version": "0.50.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7ca86d7b2e0576e28cea"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-249",
+   "severity": "HIGH",
+   "message": "starlette 0.50.0: Starlette is a lightweight ASGI framework/toolkit. From 0.4.1 until 1.3.1, request.form() accepts max_fields and max_part_size to bound resource consumption while parsing form data. These limits are e",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1316,
+   "snippet": "starlette==0.50.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-54283",
+     "GHSA-82w8-qh3p-5jfq"
+    ],
+    "fixed": [
+     "1.3.1"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "starlette",
+    "version": "0.50.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e7507c97b64e1f5760ba"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-53pm-wgxf-c6qf",
+   "severity": "MEDIUM",
+   "message": "wcmatch 8.4: wcmatch: Polynomial-time ReDoS when matching untrusted names against multi-star patterns (default flags)",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1394,
+   "snippet": "wcmatch==8.4",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132276"
+    ],
+    "fixed": [
+     "11.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "wcmatch._wcparse:WcParse.__init__",
+     "wcmatch._wcparse:WcParse._handle_star",
+     "wcmatch._wcparse:WcParse.parse_extend",
+     "wcmatch._wcparse:WcParse.root"
+    ],
+    "package": "wcmatch",
+    "version": "8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "565d599fd72ae040a251"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-5fhc-4v76-7q52",
+   "severity": "MEDIUM",
+   "message": "wcmatch 8.4: Wildcard Match: Polynomial-time ReDoS when matching untrusted paths against patterns with several `**` (`GLOBSTAR`)",
+   "path": "securedrop/requirements/develop-requirements.txt",
+   "line": 1394,
+   "snippet": "wcmatch==8.4",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-141598"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "wcmatch._wcparse:WcParse.__init__",
+     "wcmatch._wcparse:WcParse._handle_star",
+     "wcmatch._wcparse:WcParse.root"
+    ],
+    "package": "wcmatch",
+    "version": "8.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a0f4a63c0db60f12ff5c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2023-62",
+   "severity": "HIGH",
+   "message": "flask 2.0.3: Flask is a lightweight WSGI web application framework. When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by the proxy",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 176,
+   "snippet": "flask==2.0.3",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.supervisors.multiprocess:Multiprocess.handle_signals -> flask.app:Flask.handle_exception (dispatch)  [uvicorn/supervisors/multiprocess.py:185]",
+    "flask.app:Flask.handle_exception -> flask.app:Flask.finalize_request  [flask/app.py:1442]",
+    "flask.app:Flask.finalize_request -> flask.app:Flask.process_response  [flask/app.py:1540]",
+    "flask.app:Flask.process_response -> flask.sessions:SecureCookieSessionInterface.save_session (dispatch)  [flask/app.py:1888]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2023-30861",
+     "GHSA-m2qf-hxjv-5gpq"
+    ],
+    "fixed": [
+     "2.2.5",
+     "2.3.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "flask.sessions:SecureCookieSessionInterface.save_session"
+    ],
+    "package": "flask",
+    "version": "2.0.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d1105ca6623872597819"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2151",
+   "severity": "MEDIUM",
+   "message": "flask 2.0.3: Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Us",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 176,
+   "snippet": "flask==2.0.3",
+   "reach": "reachable",
+   "trace": [
+    "securedrop.journalist_app.sessions -> flask.sessions:SessionMixin  [securedrop/journalist_app/sessions.py:19]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-27205",
+     "GHSA-68rp-wp8r-4726"
+    ],
+    "fixed": [
+     "3.1.3"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "flask.app:Flask.process_response",
+     "flask.ctx:RequestContext.__init__",
+     "flask.ctx:RequestContext.copy",
+     "flask.ctx:RequestContext.push",
+     "flask.sessions:SecureCookieSession",
+     "flask.sessions:SecureCookieSession.__getitem__",
+     "flask.sessions:SecureCookieSession.__init__",
+     "flask.sessions:SecureCookieSession.get",
+     "flask.sessions:SecureCookieSession.setdefault",
+     "flask.sessions:SessionMixin",
+     "flask.templating:_default_template_ctx_processor"
+    ],
+    "package": "flask",
+    "version": "2.0.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "960be40696c90639182a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2617",
+   "severity": "HIGH",
+   "message": "mako 1.2.2: Mako vulnerable to path traversal via backslash URI on Windows in TemplateLookup",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 209,
+   "snippet": "mako==1.2.2",
+   "reach": "possible",
+   "trace": [
+    "securedrop.alembic.env -> alembic  [securedrop/alembic/env.py:6]",
+    "alembic -> alembic.runtime.environment  [alembic/__init__.py:6]",
+    "alembic.runtime.environment -> alembic.util  [alembic/runtime/environment.py:2]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:19]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:6]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:482]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44307",
+     "GHSA-2h4p-vjrc-8xpq"
+    ],
+    "fixed": [
+     "1.3.12"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.lookup:TemplateLookup.get_template",
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7ae8cb5fac7ac4fd909c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4243",
+   "severity": "MEDIUM",
+   "message": "mako 1.2.2: Mako: Path traversal via drive-letter URI on Windows in TemplateLookup",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 209,
+   "snippet": "mako==1.2.2",
+   "reach": "possible",
+   "trace": [
+    "securedrop.alembic.env -> alembic  [securedrop/alembic/env.py:6]",
+    "alembic -> alembic.runtime.environment  [alembic/__init__.py:6]",
+    "alembic.runtime.environment -> alembic.util  [alembic/runtime/environment.py:2]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:19]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:6]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:482]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102991",
+     "GHSA-5639-2j2p-m4mx"
+    ],
+    "fixed": [
+     "1.4.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3d5f0f361fed232fd045"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-88",
+   "severity": "HIGH",
+   "message": "mako 1.2.2: Mako is a template library written in Python. Prior to 1.3.11, TemplateLookup.get_template() is vulnerable to path traversal when a URI starts with // (e.g., //../../../secret.txt). The root cause is ",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 209,
+   "snippet": "mako==1.2.2",
+   "reach": "possible",
+   "trace": [
+    "securedrop.alembic.env -> alembic  [securedrop/alembic/env.py:6]",
+    "alembic -> alembic.runtime.environment  [alembic/__init__.py:6]",
+    "alembic.runtime.environment -> alembic.util  [alembic/runtime/environment.py:2]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:19]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:6]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:482]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-41205",
+     "GHSA-v92g-xgxw-vvmm"
+    ],
+    "fixed": [
+     "1.3.11"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6a35580c53988bc050de"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2023-221",
+   "severity": "HIGH",
+   "message": "werkzeug 2.2.3: Werkzeug is a comprehensive WSGI web application library. If an upload of a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are ap",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "securedrop.journalist_app:create_app -> werkzeug.utils:redirect  [securedrop/journalist_app/__init__.py:126]",
+    "werkzeug.utils:redirect -> werkzeug.urls:iri_to_uri  [werkzeug/utils.py:275]",
+    "werkzeug.urls:iri_to_uri -> werkzeug._internal:_to_str  [werkzeug/urls.py:803]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2023-46136",
+     "GHSA-hrfv-mqp8-q5rw"
+    ],
+    "fixed": [
+     "2.3.8",
+     "3.0.1"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug._internal:_to_str",
+     "werkzeug.formparser:MultiPartParser.__init__",
+     "werkzeug.formparser:MultiPartParser.parse",
+     "werkzeug.formparser:MultiPartParser.start_file_streaming",
+     "werkzeug.test:stream_encode_multipart"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "24cdb5622f44605089d9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2043",
+   "severity": "HIGH",
+   "message": "werkzeug 2.2.3: Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "possible",
+   "trace": [
+    "securedrop.encryption:EncryptionManager.delete_source_key_pair -> redis.commands.core:HashCommands.hdel  [securedrop/encryption.py:111]",
+    "redis.commands.core:HashCommands.hdel -> werkzeug.debug:DebuggedApplication.execute_command (dispatch)  [redis/commands/core.py:4841]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-34069",
+     "GHSA-2g68-c3qc-8985"
+    ],
+    "fixed": [
+     "3.0.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.debug:DebuggedApplication.__call__",
+     "werkzeug.debug:DebuggedApplication.__init__",
+     "werkzeug.debug:DebuggedApplication.debug_application",
+     "werkzeug.debug:DebuggedApplication.display_console",
+     "werkzeug.debug:DebuggedApplication.execute_command",
+     "werkzeug.debug:DebuggedApplication.log_pin_request",
+     "werkzeug.debug:DebuggedApplication.pin_auth",
+     "werkzeug.sansio.utils:host_is_trusted",
+     "werkzeug.serving:run_simple"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6d52c90fd462a34a4104"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2044",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3:  Werkzeug safe_join() allows Windows special device names with compound extensions",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "possible",
+   "trace": [
+    "securedrop.journalist_app:create_app -> flask.app:Flask.register_blueprint  [securedrop/journalist_app/__init__.py:203]",
+    "flask.app:Flask.register_blueprint -> flask.blueprints:Blueprint.register  [flask/app.py:1028]",
+    "flask.blueprints:Blueprint.register -> flask.scaffold:Scaffold.send_static_file (ref)  [flask/blueprints.py:331]",
+    "flask.scaffold:Scaffold.send_static_file -> flask.helpers:send_from_directory  [flask/scaffold.py:332]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:700]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:575]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-21860",
+     "GHSA-87hc-h4r5-73f7"
+    ],
+    "fixed": [
+     "3.1.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a7ea058135d36ad7d875"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2045",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug safe_join not safe on Windows",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "possible",
+   "trace": [
+    "securedrop.journalist_app:create_app -> flask.app:Flask.register_blueprint  [securedrop/journalist_app/__init__.py:203]",
+    "flask.app:Flask.register_blueprint -> flask.blueprints:Blueprint.register  [flask/app.py:1028]",
+    "flask.blueprints:Blueprint.register -> flask.scaffold:Scaffold.send_static_file (ref)  [flask/blueprints.py:331]",
+    "flask.scaffold:Scaffold.send_static_file -> flask.helpers:send_from_directory  [flask/scaffold.py:332]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:700]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:575]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-49766",
+     "GHSA-f9vj-2wh5-fj8j"
+    ],
+    "fixed": [
+     "3.0.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "95132c15dbb7fef9abfd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2046",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug safe_join() allows Windows special device names",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "securedrop.store:Storage.save_file_submission -> werkzeug.utils:secure_filename  [securedrop/store.py:306]",
+    "werkzeug.utils:secure_filename -> werkzeug.utils:_windows_device_files  [werkzeug/utils.py:237]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-66221",
+     "GHSA-hgf8-39gv-g3f2"
+    ],
+    "fixed": [
+     "3.1.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join",
+     "werkzeug.utils:_windows_device_files"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ab61bb3a2a686fce364c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2320",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug is a comprehensive WSGI web application library. Versions 3.1.5 and below, the safe_join function allows Windows device names as filenames if preceded by other path segments. This was previou",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "possible",
+   "trace": [
+    "securedrop.journalist_app:create_app -> flask.app:Flask.register_blueprint  [securedrop/journalist_app/__init__.py:203]",
+    "flask.app:Flask.register_blueprint -> flask.blueprints:Blueprint.register  [flask/app.py:1028]",
+    "flask.blueprints:Blueprint.register -> flask.scaffold:Scaffold.send_static_file (ref)  [flask/blueprints.py:331]",
+    "flask.scaffold:Scaffold.send_static_file -> flask.helpers:send_from_directory  [flask/scaffold.py:332]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:700]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:575]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-27199",
+     "GHSA-29vq-49wr-vm6x"
+    ],
+    "fixed": [
+     "3.1.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:_os_alt_seps",
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "eb1c33d44ab1d479f135"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3417",
+   "severity": "HIGH",
+   "message": "werkzeug 2.2.3: Werkzeug possible resource exhaustion when parsing file data in forms",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "securedrop.journalist_app:create_app -> werkzeug.utils:redirect  [securedrop/journalist_app/__init__.py:126]",
+    "werkzeug.utils:redirect -> werkzeug.urls:iri_to_uri  [werkzeug/utils.py:275]",
+    "werkzeug.urls:iri_to_uri -> werkzeug._internal:_to_str  [werkzeug/urls.py:803]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-49767",
+     "GHSA-q34m-jh98-gwm2"
+    ],
+    "fixed": [
+     "3.0.6"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.formparser:MultiPartParser.__init__",
+     "werkzeug.formparser:MultiPartParser.parse",
+     "werkzeug.formparser:MultiPartParser.start_file_streaming",
+     "werkzeug._internal:_to_str",
+     "werkzeug.test:stream_encode_multipart"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7bb3a89501a58ae72817"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4312",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug safe_join() allows Windows special device names",
+   "path": "securedrop/requirements/requirements.txt",
+   "line": 337,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "possible",
+   "trace": [
+    "securedrop.journalist_app:create_app -> flask.app:Flask.register_blueprint  [securedrop/journalist_app/__init__.py:203]",
+    "flask.app:Flask.register_blueprint -> flask.blueprints:Blueprint.register  [flask/app.py:1028]",
+    "flask.blueprints:Blueprint.register -> flask.scaffold:Scaffold.send_static_file (ref)  [flask/blueprints.py:331]",
+    "flask.scaffold:Scaffold.send_static_file -> flask.helpers:send_from_directory  [flask/scaffold.py:332]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:700]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:575]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102598",
+     "GHSA-g6x2-hccm-hh4m"
+    ],
+    "fixed": [
+     "3.1.9"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4d51888b0eef759c3e8c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-165",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to version 12.2.0, if a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-42308",
+     "GHSA-wjx4-4jcj-g98j"
+    ],
+    "fixed": [
+     "12.2.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "04b2f1068bf2a080c4ac"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2249",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. From 10.3.0 to before 12.1.1, an out-of-bounds write may be triggered when loading a specially crafted PSD image. This vulnerability is fixed in 12.1.1.",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-25990",
+     "GHSA-cfh3-3jmp-rvhc"
+    ],
+    "fixed": [
+     "12.1.1"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cce80a563e8232778e35"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2250",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Versions 10.3.0 through 12.1.1 did not limit the amount of GZIP-compressed data read when decoding a FITS image, making them vulnerable to decompression bomb attack",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-40192",
+     "GHSA-whj4-6x5x-4v2j"
+    ],
+    "fixed": [
+     "12.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.FitsImagePlugin:FitsGzipDecoder.decode"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b282c104ebcc0ae3b3b8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2252",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. From version 10.3.0 to before version 12.2.0, processing a malicious PSD file could lead to memory corruption, potentially resulting in a crash or arbitrary code ex",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "admin.securedrop_admin:ensure_config_path -> PIL.ImageFile:ImageFile.load (dispatch)  [admin/securedrop_admin/__init__.py:846]",
+    "PIL.ImageFile:ImageFile.load -> PIL.ImageFile:PyCodec.setimage (dispatch)  [PIL/ImageFile.py:263]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-42311",
+     "GHSA-pwv6-vv43-88gr"
+    ],
+    "fixed": [
+     "12.2.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.ImageFile:PyCodec.setimage"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "930cd7bb52d4ded3d64a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2253",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, PIL/PcfFontFile.py _load_bitmaps() read glyph dimensions from the PCF METRICS section and passed them directly to Image.frombytes() without calling",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-54059",
+     "GHSA-8v84-f9pq-wr9x"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.BdfFontFile:bdf_char",
+     "PIL.FontFile:FontFile.compile",
+     "PIL.PcfFontFile:PcfFontFile._load_metrics"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5e9c05ac561b5060b58b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2254",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, PIL/FontFile.py FontFile.compile() assembled per-glyph images into a combined bitmap with Image.new(\"1\", (xsize, ysize)) without calling Image._dec",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-54060",
+     "GHSA-5x94-69rx-g8h2"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.BdfFontFile:bdf_char",
+     "PIL.FontFile:FontFile.compile",
+     "PIL.PcfFontFile:PcfFontFile._load_metrics"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1e2932e9eca5a71157a3"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2255",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, PIL/BdfFontFile.py bdf_char() read the BBX width and height field from a BDF font file and passed attacker-controlled dimensions to Image.new() wit",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-55379",
+     "GHSA-45hq-cxwh-f6vc"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.BdfFontFile:bdf_char",
+     "PIL.FontFile:FontFile.compile",
+     "PIL.PcfFontFile:PcfFontFile._load_metrics"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8c3cc3fb76f9fee69107"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2256",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, PIL/GdImageFile.py GdImageFile._open() read image dimensions from the GD 2.x header and stored them in self._size without calling Image._decompress",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-55380",
+     "GHSA-phj9-mv4w-65pm"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.GdImageFile:GdImageFile._open"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8bd25907a90eb2aa879f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2257",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, WindowsViewer.get_command() constructed a cmd.exe shell command by directly embedding a file path into an f-string without escaping and passed the ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "rq.cli.cli:pass_cli_config -> click.core:MultiCommand.invoke (dispatch)  [rq/cli/cli.py:87]",
+    "click.core:MultiCommand.invoke -> click.core:MultiCommand.resolve_command  [click/core.py:1691]",
+    "click.core:MultiCommand.resolve_command -> PIL.ImageShow:WindowsViewer.get_command (dispatch)  [click/core.py:1738]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-55798",
+     "GHSA-4x4j-2g7c-83w6"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.ImageShow:MacViewer.show_file",
+     "PIL.ImageShow:WindowsViewer.get_command",
+     "PIL.ImageShow:WindowsViewer.show_file"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "446b3361d8b8362e9624"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2874",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow has a PDF Parsing Trailer Infinite Loop (DoS)",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-42310",
+     "GHSA-r73j-pqj5-w3x7"
+    ],
+    "fixed": [
+     "12.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfParser.read_prev_trailer"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "568161763fddefaa220e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3451",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, Pillow public image coordinate APIs can trigger a native heap out-of-bounds write when given coordinates near the signed 32-bit integer limits in I",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59199",
+     "GHSA-6r8x-57c9-28j4"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7972e9842405f4d9e965"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3453",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, Pillow's ImageCms.ImageCmsTransform.apply(im, imOut) API can trigger controlled native heap corruption when the caller supplies an output image who",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "securedrop.template_filters:rel_datetime_format -> babel.dates:format_datetime  [securedrop/template_filters.py:17]",
+    "babel.dates:format_datetime -> PIL.ImageCms:ImageCmsTransform.apply (dispatch)  [babel/dates.py:727]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59205",
+     "GHSA-9hw9-ch79-4vh6"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.ImageCms:ImageCmsTransform.apply",
+     "PIL.ImageCms:ImageCmsTransform.apply_in_place"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6f4d1502ba6287a80b74"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3454",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 12.3.0, Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size because ImageFilter.RankFilte",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "securedrop.journalist_app.api:get_or_404 -> PIL.Image:Image.filter (dispatch)  [securedrop/journalist_app/api.py:30]",
+    "PIL.Image:Image.filter -> PIL.ImageFilter  [PIL/Image.py:1302]",
+    "PIL.ImageFilter -> PIL.ImageFilter:RankFilter (ref)  [PIL/ImageFilter.py:91]",
+    "PIL.ImageFilter:RankFilter -> PIL.ImageFilter:RankFilter.__init__  [PIL/ImageFilter.py:66]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59197",
+     "GHSA-xj96-63gp-2gmr"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.ImageFilter:RankFilter.__init__"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c895886070da43cd17fd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3493",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-54058",
+     "GHSA-62p4-gmf7-7g93"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6c05e67cd4b84e594e0b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3494",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59198",
+     "GHSA-fj7v-r99m-22gq"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.TgaImagePlugin:_save"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5c2380792ed21dfc888b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3495",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59200",
+     "GHSA-jjj6-mw9f-p565"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfStream.decode"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0da1c88f24ef81556fb4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3496",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59204",
+     "GHSA-vjc4-5qp5-m44j"
+    ],
+    "fixed": [
+     "12.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "22a5ed20c5025646efc8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4326",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's rank-based filters can dereference invalid image storage for a zero-size image. ImagingExpand() allocates a non-empty output and then faul",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112392",
+     "GHSA-27h8-gf7j-v5hc"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e1c7f00cd10b9139aea3"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4327",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's P;2L and P;4L raw decoders can read past the end of an input buffer. ImagingRawDecode calculates a packed-pixel row size, while the unpack",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "securedrop.two_factor:TOTP.qrcode_svg -> qrcode.main:QRCode.make_image  [securedrop/two_factor.py:156]",
+    "qrcode.main:QRCode.make_image -> qrcode.image.pil  [qrcode/main.py:271]",
+    "qrcode.image.pil -> PIL.Image  [qrcode/image/pil.py:6]",
+    "PIL.Image -> PIL.Image:Image (ref)  [PIL/Image.py:230]",
+    "PIL.Image:Image -> PIL.Image:Image.__setstate__ (dispatch)  [PIL/Image.py:483]",
+    "PIL.Image:Image.__setstate__ -> PIL.Image:Image.frombytes  [PIL/Image.py:724]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112394",
+     "GHSA-4558-3h8r-v8xp"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.Image:Image.frombytes"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "81468eadec73315365fb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4329",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's ImageMorph.MorphOp.apply() can access memory before a row buffer for a zero-width image. PPM and PGM input can create an image with width ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112397",
+     "GHSA-58r4-6rv3-gfh8"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a5a4cc0c007c881bea26"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4330",
+   "severity": "CRITICAL",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112398",
+     "GHSA-5x8w-8jj5-q52h"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d7fa796a924879159913"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4331",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXT",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112402",
+     "GHSA-7mwm-ghpf-9vrm"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0a7fe218bd49fb206c1e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4332",
+   "severity": "CRITICAL",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112403",
+     "GHSA-8g5g-8vmr-9782"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d3a12d78aa6a21fd842f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4334",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's TIFF encoder can read beyond a ColorMap buffer when retained TIFF metadata has a plane size inconsistent with BitsPerSample. A small TIFF ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "admin.securedrop_admin:ensure_config_path -> PIL.Image:Exif.load (dispatch)  [admin/securedrop_admin/__init__.py:846]",
+    "PIL.Image:Exif.load -> PIL.TiffImagePlugin  [PIL/Image.py:3771]",
+    "PIL.TiffImagePlugin -> PIL.TiffImagePlugin:_save (ref)  [PIL/TiffImagePlugin.py:2179]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112896",
+     "GHSA-pchr-8j38-3x4p"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.TiffImagePlugin:_save"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d4b74751c8e9e349c9c9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4335",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's XBM header parser is vulnerable to regular-expression denial of service. In XbmImageFile._open, when an application calls Image.open() on ",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112901",
+     "GHSA-xgh8-jp6q-p5x8"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.XbmImagePlugin:XbmImageFile._open",
+     "PIL.XbmImagePlugin:_accept"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "727d45c449c849aa969e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4337",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, MpoImageFile.seek() and DcxImageFile.seek() reparse later MPO or DCX frames and replace self._size without rerunning Image._decompression_bomb_chec",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.MpoImagePlugin:MpoImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96636",
+     "GHSA-p8hx-v2p6-rp84"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.DcxImagePlugin:DcxImageFile.seek",
+     "PIL.MicImagePlugin:MicImageFile.seek",
+     "PIL.MpoImagePlugin:MpoImageFile.seek"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1721ca9cb213e23f7e99"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4338",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, SpiderImageFile.seek() in src/PIL/SpiderImagePlugin.py reparses a later SPIDER stack frame and replaces self._size without rerunning Image._decompr",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96637",
+     "GHSA-g842-9rc4-69pw"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.SpiderImagePlugin:SpiderImageFile.seek"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b10c36af1717d0d7accd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4340",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, PILfont text-width accumulation in src/_imaging.c checks positive glyph advances against INT_MAX but does not check negative advances against INT_M",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96641",
+     "GHSA-4rm8-3hmm-39fg"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "289368a26b4e8973bfda"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4341",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0, the TarIO initializer in src/PIL/TarIO.py accepts a negative octal member size and computes a backward seek that returns to the same 512-byte heade",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96642",
+     "GHSA-3j72-p6qg-6xp7"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.TarIO:TarIO.__init__"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "15714270f67419e8bc64"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4343",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. Prior to 13.0.0 on Windows, src/PIL/WmfImagePlugin.py passes unchecked 32-bit WMF or EMF dimensions to the native drawwmf handler in src/display.c. The handler size",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96644",
+     "GHSA-9v9v-9qvf-h2hj"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.WmfImagePlugin:WmfHandler.load",
+     "PIL.WmfImagePlugin:WmfStubImageFile.load"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "20a7c69ec5f86191164a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4363",
+   "severity": "CRITICAL",
+   "message": "pillow 10.3.0: Pillow is a Python imaging library. In versions through 12.3.0, the libtiff TIFF encoder can pass arguments to \u00a0TIFFSetField()\u00a0 that do not match libtiff\u2019s definition of the corresponding tag. When an",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "admin.securedrop_admin:ensure_config_path -> PIL.Image:Exif.load (dispatch)  [admin/securedrop_admin/__init__.py:846]",
+    "PIL.Image:Exif.load -> PIL.TiffImagePlugin  [PIL/Image.py:3771]",
+    "PIL.TiffImagePlugin -> PIL.TiffImagePlugin:_save (ref)  [PIL/TiffImagePlugin.py:2179]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112902",
+     "GHSA-xvh5-g6gv-559v"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.TiffImagePlugin:_save"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "68e971476e9dceca295b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-22hg-r758-rrw9",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Infinite loop in MIC n_frames when the embedded TIFF",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.TiffImagePlugin:TiffImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]",
+    "PIL.TiffImagePlugin:TiffImageFile.seek -> PIL.TiffImagePlugin:TiffImageFile._seek  [PIL/TiffImagePlugin.py:1145]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112390"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.TiffImagePlugin:TiffImageFile.__init__",
+     "PIL.TiffImagePlugin:TiffImageFile._open",
+     "PIL.TiffImagePlugin:TiffImageFile._seek"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ee0d9aeb10b738508271"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-24rc-8hj2-v98c",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / absolute mode",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "devops.scripts.verify-mo:CatalogVerifier.verify -> PIL.BmpImagePlugin:BmpRleDecoder.decode (dispatch)  [devops/scripts/verify-mo.py:142]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96638"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.BmpImagePlugin:BmpRleDecoder.decode"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dc34cfc8fd885a853ce9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-254f-3936-288h",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tree()",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112391"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfParser.get_value",
+     "PIL.PdfParser:PdfParser.read_indirect"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b2f51b3535ac3ee53e21"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-332p-7hrc-92wf",
+   "severity": "CRITICAL",
+   "message": "pillow 10.3.0: Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112393"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f864e048d30efab37c1c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-462x-pgg6-55fp",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow tiled-TIFF decoder reads past tile buffer in copy4 (Unpack.c:1290)",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112395"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ffe162521faed85cc04d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-5xm2-6676-qcp9",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.MpoImagePlugin:MpoImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112399"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.DcxImagePlugin:DcxImageFile.seek",
+     "PIL.MicImagePlugin:MicImageFile.seek",
+     "PIL.MpoImagePlugin:MpoImageFile.seek"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3c605a1c5ed09282c2dd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-65qm-jvmh-6pqg",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.GifImagePlugin:GifImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]",
+    "PIL.GifImagePlugin:GifImageFile.seek -> PIL.GifImagePlugin:GifImageFile._seek  [PIL/GifImagePlugin.py:155]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112400"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.GifImagePlugin:GifImageFile._seek"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f48df70cc4b603488ac0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-74r2-7ff9-mjj2",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: Quadratic GIF comment concatenation allows DoS in Image.open()",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.GifImagePlugin:GifImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]",
+    "PIL.GifImagePlugin:GifImageFile.seek -> PIL.GifImagePlugin:GifImageFile._seek  [PIL/GifImagePlugin.py:155]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112401"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.GifImagePlugin:GifImageFile._seek",
+     "PIL.GifImagePlugin:_get_global_header"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c247bf77cd288488a075"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c6hw-5grf-ff96",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112404"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1b85b5f4c999e751f9ae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f2g6-542v-9j58",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112406"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfParser.rewrite_pages"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "01398f3f391bbbca600a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fc9g-5qg7-mf45",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: Quadratic GIF comment copying during save",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.GifImagePlugin:GifImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]",
+    "PIL.GifImagePlugin:GifImageFile.seek -> PIL.GifImagePlugin:GifImageFile._seek  [PIL/GifImagePlugin.py:155]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112891"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.GifImagePlugin:GifImageFile._seek",
+     "PIL.GifImagePlugin:_get_global_header"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9ee30652c8911adba47e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-g7cr-3p24-7wf7",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "install_files.ansible-base.roles.tails-config.files.securedrop_init -> PIL.MpoImagePlugin:MpoImageFile.seek (dispatch)  [install_files/ansible-base/roles/tails-config/files/securedrop_init.py:184]",
+    "PIL.MpoImagePlugin:MpoImageFile.seek -> PIL.JpegImagePlugin  [PIL/MpoImagePlugin.py:145]",
+    "PIL.JpegImagePlugin -> PIL.JpegImagePlugin:_save (ref)  [PIL/JpegImagePlugin.py:864]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96778"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.JpegImagePlugin:_save"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "95498c9a921afc6ffb4f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gg2r-wvfm-q9rx",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: MSP RLE decoder expands a tiny file into unbounded memory",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112892"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.MspImagePlugin:MspDecoder.decode"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9aeeb86203515d5e3302"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-j4m9-6w36-pw47",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Invalid free in FreeType glyph rendering when a stroker is active",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112893"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c2899359cf1d4b0a6e9b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jg86-v3jv-hrpm",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112894"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfParser.next_object_id",
+     "PIL.PdfParser:XrefTable.__init__",
+     "PIL.PdfParser:XrefTable.__setitem__"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0cefe9bebed9202c8804"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mrfp-p49p-3hf2",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96640"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfParser.linearize_page_tree",
+     "PIL.PdfParser:PdfParser.read_pdf_info"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4599bab2d41862107fbd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-p4wg-p73j-c528",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112895"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.PdfParser:PdfParser.linearize_page_tree"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "84b2a3eccf08740807d4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q45j-58j2-45rg",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112897"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1836d44a1ff9ea045dee"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rfgq-q3w2-pmv2",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: Image.quantize() with empty palette leaks uninitialized stack memory",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112898"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "aac5fcce7ca2e8f211eb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vx6w-vv9f-6gvg",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112899"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.EpsImagePlugin:Ghostscript"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9b94f0735848506bbf1b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-w889-685w-c8fh",
+   "severity": "CRITICAL",
+   "message": "pillow 10.3.0: Pillow: Argument Injection in Ghostscript call, potentially leading into RCE",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112900"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "PIL.EpsImagePlugin:Ghostscript"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f8949d7e923fcaa6ff86"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-wqgw-9xfh-qf2g",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "possible",
+   "trace": [
+    "admin.securedrop_admin:ensure_config_path -> PIL.TiffImagePlugin:ImageFileDirectory_v2.load (dispatch)  [admin/securedrop_admin/__init__.py:846]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-128066"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "PIL.TiffImagePlugin:ImageFileDirectory_v2.__init__",
+     "PIL.TiffImagePlugin:ImageFileDirectory_v2.load",
+     "PIL.TiffImagePlugin:TiffImageFile._open",
+     "PIL.TiffImagePlugin:TiffImageFile._seek"
+    ],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ce1e7e5c3e612bb3fda5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xcvg-w56q-r89m",
+   "severity": "HIGH",
+   "message": "pillow 10.3.0: Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-128067"
+    ],
+    "fixed": [
+     "13.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b002400e8fc363a62ab9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 10.3.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 141,
+   "snippet": "pillow==10.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "10.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "83caf101abe2e7a179b7"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3071",
+   "severity": "HIGH",
+   "message": "soupsieve 2.6: Soup Sieve has Memory Exhaustion via Large Comma-Separated Selector Lists",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-49476",
+     "GHSA-2wc2-fm75-p42x"
+    ],
+    "fixed": [
+     "2.8.4"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "00808f4246666c2e7bfa"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3072",
+   "severity": "HIGH",
+   "message": "soupsieve 2.6: Soup Sieve: Regular Expression Denial of Service (ReDoS) via Selector Parser",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-49477",
+     "GHSA-836r-79rf-4m37"
+    ],
+    "fixed": [
+     "2.8.4"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2ce910e15d65857d846d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4170",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.6: Soup Sieve: Polynomial-time ReDoS (O(n\u00b2)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-86000",
+     "GHSA-gjv8-xp57-g29c"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "soupsieve.css_parser:IDENTIFIER"
+    ],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3d4c3d93de25bb3af826"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4171",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.6: Soup Sieve: Polynomial-time ReDoS (O(n\u00b2)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-85999",
+     "GHSA-j934-xhv5-fg8f"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "soupsieve.css_parser:COMMENTS",
+     "soupsieve.css_parser:CSSParser.selector_iter",
+     "soupsieve.css_parser:RE_WS_END"
+    ],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "675836d1e752c105380c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-4j63-6c4x-wfg4",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.6: Soup Sieve: General sibling combinator inside :has() matches untrusted HTML in quadratic time",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126192"
+    ],
+    "fixed": [
+     "2.10.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.match_future_child",
+     "soupsieve.css_match:CSSMatch.match_future_relations",
+     "soupsieve.css_match:CSSMatch.match_past_relations"
+    ],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f422c5b359e00fe2be7e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6655-6qjp-jx7x",
+   "severity": "HIGH",
+   "message": "soupsieve 2.6: Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126191"
+    ],
+    "fixed": [
+     "3.0.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "soupsieve.css_parser:ATTR",
+     "soupsieve.css_parser:COMMENTS",
+     "soupsieve.css_parser:CSS_ESCAPES",
+     "soupsieve.css_parser:CSS_STRING_ESCAPES",
+     "soupsieve.css_parser:IDENTIFIER",
+     "soupsieve.css_parser:NEWLINE",
+     "soupsieve.css_parser:NTH",
+     "soupsieve.css_parser:PAT_ATTR",
+     "soupsieve.css_parser:PAT_COMBINE",
+     "soupsieve.css_parser:PAT_PSEUDO_CLASS",
+     "soupsieve.css_parser:PAT_PSEUDO_CLASS_SPECIAL",
+     "soupsieve.css_parser:PAT_PSEUDO_CLOSE"
+    ],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1a08bd399b4d812c4dae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7g44-g9rc-x53w",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.6: Soup Sieve: Uncontrolled recursion in CSS parser lets nested pseudo-class selectors exhaust the Python call stack",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126193"
+    ],
+    "fixed": [
+     "3.0.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "soupsieve:closest",
+     "soupsieve:compile",
+     "soupsieve:filter",
+     "soupsieve:iselect",
+     "soupsieve:match",
+     "soupsieve:select",
+     "soupsieve:select_one",
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.closest",
+     "soupsieve.css_match:CSSMatch.find_bidi",
+     "soupsieve.css_match:CSSMatch.match_contains",
+     "soupsieve.css_match:CSSMatch.match_default"
+    ],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b110eb01d89f352cf2eb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mmhr-3c5m-f64f",
+   "severity": "HIGH",
+   "message": "soupsieve 2.6: Soup Sieve: Polynomial-time denial of service in the descendant combinator",
+   "path": "securedrop/requirements/test-requirements.txt",
+   "line": 324,
+   "snippet": "soupsieve==2.6",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126190"
+    ],
+    "fixed": [
+     "4.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.match_past_relations"
+    ],
+    "package": "soupsieve",
+    "version": "2.6",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d5958e0bf88451a14e16"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3447",
+   "severity": "MEDIUM",
+   "message": "setuptools 80.4.0: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude,",
+   "path": "securedrop/requirements/translation-requirements.txt",
+   "line": 17,
+   "snippet": "setuptools==80.4.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59890",
+     "GHSA-h35f-9h28-mq5c"
+    ],
+    "fixed": [
+     "83.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at sdconfig.py:111 import of a computed name",
+    "symbols": [
+     "setuptools.command.egg_info:translate_pattern"
+    ],
+    "package": "setuptools",
+    "version": "80.4.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a77750629154f09e64f2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 80.4.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "securedrop/requirements/translation-requirements.txt",
+   "line": 17,
+   "snippet": "setuptools==80.4.0",
+   "reach": "reachable",
+   "trace": [
+    "admin.setup -> setuptools:setup  [admin/setup.py:20]",
+    "setuptools:setup -> setuptools:_install_setup_requires  [setuptools/__init__.py:114]",
+    "setuptools:_install_setup_requires -> setuptools:_fetch_build_eggs  [setuptools/__init__.py:87]",
+    "setuptools:_fetch_build_eggs -> setuptools.dist:Distribution.fetch_build_eggs  [setuptools/__init__.py:92]",
+    "setuptools.dist:Distribution.fetch_build_eggs -> setuptools.installer:_fetch_build_eggs  [setuptools/dist.py:766]",
+    "setuptools.installer:_fetch_build_eggs -> setuptools.installer:_fetch_build_egg_no_warn  [setuptools/installer.py:54]",
+    "setuptools.installer:_fetch_build_egg_no_warn -> setuptools.wheel:Wheel.install_as_egg  [setuptools/installer.py:126]",
+    "setuptools.wheel:Wheel.install_as_egg -> setuptools.wheel:Wheel._install_as_egg  [setuptools/wheel.py:125]",
+    "setuptools.wheel:Wheel._install_as_egg -> setuptools.wheel:Wheel._fix_namespace_packages  [setuptools/wheel.py:135]"
+   ],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "80.4.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8da8fee4771755da0a9e"
+  }
+ ]
+}

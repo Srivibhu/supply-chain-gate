@@ -1,0 +1,262 @@
+{
+ "repo": "wger-project/wger",
+ "sha": "d4ce46b9e8ea22bddc4173e06c246b31abed52c3",
+ "seconds": 59,
+ "stats": {
+  "pins": 111,
+  "unpinned": 0,
+  "advisories": 8,
+  "no_source": [],
+  "graph_nodes": 74253
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-2q44-jvmf-fqjp",
+   "severity": "MEDIUM",
+   "message": "django 6.0.10: Django\u2019s truncatechars_html and Truncator.chars() are vulnerable to cross-site scripting in HTML attributes",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "possible",
+   "trace": [
+    "celery.contrib.testing.worker:TestWorkController.start -> django.utils.text:TruncateCharsHTMLParser.process (dispatch)  [celery/contrib/testing/worker.py:76]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-115868"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.text:TruncateCharsHTMLParser.process"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8f243b1e0a2d4de46732"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6v66-qxmf-99r3",
+   "severity": "LOW",
+   "message": "django 6.0.10: Django cache poisoning via incorrect normalization of dot-segment request paths",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "reachable",
+   "trace": [
+    "wger.utils.url:make_absolute_url -> django.http.request:HttpRequest.build_absolute_uri  [wger/utils/url.py:79]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-125673"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "django.http.request:HttpRequest.build_absolute_uri"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9f7cf00bef8fbdfd8733"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-863v-qwvv-xg3r",
+   "severity": "LOW",
+   "message": "django 6.0.10: Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "possible",
+   "trace": [
+    "settings.settings_global -> django.contrib.auth.admin:UserAdmin.lookup_allowed (dispatch)  [settings/settings_global.py:63]",
+    "django.contrib.auth.admin:UserAdmin.lookup_allowed -> django.contrib.admin.options:BaseModelAdmin.lookup_allowed  [django/contrib/auth/admin.py:109]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-127929"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.admin.options:BaseModelAdmin.lookup_allowed"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a3224297527fada4016b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c7wh-8726-4mmj",
+   "severity": "CRITICAL",
+   "message": "django 6.0.10: Django vulnerable to SQL injection in range and in lookups involving percent signs",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "possible",
+   "trace": [
+    "wger.utils.db:PostgresILikeExact.process_rhs -> django.db.models.lookups:In.process_rhs (dispatch)  [wger/utils/db.py:35]",
+    "django.db.models.lookups:In.process_rhs -> django.db.models.lookups:FieldGetDbPrepValueIterableMixin.batch_process_rhs  [django/db/models/lookups.py:540]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132092"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.db.models.lookups:FieldGetDbPrepValueIterableMixin.batch_process_rhs",
+     "django.db.models.lookups:Range.get_rhs_op"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ceac0e151015e151a6bd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fh3p-824r-m74q",
+   "severity": "HIGH",
+   "message": "django 6.0.10: Django GIS RasterField allows arbitrary file creation at attacker-controlled locations",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-124827"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "no path, but the app runs dynamic code at slot_entry.py:451 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.db.models.fields:RasterField.contribute_to_class"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "67a7147612c0dc8f3a71"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-hp5x-9rj6-742r",
+   "severity": "MEDIUM",
+   "message": "django 6.0.10: Django\u2019s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132809"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "no path, but the app runs dynamic code at slot_entry.py:451 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.gdal.prototypes.geom:get_wkbsize"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "58b330bf896b2acbb583"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q4vj-h54x-h77f",
+   "severity": "LOW",
+   "message": "django 6.0.10: Django admin changelist allows related model data enumeration through pk alias lookups",
+   "path": "uv.lock",
+   "line": 651,
+   "snippet": "django==6.0.10",
+   "reach": "possible",
+   "trace": [
+    "settings.settings_global -> django.contrib.auth.admin:UserAdmin.lookup_allowed (dispatch)  [settings/settings_global.py:63]",
+    "django.contrib.auth.admin:UserAdmin.lookup_allowed -> django.contrib.admin.options:BaseModelAdmin.lookup_allowed  [django/contrib/auth/admin.py:109]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119642"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.admin.options:BaseModelAdmin.lookup_allowed"
+    ],
+    "package": "django",
+    "version": "6.0.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0787725fd282fa9b70ec"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "uv.lock",
+   "line": 1408,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acd6446dfd1480a58125"
+  }
+ ]
+}

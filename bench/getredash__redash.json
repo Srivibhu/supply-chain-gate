@@ -1,0 +1,2976 @@
+{
+ "repo": "getredash/redash",
+ "sha": "4b6a2fad4c304960cc3a3c97d38184a86f6335fc",
+ "seconds": 363,
+ "stats": {
+  "pins": 245,
+  "unpinned": 0,
+  "advisories": 89,
+  "no_source": [],
+  "graph_nodes": 147965
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4024",
+   "severity": "MEDIUM",
+   "message": "anyio 4.5.2: AnyIO process-pool workers can block indefinitely on undrained stderr",
+   "path": "uv.lock",
+   "line": 43,
+   "snippet": "anyio==4.5.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-64847",
+     "GHSA-5p39-cfhj-2xmp"
+    ],
+    "fixed": [
+     "4.14.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "anyio.to_process:process_worker"
+    ],
+    "package": "anyio",
+    "version": "4.5.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "628c31d9426d7361ded6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4025",
+   "severity": "CRITICAL",
+   "message": "anyio 4.5.2: AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+   "path": "uv.lock",
+   "line": 43,
+   "snippet": "anyio==4.5.2",
+   "reach": "possible",
+   "trace": [
+    "redash.query_runner.csv -> numpy  [redash/query_runner/csv.py:15]",
+    "numpy -> numpy:_mac_os_check  [numpy/__init__.py:828]",
+    "numpy:_mac_os_check -> numpy._core.function_base:linspace  [numpy/__init__.py:819]",
+    "numpy._core.function_base:linspace -> anyio.streams.tls:TLSStream.wrap (dispatch)  [numpy/_core/function_base.py:184]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-63374",
+     "GHSA-82r6-8w77-94w6"
+    ],
+    "fixed": [
+     "4.14.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "anyio._core._sockets:getaddrinfo",
+     "anyio.streams.tls:TLSStream.wrap"
+    ],
+    "package": "anyio",
+    "version": "4.5.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "26d49409ac088adfa02d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4355",
+   "severity": "CRITICAL",
+   "message": "authlib 1.8.0: Authlib is a Python library which builds OAuth and OpenID Connect servers. From 1.3.1 until 1.9.0, OctKey.import_key() checks asymmetric-key markers only at byte zero while Authlib's PEM loaders accep",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.handlers.setup:setup -> wtforms.form:Form.validate  [redash/handlers/setup.py:63]",
+    "wtforms.form:Form.validate -> authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.validate_authorization_request (dispatch)  [wtforms/form.py:326]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114615",
+     "GHSA-7vr2-2fgp-9w7p"
+    ],
+    "fixed": [
+     "1.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "authlib.jose.rfc7518.oct_key:OctKey.get_op_key",
+     "authlib.jose.rfc7518.oct_key:OctKey.import_key",
+     "authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.verify_claims",
+     "authlib.oidc.core.grants.hybrid:OpenIDHybridGrant.create_granted_params",
+     "authlib.oidc.core.grants.hybrid:OpenIDHybridGrant.validate_authorization_request",
+     "authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.create_granted_params",
+     "authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.validate_authorization_request"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f6658b04ce7c742daad8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4356",
+   "severity": "CRITICAL",
+   "message": "authlib 1.8.0: Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.1, Authlib's OctKey.import_key() and HMAC signing and verification path accept zero-length key material. If an a",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114616",
+     "GHSA-8m4g-j4wp-wgcg"
+    ],
+    "fixed": [
+     "1.9.1"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9e7bb1699c71fea641ad"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4357",
+   "severity": "MEDIUM",
+   "message": "authlib 1.8.0: Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, OpenIDMixin.parse_id_token() reads the nonce_supported decision from the untrusted ID token being validated a",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.google_oauth:create_google_oauth_blueprint -> authlib.integrations.flask_client.apps:FlaskOAuth2App.authorize_access_token (dispatch)  [redash/authentication/google_oauth.py:103]",
+    "authlib.integrations.flask_client.apps:FlaskOAuth2App.authorize_access_token -> authlib.integrations.base_client.sync_openid:OpenIDMixin.parse_id_token  [authlib/integrations/flask_client/apps.py:156]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114617",
+     "GHSA-c5mf-xmp2-59rc"
+    ],
+    "fixed": [
+     "1.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "authlib.integrations.base_client.async_openid:AsyncOpenIDMixin.parse_id_token",
+     "authlib.integrations.base_client.sync_openid:OpenIDMixin.parse_id_token",
+     "authlib.oauth2.rfc9101.authorization_server:JWTAuthenticationRequest._decode_request_object",
+     "authlib.oauth2.rfc9101.authorization_server:JWTAuthenticationRequest._get_raw_request_object",
+     "authlib.oauth2.rfc9101.authorization_server:JWTAuthenticationRequest.parse_authorization_request"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dee064702e1689e1a0ef"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4358",
+   "severity": "MEDIUM",
+   "message": "authlib 1.8.0: Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, the default RFC 7523 JWTBearerGrant.get_audiences() returns an empty list, causing JWTBearerGrant.verify_clai",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.handlers.setup:setup -> wtforms.form:Form.validate  [redash/handlers/setup.py:63]",
+    "wtforms.form:Form.validate -> authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.validate_authorization_request (dispatch)  [wtforms/form.py:326]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114618",
+     "GHSA-fch4-3c6x-j4gc"
+    ],
+    "fixed": [
+     "1.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "authlib.jose.rfc7518.oct_key:OctKey.get_op_key",
+     "authlib.jose.rfc7518.oct_key:OctKey.import_key",
+     "authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.verify_claims",
+     "authlib.oidc.core.grants.hybrid:OpenIDHybridGrant.create_granted_params",
+     "authlib.oidc.core.grants.hybrid:OpenIDHybridGrant.validate_authorization_request",
+     "authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.create_granted_params",
+     "authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.validate_authorization_request"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3fa1a679ec748d3479eb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4359",
+   "severity": "MEDIUM",
+   "message": "authlib 1.8.0: Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, OpenIDImplicitGrant.validate_authorization_request() checks the client-controlled raw request.payload.scope f",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.handlers.setup:setup -> wtforms.form:Form.validate  [redash/handlers/setup.py:63]",
+    "wtforms.form:Form.validate -> authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.validate_authorization_request (dispatch)  [wtforms/form.py:326]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114619",
+     "GHSA-q686-2qmg-hqc7"
+    ],
+    "fixed": [
+     "1.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "authlib.jose.rfc7518.oct_key:OctKey.get_op_key",
+     "authlib.jose.rfc7518.oct_key:OctKey.import_key",
+     "authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.verify_claims",
+     "authlib.oidc.core.grants.hybrid:OpenIDHybridGrant.create_granted_params",
+     "authlib.oidc.core.grants.hybrid:OpenIDHybridGrant.validate_authorization_request",
+     "authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.create_granted_params",
+     "authlib.oidc.core.grants.implicit:OpenIDImplicitGrant.validate_authorization_request"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6b39304d340fdc878e64"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4360",
+   "severity": "MEDIUM",
+   "message": "authlib 1.8.0: Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, Authlib's RFC 9101 JWTAuthenticationRequest passes the unauthenticated, client-controlled request_uri paramet",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.google_oauth:create_google_oauth_blueprint -> authlib.integrations.flask_client.apps:FlaskOAuth2App.authorize_access_token (dispatch)  [redash/authentication/google_oauth.py:103]",
+    "authlib.integrations.flask_client.apps:FlaskOAuth2App.authorize_access_token -> authlib.integrations.base_client.sync_openid:OpenIDMixin.parse_id_token  [authlib/integrations/flask_client/apps.py:156]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114620",
+     "GHSA-x4rv-c3wx-4cr8"
+    ],
+    "fixed": [
+     "1.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "authlib.integrations.base_client.async_openid:AsyncOpenIDMixin.parse_id_token",
+     "authlib.integrations.base_client.sync_openid:OpenIDMixin.parse_id_token",
+     "authlib.oauth2.rfc9101.authorization_server:JWTAuthenticationRequest._decode_request_object",
+     "authlib.oauth2.rfc9101.authorization_server:JWTAuthenticationRequest._get_raw_request_object",
+     "authlib.oauth2.rfc9101.authorization_server:JWTAuthenticationRequest.parse_authorization_request"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "831e5a7e970110e6af88"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6v38-4h7w-rj9h",
+   "severity": "CRITICAL",
+   "message": "authlib 1.8.0: Authlib: empty signatures validation in JWS JSON deserialization",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.query_runner.arango:Arango.run_query -> arango.client:ArangoClient.db  [redash/query_runner/arango.py:74]",
+    "arango.client:ArangoClient.db -> arango.connection:BaseConnection.ping  [arango/client.py:296]",
+    "arango.connection:BaseConnection.ping -> arango.request:Request  [arango/connection.py:238]",
+    "arango.request:Request -> arango.request:Request.__init__  [arango/request.py:43]",
+    "arango.request:Request.__init__ -> authlib.jose.rfc7515.jws:JsonWebSignature.deserialize (dispatch)  [arango/request.py:127]",
+    "authlib.jose.rfc7515.jws:JsonWebSignature.deserialize -> authlib.jose.rfc7515.jws:JsonWebSignature.deserialize_json  [authlib/jose/rfc7515/jws.py:252]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-96760"
+    ],
+    "fixed": [
+     "1.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "authlib.jose.rfc7515.jws:JsonWebSignature.deserialize_json"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a1dbcc5bf2aaf611cbac"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c73q-w75p-j82v",
+   "severity": "HIGH",
+   "message": "authlib 1.8.0: Authlib RFC 7592 examples omit registration-access-token client binding",
+   "path": "uv.lock",
+   "line": 96,
+   "snippet": "authlib==1.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-116672"
+    ],
+    "fixed": [
+     "1.9.1"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "authlib.oauth2.rfc7592.endpoint:ClientConfigurationEndpoint.create_configuration_response"
+    ],
+    "package": "authlib",
+    "version": "1.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "818df7604f600b1b6508"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4320",
+   "severity": "CRITICAL",
+   "message": "certifi 2026.7.22: certifi bundles emSign root CAs with compromised intermediate CA keys",
+   "path": "uv.lock",
+   "line": 298,
+   "snippet": "certifi==2026.7.22",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144304",
+     "GHSA-6q48-6c7w-9gw2"
+    ],
+    "fixed": [
+     "2026.10.18"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "certifi",
+    "version": "2026.7.22",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "deff566e55617f0779ac"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-45c3-73f7-pv4m",
+   "severity": "HIGH",
+   "message": "dnspython 2.8.0: dnspython dns.name.from_wire_parser() excessive CPU use",
+   "path": "uv.lock",
+   "line": 592,
+   "snippet": "dnspython==2.8.0",
+   "reach": "possible",
+   "trace": [
+    "redash.query_runner.e6data:e6data.run_query -> e6data_python_connector.e6data_grpc:Cursor.description  [redash/query_runner/e6data.py:101]",
+    "e6data_python_connector.e6data_grpc:Cursor.description -> dns.wire:Parser.get_name (dispatch)  [e6data_python_connector/e6data_grpc.py:1457]",
+    "dns.wire:Parser.get_name -> dns.name:from_wire_parser  [dns/wire.py:64]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114605"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "dns.name:from_wire_parser"
+    ],
+    "package": "dnspython",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1d284f5faed5d84e51ee"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vvf4-9x63-8xvv",
+   "severity": "HIGH",
+   "message": "dnspython 2.8.0: dnspython has excessive memory and CPU use",
+   "path": "uv.lock",
+   "line": 592,
+   "snippet": "dnspython==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-128089"
+    ],
+    "fixed": [
+     "2.9.2"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "dns.rdtypes.IN.WKS:WKS.__init__",
+     "dns.rdtypes.IN.WKS:WKS.from_text"
+    ],
+    "package": "dnspython",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "fc2626a6dd9f460fe7e5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-567q-5qvw-pf92",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: On Windows an oplock on a soft lock's marker holds SoftFileLock.acquire() past its timeout and blocks the stale break",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash.cli.rq:WorkerHealthcheck.__call__ -> filelock._soft:SoftFileLock.pid (dispatch)  [redash/cli/rq.py:54]",
+    "filelock._soft:SoftFileLock.pid -> filelock._soft:_read_lock_file  [filelock/_soft.py:125]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112907"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._open_connection",
+     "filelock._read_write:_connect",
+     "filelock._soft:SoftFileLock._windows_unlink_if_ours",
+     "filelock._soft:_read_lock_file",
+     "filelock._unix:UnixFileLock._acquire_native",
+     "filelock._unix:UnixFileLock._finalize_locked_fd",
+     "filelock._util:raise_on_not_writable_file",
+     "filelock._windows:WindowsFileLock._acquire",
+     "filelock._windows:WindowsFileLock._release",
+     "filelock._windows:_CREATE_OPTIONS",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "29293cf80c94df3bfb77"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6627-m3xw-93mp",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: StrictSoftFileLock creates its claim directories without the lock mode, so another local user with a write bit on them can end a live hold",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.workers.ggevent -> packaging.version:parse  [gunicorn/workers/ggevent.py:17]",
+    "packaging.version:parse -> packaging.version:Version  [packaging/version.py:121]",
+    "packaging.version:Version -> packaging.version:Version.__init__  [packaging/version.py:340]",
+    "packaging.version:Version.__init__ -> filelock._strict:StrictSoftFileLock._release (dispatch)  [packaging/version.py:425]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112908"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._lease:LeaseCompromise",
+     "filelock._strict:StrictSoftFileLock",
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._attempt_doorway",
+     "filelock._strict:StrictSoftFileLock._discard_doorway",
+     "filelock._strict:StrictSoftFileLock._release",
+     "filelock._strict:StrictSoftFileLock.force_break",
+     "filelock._strict:_attempt_claim_read",
+     "filelock._strict:_ensure_protocol_directory",
+     "filelock._strict:_link_no_replace",
+     "filelock._strict:_open_directory",
+     "filelock._strict:_open_or_create_sentinel"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cbbc464a0527a12a67e8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-69hj-f68j-2879",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: UnixFileLock truncates and chmods any regular file another user renames or hard-links onto the lock path",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash.cli.rq:WorkerHealthcheck.__call__ -> filelock._soft:SoftFileLock.pid (dispatch)  [redash/cli/rq.py:54]",
+    "filelock._soft:SoftFileLock.pid -> filelock._soft:_read_lock_file  [filelock/_soft.py:125]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112909"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._open_connection",
+     "filelock._read_write:_connect",
+     "filelock._soft:SoftFileLock._windows_unlink_if_ours",
+     "filelock._soft:_read_lock_file",
+     "filelock._unix:UnixFileLock._acquire_native",
+     "filelock._unix:UnixFileLock._finalize_locked_fd",
+     "filelock._util:raise_on_not_writable_file",
+     "filelock._windows:WindowsFileLock._acquire",
+     "filelock._windows:WindowsFileLock._release",
+     "filelock._windows:_CREATE_OPTIONS",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "41eceda6fa302f93d807"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8mx5-7m5m-r77g",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: WindowsFileLock ignores mode: a 0o600 lock file and the ReadWriteLock database inherit the directory ACL",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash.cli.rq:WorkerHealthcheck.__call__ -> filelock._soft:SoftFileLock.pid (dispatch)  [redash/cli/rq.py:54]",
+    "filelock._soft:SoftFileLock.pid -> filelock._soft:_read_lock_file  [filelock/_soft.py:125]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112910"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._open_connection",
+     "filelock._read_write:_connect",
+     "filelock._soft:SoftFileLock._windows_unlink_if_ours",
+     "filelock._soft:_read_lock_file",
+     "filelock._unix:UnixFileLock._acquire_native",
+     "filelock._unix:UnixFileLock._finalize_locked_fd",
+     "filelock._util:raise_on_not_writable_file",
+     "filelock._windows:WindowsFileLock._acquire",
+     "filelock._windows:WindowsFileLock._release",
+     "filelock._windows:_CREATE_OPTIONS",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c440d14b3dd77a51b8a0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-9c4x-gm8v-wgc4",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: StrictSoftFileLock and SoftReadWriteLock adopt a protocol directory another user created first, losing mutual exclusion",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.workers.ggevent -> packaging.version:parse  [gunicorn/workers/ggevent.py:17]",
+    "packaging.version:parse -> packaging.version:Version  [packaging/version.py:121]",
+    "packaging.version:Version -> packaging.version:Version.__init__  [packaging/version.py:340]",
+    "packaging.version:Version.__init__ -> filelock._strict:StrictSoftFileLock._release (dispatch)  [packaging/version.py:425]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112911"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._lease:LeaseCompromise",
+     "filelock._strict:StrictSoftFileLock",
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._attempt_doorway",
+     "filelock._strict:StrictSoftFileLock._discard_doorway",
+     "filelock._strict:StrictSoftFileLock._release",
+     "filelock._strict:StrictSoftFileLock.force_break",
+     "filelock._strict:_attempt_claim_read",
+     "filelock._strict:_ensure_protocol_directory",
+     "filelock._strict:_link_no_replace",
+     "filelock._strict:_open_directory",
+     "filelock._strict:_open_or_create_sentinel"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6c77d6de698fad4d1d87"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-9j6q-wvj5-jgjg",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Symlink swap during SoftFileLock's writability check leaks whether a path exists and is writable by the lock taker",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash.cli.rq:WorkerHealthcheck.__call__ -> filelock._soft:SoftFileLock.pid (dispatch)  [redash/cli/rq.py:54]",
+    "filelock._soft:SoftFileLock.pid -> filelock._soft:_read_lock_file  [filelock/_soft.py:125]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112912"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._open_connection",
+     "filelock._read_write:_connect",
+     "filelock._soft:SoftFileLock._windows_unlink_if_ours",
+     "filelock._soft:_read_lock_file",
+     "filelock._unix:UnixFileLock._acquire_native",
+     "filelock._unix:UnixFileLock._finalize_locked_fd",
+     "filelock._util:raise_on_not_writable_file",
+     "filelock._windows:WindowsFileLock._acquire",
+     "filelock._windows:WindowsFileLock._release",
+     "filelock._windows:_CREATE_OPTIONS",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e21967137c2753f9f900"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-9vhv-jxww-xfm5",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: ReadWriteLock on Windows acts on SQLite side files another local user places beside its database",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "migrations.env:run_migrations_online -> filelock._read_write:_ForkSafeConnection.close (dispatch)  [migrations/env.py:87]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112913"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._configure_and_begin",
+     "filelock._read_write:_ForkSafeConnection",
+     "filelock._read_write:_ForkSafeConnection.close",
+     "filelock._read_write:_connect",
+     "filelock._windows:_nt_open",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1aced75c1520df0567d0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cwqr-hh33-gh44",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock ReadWriteLock: a crafted lock database makes every acquire stall or hang regardless of timeout",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "migrations.env:run_migrations_online -> filelock._read_write:_ForkSafeConnection.close (dispatch)  [migrations/env.py:87]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112915"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._configure_and_begin",
+     "filelock._read_write:_ForkSafeConnection",
+     "filelock._read_write:_ForkSafeConnection.close",
+     "filelock._read_write:_connect",
+     "filelock._windows:_nt_open",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f17b156dbc3c1b686816"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fq56-3cx3-fjxp",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: SoftFileLock stale-lock break removes a live lock file on a reused inode number and admits two holders",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash.cli.rq:WorkerHealthcheck.__call__ -> filelock._soft:SoftFileLock.pid (dispatch)  [redash/cli/rq.py:54]",
+    "filelock._soft:SoftFileLock.pid -> filelock._soft:_read_lock_file  [filelock/_soft.py:125]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112935"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._api:BaseFileLock._try_break_expired_lock",
+     "filelock._lease:SoftFileLease._read_peer",
+     "filelock._lease:SoftFileLease._try_break_stale_lock",
+     "filelock._soft:SoftFileLock",
+     "filelock._soft:SoftFileLock._acquire",
+     "filelock._soft:SoftFileLock._release",
+     "filelock._soft:SoftFileLock._try_break_stale_lock",
+     "filelock._soft:SoftFileLock._unlink_held_marker",
+     "filelock._soft:_read_lock_file",
+     "filelock._unix:UnixFileLock._switch_to_soft_lock",
+     "filelock._util:break_lock_file"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "75eb9b82bb4fea42dbe1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-j8f7-rjxc-mr56",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: ReadWriteLock follows a symlink at the lock path into SQLite",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash:setup_logging -> snowflake.connector  [redash/__init__.py:39]",
+    "snowflake.connector -> snowflake.connector.connection  [snowflake/connector/__init__.py:19]",
+    "snowflake.connector.connection -> snowflake.connector.crl_cache  [snowflake/connector/connection.py:100]",
+    "snowflake.connector.crl_cache -> filelock  [snowflake/connector/crl_cache.py:19]",
+    "filelock -> filelock._read_write  [filelock/__init__.py:30]",
+    "filelock._read_write -> filelock._read_write:ReadWriteLock (ref)  [filelock/_read_write.py:188]",
+    "filelock._read_write:ReadWriteLock -> filelock._read_write:ReadWriteLock.__init__  [filelock/_read_write.py:247]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112936"
+    ],
+    "fixed": [
+     "4.0.9"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock.__init__",
+     "filelock._read_write:_ReadWriteLockMeta.__call__",
+     "filelock._read_write:_connect"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ef73313b27b7a9d5229f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-m462-7rxw-wvpg",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: StrictSoftFileLock follows a symbolic link swapped in at <path>.filelock and creates claim files in a directory another local user chooses",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.workers.ggevent -> packaging.version:parse  [gunicorn/workers/ggevent.py:17]",
+    "packaging.version:parse -> packaging.version:Version  [packaging/version.py:121]",
+    "packaging.version:Version -> packaging.version:Version.__init__  [packaging/version.py:340]",
+    "packaging.version:Version.__init__ -> filelock._strict:StrictSoftFileLock._release (dispatch)  [packaging/version.py:425]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112938"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._lease:LeaseCompromise",
+     "filelock._strict:StrictSoftFileLock",
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._attempt_doorway",
+     "filelock._strict:StrictSoftFileLock._discard_doorway",
+     "filelock._strict:StrictSoftFileLock._release",
+     "filelock._strict:StrictSoftFileLock.force_break",
+     "filelock._strict:_attempt_claim_read",
+     "filelock._strict:_ensure_protocol_directory",
+     "filelock._strict:_link_no_replace",
+     "filelock._strict:_open_directory",
+     "filelock._strict:_open_or_create_sentinel"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8b6d03386a3460b0f45a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rfpc-qcw5-3pc4",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: SoftFileLock removes a live holder's marker when another user forges the PID in a writable marker",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._soft:SoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112939"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._identity:owner_is_stale",
+     "filelock._identity:process_start_token",
+     "filelock._soft:SoftFileLock._acquire",
+     "filelock._windows:_ACCESS_DENIED_GRACE",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "af81814f893013055411"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-v4x8-3wr5-3wq8",
+   "severity": "HIGH",
+   "message": "filelock 3.32.7: filelock ReadWriteLock: SQLite reopens the lock database by name, so a planted symlink or journal file makes the lock user's process overwrite or unlink its own files",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "migrations.env:run_migrations_online -> filelock._read_write:_ForkSafeConnection.close (dispatch)  [migrations/env.py:87]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112940"
+    ],
+    "fixed": [
+     "4.2.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._configure_and_begin",
+     "filelock._read_write:_ForkSafeConnection",
+     "filelock._read_write:_ForkSafeConnection.close",
+     "filelock._read_write:_connect",
+     "filelock._windows:_nt_open",
+     "filelock._windows:_open_non_reparse_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "69e3264bf067fd0216e2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-22wc-j8c9-7gxg",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144395"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "02251bd9078b6b660382"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-386w-3w6q-9c53",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._strict:StrictSoftFileLock._acquire -> filelock._strict:_ensure_protocol_directory  [filelock/_strict.py:119]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144405"
+    ],
+    "fixed": [
+     "4.2.12"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:_ensure_protocol_directory",
+     "filelock._unix:UnixFileLock._finalize_locked_fd"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "876ddc9fca97460d9387"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-57mc-wxv7-332q",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._windows:WindowsFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144339"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._windows:WindowsFileLock._acquire"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bebb966ab1669041b3e6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-5qxg-3g64-7g62",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Shared-directory entries delay read-write locks beyond timeout",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144338"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9c29af0a82cbf4aaac8a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6hxh-7x44-pwfg",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144389"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "eb2b2a75353af604e85e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6w8w-m5rc-xhvp",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144403"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:StrictSoftFileLock._acquire"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2174be80274fbf6123a9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7mx6-8qvh-pvc4",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Linux overflow UID can admit attacker-owned lock trees",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144382"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8a6ec5a3f8cce550acab"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8f2v-28m2-26xx",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "reachable",
+   "trace": [
+    "redash:setup_logging -> snowflake.connector  [redash/__init__.py:39]",
+    "snowflake.connector -> snowflake.connector.connection  [snowflake/connector/__init__.py:19]",
+    "snowflake.connector.connection -> snowflake.connector.crl_cache  [snowflake/connector/connection.py:100]",
+    "snowflake.connector.crl_cache -> filelock  [snowflake/connector/crl_cache.py:19]",
+    "filelock -> filelock._strict  [filelock/__init__.py:38]",
+    "filelock._strict -> filelock._strict:_probe_link_follow_symlinks  [filelock/_strict.py:79]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144388"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:_probe_link_follow_symlinks"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0165876292a3fbf51240"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8gxc-gmm5-cjc4",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Failed async release can unlock under a later holder",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144383"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "filelock._async_read_write:AsyncReadWriteLock._submit",
+     "filelock._soft_rw._async:AsyncSoftReadWriteLock._submit"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "868ad9ce84702bfbd405"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c7vg-7rqj-fjhq",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: Untrusted lock waits can stall release of private async locks",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144340"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "filelock._async_read_write:AsyncReadWriteLock.__init__",
+     "filelock._async_read_write:AsyncReadWriteLock._run_acquire",
+     "filelock._async_read_write:AsyncReadWriteLock.close",
+     "filelock._soft_rw._async:AsyncSoftReadWriteLock.__init__",
+     "filelock._soft_rw._async:AsyncSoftReadWriteLock._run_acquire",
+     "filelock._soft_rw._async:AsyncSoftReadWriteLock.close",
+     "filelock._soft_rw._async:AsyncSoftReadWriteLock.executor"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cb488dbdb24ef22fec30"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cx2x-xp53-fq3w",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: Failed async lock construction disables fork resets for other locks",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144335"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "filelock._async_read_write:AsyncReadWriteLock.__init__"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "16151c32b7f1ad6bca57"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f37p-fqrx-f498",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._strict:StrictSoftFileLock._acquire -> filelock._strict:_open_or_create_sentinel  [filelock/_strict.py:121]",
+    "filelock._strict:_open_or_create_sentinel -> filelock._strict:_open_sentinel  [filelock/_strict.py:283]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144392"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:_open_record",
+     "filelock._strict:_open_sentinel"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "336c8ed76c3dcc7250a9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f65c-c2qh-wf3m",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144333"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._attempt_doorway",
+     "filelock._strict:StrictSoftFileLock.claims",
+     "filelock._strict:_public_claim_names",
+     "filelock._strict:_read_claims",
+     "filelock._strict:_read_existing_claims",
+     "filelock._strict:_reclaim_sentinel_private_records"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6db2eb2611a51eed75da"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fff3-xpx8-wvvv",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144394"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ca320b271d7e6902ad22"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fmp2-7mgr-gp5h",
+   "severity": "MEDIUM",
+   "message": "filelock 3.32.7: filelock: Planted Windows path prevents private soft-lock recovery",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._soft:SoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._soft:SoftFileLock._acquire -> filelock._soft:SoftFileLock._try_break_stale_lock  [filelock/_soft.py:66]",
+    "filelock._soft:SoftFileLock._try_break_stale_lock -> filelock._identity:owner_is_stale  [filelock/_soft.py:103]",
+    "filelock._identity:owner_is_stale -> filelock._identity:host_name  [filelock/_identity.py:47]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144334"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._identity:host_name"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7a9e8e826b35f93ada1d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gqj6-5294-r46r",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Strict soft lock can chmod unrelated directory",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._strict:StrictSoftFileLock._acquire -> filelock._strict:_ensure_protocol_directory  [filelock/_strict.py:119]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144381"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:_ensure_protocol_directory"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "91a7aa2df16fd8b37aa1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-h4mc-mqxc-5vrm",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._soft:SoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._soft:SoftFileLock._acquire -> filelock._soft:SoftFileLock._try_break_stale_lock  [filelock/_soft.py:66]",
+    "filelock._soft:SoftFileLock._try_break_stale_lock -> filelock._identity:owner_is_stale  [filelock/_soft.py:103]",
+    "filelock._identity:owner_is_stale -> filelock._identity:process_start_token  [filelock/_identity.py:53]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144384"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._identity:process_start_token"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "518f7cdf043f693742f1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-hjx8-83j4-9x3q",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash:setup_logging -> snowflake.connector  [redash/__init__.py:39]",
+    "snowflake.connector -> snowflake.connector.connection  [snowflake/connector/__init__.py:19]",
+    "snowflake.connector.connection -> snowflake.connector.crl_cache  [snowflake/connector/connection.py:100]",
+    "snowflake.connector.crl_cache -> filelock  [snowflake/connector/crl_cache.py:19]",
+    "filelock -> filelock._read_write  [filelock/__init__.py:30]",
+    "filelock._read_write -> filelock._read_write:ReadWriteLock (ref)  [filelock/_read_write.py:188]",
+    "filelock._read_write:ReadWriteLock -> filelock._read_write:ReadWriteLock.__init__  [filelock/_read_write.py:247]",
+    "filelock._read_write:ReadWriteLock.__init__ -> filelock._read_write:ReadWriteLock._open_connection  [filelock/_read_write.py:327]",
+    "filelock._read_write:ReadWriteLock._open_connection -> filelock._read_write:_connect  [filelock/_read_write.py:637]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144353"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:_connect"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "798f6c10177730154b91"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-j77v-qg7h-37qr",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: SoftReadWriteLock timeout overrun on growing generation log",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144387"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "28214c2b6c9cd0ff723c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jcqr-c9r9-vgjh",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Read-only local account can stall strict lock acquisition on Windows",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._strict:StrictSoftFileLock._acquire -> filelock._strict:_open_or_create_sentinel  [filelock/_strict.py:121]",
+    "filelock._strict:_open_or_create_sentinel -> filelock._strict:_reclaim_sentinel_private_records  [filelock/_strict.py:289]",
+    "filelock._strict:_reclaim_sentinel_private_records -> filelock._strict:_reclaim_private_record  [filelock/_strict.py:590]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144342"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:_reclaim_private_record"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c1dcfc06aae4ca4e4f03"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jw9g-h6rh-jp8v",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144393"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "431a9ee973519e53ac6d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q5j8-xrw5-8mhf",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Writable strict sentinel can admit a soft lock beside its holder",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._strict:StrictSoftFileLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._strict:StrictSoftFileLock._acquire -> filelock._strict:_open_or_create_sentinel  [filelock/_strict.py:121]",
+    "filelock._strict:_open_or_create_sentinel -> filelock._strict:_publish_record  [filelock/_strict.py:291]",
+    "filelock._strict:_publish_record -> filelock._strict:_publish_record_in_directory  [filelock/_strict.py:460]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144391"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._strict:_publish_record_in_directory"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0d21faf3f683af1f8547"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qg3h-xpfc-449f",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Crafted lock database delays free ReadWriteLock acquisition",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144336"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f67f7c17562693e11dae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qhq2-c99f-cqjv",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: Read-only handles can strand strict lock claims on Windows",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> filelock._api:BaseFileLock.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "filelock._api:BaseFileLock.acquire -> filelock._api:BaseFileLock._poll_until_acquired  [filelock/_api.py:1059]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144404"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._api:BaseFileLock._poll_until_acquired",
+     "filelock._api:BaseFileLock._reset_after_fork_in_child",
+     "filelock._api:FileLockContext",
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._discard_doorway",
+     "filelock._strict:StrictSoftFileLock._release",
+     "filelock._strict:_read_existing_claims",
+     "filelock._strict:_unlink_in_directory",
+     "filelock._strict:_unlink_owner_path_result",
+     "filelock.asyncio:BaseAsyncFileLock._async_poll_until_acquired"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c1c10afb50680cd58208"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-v72p-9mx4-gh3c",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "redash:setup_logging -> snowflake.connector  [redash/__init__.py:39]",
+    "snowflake.connector -> snowflake.connector.connection  [snowflake/connector/__init__.py:19]",
+    "snowflake.connector.connection -> snowflake.connector.crl_cache  [snowflake/connector/connection.py:100]",
+    "snowflake.connector.crl_cache -> filelock  [snowflake/connector/crl_cache.py:19]",
+    "filelock -> filelock._read_write  [filelock/__init__.py:30]",
+    "filelock._read_write -> filelock._read_write:ReadWriteLock (ref)  [filelock/_read_write.py:188]",
+    "filelock._read_write:ReadWriteLock -> filelock._read_write:ReadWriteLock.__init__  [filelock/_read_write.py:247]",
+    "filelock._read_write:ReadWriteLock.__init__ -> filelock._read_write:ReadWriteLock._open_connection  [filelock/_read_write.py:327]",
+    "filelock._read_write:ReadWriteLock._open_connection -> filelock._read_write:_connect  [filelock/_read_write.py:637]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144352"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:_connect"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b286b28291c4bd11ac4f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vggp-mrgc-7g8j",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: ReadWriteLock write holds overlap after WAL header race",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> botocore.retries.bucket:TokenBucket.acquire (dispatch)  [gunicorn/glogging.py:405]",
+    "botocore.retries.bucket:TokenBucket.acquire -> filelock._read_write:ReadWriteLock._acquire (dispatch)  [botocore/retries/bucket.py:78]",
+    "filelock._read_write:ReadWriteLock._acquire -> filelock._read_write:ReadWriteLock._do_acquire_inner  [filelock/_read_write.py:517]",
+    "filelock._read_write:ReadWriteLock._do_acquire_inner -> filelock._read_write:ReadWriteLock._configure_and_begin  [filelock/_read_write.py:552]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144385"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._configure_and_begin"
+    ],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e117c7634c493b2cbd94"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-x3f4-g3q6-f985",
+   "severity": "LOW",
+   "message": "filelock 3.32.7: filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+   "path": "uv.lock",
+   "line": 679,
+   "snippet": "filelock==3.32.7",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144386"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "filelock",
+    "version": "3.32.7",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "556e976ff5c38e88b7cd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4217",
+   "severity": "HIGH",
+   "message": "fsspec 2025.3.0: fsspec: Server-Side Template Injection in ReferenceFileSystem leads to Remote Code Execution",
+   "path": "uv.lock",
+   "line": 823,
+   "snippet": "fsspec==2025.3.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-104851",
+     "GHSA-27vj-qcqg-25rc"
+    ],
+    "fixed": [
+     "2026.6.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "fsspec.asyn:_run_coros_in_chunks",
+     "fsspec.implementations.cache_metadata:CacheMetadata.__init__",
+     "fsspec.implementations.cache_metadata:CacheMetadata._load",
+     "fsspec.implementations.cache_metadata:CacheMetadata._save",
+     "fsspec.implementations.dbfs:DatabricksFile.__init__",
+     "fsspec.implementations.reference:ReferenceFileSystem._process_gen",
+     "fsspec.implementations.reference:ReferenceFileSystem._process_references1",
+     "fsspec.implementations.reference:ReferenceFileSystem._process_templates"
+    ],
+    "package": "fsspec",
+    "version": "2025.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2a73923bde5c04af854d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-215",
+   "severity": "MEDIUM",
+   "message": "idna 3.10: Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior",
+   "path": "uv.lock",
+   "line": 1137,
+   "snippet": "idna==3.10",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-45409",
+     "GHSA-65pc-fj4g-8rjx"
+    ],
+    "fixed": [
+     "3.15"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "idna",
+    "version": "3.10",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "34372b5f0b4f097a87aa"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-9pg5-8c7x-5hfx",
+   "severity": "MEDIUM",
+   "message": "joserfc 1.7.2: joserfc: Compact JWS size guard allocates attacker-controlled segments before rejection",
+   "path": "uv.lock",
+   "line": 1294,
+   "snippet": "joserfc==1.7.2",
+   "reach": "possible",
+   "trace": [
+    "redash.handlers.setup:setup -> wtforms.form:Form.validate  [redash/handlers/setup.py:63]",
+    "wtforms.form:Form.validate -> authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.validate_token_request (dispatch)  [wtforms/form.py:326]",
+    "authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.validate_token_request -> authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.process_assertion_claims  [authlib/oauth2/rfc7523/jwt_bearer.py:173]",
+    "authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.process_assertion_claims -> authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.extract_assertion  [authlib/oauth2/rfc7523/jwt_bearer.py:84]",
+    "authlib.oauth2.rfc7523.jwt_bearer:JWTBearerGrant.extract_assertion -> joserfc._rfc7797.compact:extract_rfc7515_compact  [authlib/oauth2/rfc7523/jwt_bearer.py:123]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119284"
+    ],
+    "fixed": [
+     "1.7.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "joserfc._rfc7516.compact:extract_compact",
+     "joserfc._rfc7797.compact:extract_rfc7515_compact"
+    ],
+    "package": "joserfc",
+    "version": "1.7.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "be85763f5d9b9caca467"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jpxq-7h8p-2q76",
+   "severity": "HIGH",
+   "message": "joserfc 1.7.2: joserfc: Unbounded JWE General JSON `recipients` Array Leads to CPU Exhaustion (DoS) via Repeated RSA Private-Key Decryption",
+   "path": "uv.lock",
+   "line": 1294,
+   "snippet": "joserfc==1.7.2",
+   "reach": "reachable",
+   "trace": [
+    "redash.authentication.google_oauth -> authlib.integrations.flask_client  [redash/authentication/google_oauth.py:4]",
+    "authlib.integrations.flask_client -> authlib.integrations.base_client  [authlib/integrations/flask_client/__init__.py:3]",
+    "authlib.integrations.base_client -> authlib.integrations.base_client.sync_openid  [authlib/integrations/base_client/__init__.py:13]",
+    "authlib.integrations.base_client.sync_openid -> joserfc.jwt  [authlib/integrations/base_client/sync_openid.py:1]",
+    "joserfc.jwt -> joserfc.jwe  [joserfc/jwt.py:17]",
+    "joserfc.jwe -> joserfc._rfc7516.registry  [joserfc/jwe.py:13]",
+    "joserfc._rfc7516.registry -> joserfc._rfc7516.registry:JWERegistry  [joserfc/_rfc7516/registry.py:167]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119283"
+    ],
+    "fixed": [
+     "1.7.5"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "joserfc._rfc7516.json:extract_general_json",
+     "joserfc._rfc7516.message:_perform_decrypt",
+     "joserfc._rfc7516.registry:JWERegistry",
+     "joserfc._rfc7516.registry:JWERegistry.__init__"
+    ],
+    "package": "joserfc",
+    "version": "1.7.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "49c4023f5b191176585f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2617",
+   "severity": "HIGH",
+   "message": "mako 1.3.9: Mako vulnerable to path traversal via backslash URI on Windows in TemplateLookup",
+   "path": "uv.lock",
+   "line": 1431,
+   "snippet": "mako==1.3.9",
+   "reach": "possible",
+   "trace": [
+    "redash -> flask_migrate  [redash/__init__.py:9]",
+    "flask_migrate -> alembic.config  [flask_migrate/__init__.py:8]",
+    "alembic.config -> alembic.util.pyfiles  [alembic/config.py:26]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:17]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:477]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44307",
+     "GHSA-2h4p-vjrc-8xpq"
+    ],
+    "fixed": [
+     "1.3.12"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.lookup:TemplateLookup.get_template",
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "55a4ececaab23c024d3f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4243",
+   "severity": "MEDIUM",
+   "message": "mako 1.3.9: Mako: Path traversal via drive-letter URI on Windows in TemplateLookup",
+   "path": "uv.lock",
+   "line": 1431,
+   "snippet": "mako==1.3.9",
+   "reach": "possible",
+   "trace": [
+    "redash -> flask_migrate  [redash/__init__.py:9]",
+    "flask_migrate -> alembic.config  [flask_migrate/__init__.py:8]",
+    "alembic.config -> alembic.util.pyfiles  [alembic/config.py:26]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:17]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:477]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102991",
+     "GHSA-5639-2j2p-m4mx"
+    ],
+    "fixed": [
+     "1.4.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e9344e906b4288167f1a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-88",
+   "severity": "HIGH",
+   "message": "mako 1.3.9: Mako is a template library written in Python. Prior to 1.3.11, TemplateLookup.get_template() is vulnerable to path traversal when a URI starts with // (e.g., //../../../secret.txt). The root cause is ",
+   "path": "uv.lock",
+   "line": 1431,
+   "snippet": "mako==1.3.9",
+   "reach": "possible",
+   "trace": [
+    "redash -> flask_migrate  [redash/__init__.py:9]",
+    "flask_migrate -> alembic.config  [flask_migrate/__init__.py:8]",
+    "alembic.config -> alembic.util.pyfiles  [alembic/config.py:26]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:17]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:477]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-41205",
+     "GHSA-v92g-xgxw-vvmm"
+    ],
+    "fixed": [
+     "1.3.11"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2641079c797fd5e922ae"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-j586-36cw-2gc2",
+   "severity": "HIGH",
+   "message": "msgpack 1.2.2: MessagePack: Unbounded memory leak in msgpack C extension on strict_map_key validation failure",
+   "path": "uv.lock",
+   "line": 1565,
+   "snippet": "msgpack==1.2.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114613"
+    ],
+    "fixed": [
+     "1.2.3"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "msgpack",
+    "version": "1.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "90049c6a852b3b3897ed"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4113",
+   "severity": "MEDIUM",
+   "message": "oauthlib 3.2.2: Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+   "path": "uv.lock",
+   "line": 1641,
+   "snippet": "oauthlib==3.2.2",
+   "reach": "possible",
+   "trace": [
+    "redash.query_runner.databricks:Databricks._get_connection -> databricks.sql:connect  [redash/query_runner/databricks.py:127]",
+    "databricks.sql:connect -> databricks.sql.client  [databricks/sql/__init__.py:91]",
+    "databricks.sql.client -> databricks.sql.auth.auth  [databricks/sql/client.py:70]",
+    "databricks.sql.auth.auth -> databricks.sql.auth.authenticators  [databricks/sql/auth/auth.py:3]",
+    "databricks.sql.auth.authenticators -> databricks.sql.auth.oauth  [databricks/sql/auth/authenticators.py:5]",
+    "databricks.sql.auth.oauth -> oauthlib.oauth2  [databricks/sql/auth/oauth.py:11]",
+    "oauthlib.oauth2 -> oauthlib.oauth2.rfc6749.endpoints  [oauthlib/oauth2/__init__.py:12]",
+    "oauthlib.oauth2.rfc6749.endpoints -> oauthlib.oauth2.rfc6749.endpoints.pre_configured  [oauthlib/oauth2/rfc6749/endpoints/__init__.py:11]",
+    "oauthlib.oauth2.rfc6749.endpoints.pre_configured -> oauthlib.oauth2.rfc6749.endpoints.revocation:RevocationEndpoint (ref)  [oauthlib/oauth2/rfc6749/endpoints/pre_configured.py:21]",
+    "oauthlib.oauth2.rfc6749.endpoints.revocation:RevocationEndpoint -> oauthlib.oauth2.rfc6749.endpoints.revocation:RevocationEndpoint.__init__  [oauthlib/oauth2/rfc6749/endpoints/revocation.py:19]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-49264",
+     "GHSA-hj66-6f7g-4r5v"
+    ],
+    "fixed": [
+     "4.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "oauthlib.oauth2.rfc6749.clients.base:Client.prepare_token_revocation_request",
+     "oauthlib.oauth2.rfc6749.endpoints.revocation:RevocationEndpoint.__init__",
+     "oauthlib.oauth2.rfc6749.endpoints.revocation:RevocationEndpoint.create_revocation_response",
+     "oauthlib.oauth2.rfc6749.parameters:prepare_token_revocation_request"
+    ],
+    "package": "oauthlib",
+    "version": "3.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0560257c588fbbf3800a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4114",
+   "severity": "MEDIUM",
+   "message": "oauthlib 3.2.2: Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+   "path": "uv.lock",
+   "line": 1641,
+   "snippet": "oauthlib==3.2.2",
+   "reach": "possible",
+   "trace": [
+    "redash.query_runner.databricks:Databricks._get_connection -> databricks.sql:connect  [redash/query_runner/databricks.py:127]",
+    "databricks.sql:connect -> databricks.sql.client  [databricks/sql/__init__.py:91]",
+    "databricks.sql.client -> databricks.sql.auth.auth  [databricks/sql/client.py:70]",
+    "databricks.sql.auth.auth -> databricks.sql.auth.authenticators  [databricks/sql/auth/auth.py:3]",
+    "databricks.sql.auth.authenticators -> databricks.sql.auth.oauth  [databricks/sql/auth/authenticators.py:5]",
+    "databricks.sql.auth.oauth -> oauthlib.oauth2  [databricks/sql/auth/oauth.py:11]",
+    "oauthlib.oauth2 -> oauthlib.oauth2.rfc6749.grant_types  [oauthlib/oauth2/__init__.py:29]",
+    "oauthlib.oauth2.rfc6749.grant_types -> oauthlib.oauth2.rfc6749.grant_types.authorization_code  [oauthlib/oauth2/rfc6749/grant_types/__init__.py:5]",
+    "oauthlib.oauth2.rfc6749.grant_types.authorization_code -> oauthlib.oauth2.rfc6749.grant_types.authorization_code:code_challenge_method_plain (ref)  [oauthlib/oauth2/rfc6749/grant_types/authorization_code.py:156]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-49265",
+     "GHSA-xpv3-w29h-x7cv"
+    ],
+    "fixed": [
+     "4.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "oauthlib.oauth2.rfc6749.grant_types.authorization_code:code_challenge_method_plain",
+     "oauthlib.oauth2.rfc6749.grant_types.authorization_code:code_challenge_method_s256"
+    ],
+    "package": "oauthlib",
+    "version": "3.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "eab8bd142abf06466624"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7984-qgvg-3j9c",
+   "severity": "HIGH",
+   "message": "oauthlib 3.2.2: OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+   "path": "uv.lock",
+   "line": 1641,
+   "snippet": "oauthlib==3.2.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-118669"
+    ],
+    "fixed": [
+     "4.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "oauthlib.oauth2.rfc6749.grant_types.authorization_code:AuthorizationCodeGrant.validate_token_request",
+     "oauthlib.oauth2.rfc6749.grant_types.client_credentials:ClientCredentialsGrant.validate_token_request",
+     "oauthlib.oauth2.rfc6749.grant_types.refresh_token:RefreshTokenGrant.validate_token_request",
+     "oauthlib.oauth2.rfc6749.grant_types.resource_owner_password_credentials:ResourceOwnerPasswordCredentialsGrant.create_token_response",
+     "oauthlib.oauth2.rfc6749.grant_types.resource_owner_password_credentials:ResourceOwnerPasswordCredentialsGrant.validate_token_request"
+    ],
+    "package": "oauthlib",
+    "version": "3.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "924cdb677d75408c5690"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4403",
+   "severity": "HIGH",
+   "message": "orjson 3.12.0: Hash collisions in orjson.loads() can substitute one JSON object key for another",
+   "path": "uv.lock",
+   "line": 1691,
+   "snippet": "orjson==3.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111182",
+     "GHSA-8w9h-qcf8-jg86"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "orjson",
+    "version": "3.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "488175ab79a641ceba68"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4404",
+   "severity": "HIGH",
+   "message": "orjson 3.12.0: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+   "path": "uv.lock",
+   "line": 1691,
+   "snippet": "orjson==3.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111186",
+     "GHSA-gxwc-9pfr-x84p"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "orjson",
+    "version": "3.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7229e30219b62213b183"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4405",
+   "severity": "MEDIUM",
+   "message": "orjson 3.12.0: Use-after-free in orjson.loads() when decoding a released memoryview",
+   "path": "uv.lock",
+   "line": 1691,
+   "snippet": "orjson==3.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111189",
+     "GHSA-xx49-6mph-j9xm"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "orjson",
+    "version": "3.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1349f1f360f34aedb686"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4406",
+   "severity": "CRITICAL",
+   "message": "orjson 3.12.0: Heap buffer overflow in orjson.dumps() when closing nested arrays",
+   "path": "uv.lock",
+   "line": 1691,
+   "snippet": "orjson==3.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-120506",
+     "GHSA-x24x-6cph-g679"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "orjson",
+    "version": "3.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9230f1e683e13c3b083d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2858",
+   "severity": "LOW",
+   "message": "paramiko 3.5.1: Paramiko rsakey.py allows the SHA-1 algorithm",
+   "path": "uv.lock",
+   "line": 1740,
+   "snippet": "paramiko==3.5.1",
+   "reach": "possible",
+   "trace": [
+    "migrations.env:run_migrations_online -> paramiko.transport:Transport.connect (dispatch)  [migrations/env.py:75]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44405",
+     "GHSA-r374-rxx8-8654"
+    ],
+    "fixed": [
+     "5.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "paramiko.client:SSHClient.connect",
+     "paramiko.rsakey:RSAKey",
+     "paramiko.rsakey:RSAKey.identifiers",
+     "paramiko.transport:Transport",
+     "paramiko.transport:Transport.connect"
+    ],
+    "package": "paramiko",
+    "version": "3.5.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "28f0c778574e002eb6e2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1810",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 has a DoS vulnerability in decoder",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.codec.ber.decoder:SingleItemDecoder (ref)  [pyasn1/codec/ber/decoder.py:1965]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder -> pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ (dispatch)  [pyasn1/codec/ber/decoder.py:1527]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ -> pyasn1.codec.ber.decoder:ObjectIdentifierPayloadDecoder.valueDecoder (dispatch)  [pyasn1/codec/ber/decoder.py:1831]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-23490",
+     "GHSA-63vm-454h-vhhq"
+    ],
+    "fixed": [
+     "0.6.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:ObjectIdentifierPayloadDecoder.valueDecoder",
+     "pyasn1.codec.ber.decoder:RelativeOIDPayloadDecoder.valueDecoder"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e790a507c5845572f4d0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2263",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.3, the `pyasn1` library is vulnerable to a Denial of Service (DoS) attack caused by uncontrolled recursion when decoding ASN.1 data with deep",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.codec.ber.decoder:SingleItemDecoder (ref)  [pyasn1/codec/ber/decoder.py:1965]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder -> pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ (dispatch)  [pyasn1/codec/ber/decoder.py:1527]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-30922",
+     "GHSA-jr27-m4p2-rc6r"
+    ],
+    "fixed": [
+     "0.6.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "fe4fe42ecdf74bd222f9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3455",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.4, the BER decoder shared by the CER and DER codecs parses long-form tags by accumulating continuation octets without an upper bound on the t",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "reachable",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.server  [ldap3/__init__.py:140]",
+    "ldap3.core.server -> ldap3.protocol.rfc4511  [ldap3/core/server.py:33]",
+    "ldap3.protocol.rfc4511 -> pyasn1.type.tag:Tag  [ldap3/protocol/rfc4511.py:173]",
+    "pyasn1.type.tag:Tag -> pyasn1.type.tag:Tag.__init__  [pyasn1/type/tag.py:37]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59884",
+     "GHSA-m4p7-r5rc-7g4j"
+    ],
+    "fixed": [
+     "0.6.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__",
+     "pyasn1.type.tag:Tag.__init__",
+     "pyasn1.type.tag:Tag.__repr__",
+     "pyasn1.type.tag:TagSet.__repr__"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2b3bd1be03a4c5c7dc53"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3456",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.4, the BER, CER, and DER decoders process OBJECT IDENTIFIER and RELATIVE-OID values in quadratic time relative to the number of arcs, so a sm",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication:sign -> pyasn1.codec.ber.encoder:AbstractItemEncoder.encode (dispatch)  [redash/authentication/__init__.py:39]",
+    "pyasn1.codec.ber.encoder:AbstractItemEncoder.encode -> pyasn1.codec.ber.encoder:RelativeOIDEncoder.encodeValue (dispatch)  [pyasn1/codec/ber/encoder.py:85]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59885",
+     "GHSA-8ppf-4f7h-5ppj"
+    ],
+    "fixed": [
+     "0.6.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:ObjectIdentifierPayloadDecoder.valueDecoder",
+     "pyasn1.codec.ber.decoder:RelativeOIDPayloadDecoder.valueDecoder",
+     "pyasn1.codec.ber.encoder:ObjectIdentifierEncoder.encodeValue",
+     "pyasn1.codec.ber.encoder:RelativeOIDEncoder.encodeValue"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dd2e229f71056df14a69"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3457",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.4, the univ.Real type converted its mantissa, base, and exponent value to a Python float using exact big-integer exponentiation. A BER, CER, ",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.type.univ:Real  [pyasn1/codec/ber/decoder.py:508]",
+    "pyasn1.type.univ:Real -> pyasn1.type.univ:Real.__float__ (dispatch)  [pyasn1/type/univ.py:1291]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59886",
+     "GHSA-hm4w-wwcw-mr6r"
+    ],
+    "fixed": [
+     "0.6.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.type.univ:Real.__float__",
+     "pyasn1.type.univ:Real.__normalizeBase10"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "27ab51f49f48f966ec10"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-2qm8-x737-gmw5",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 has quadratic CPU consumption in constructed BIT STRING decoding",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.codec.ber.decoder:SingleItemDecoder (ref)  [pyasn1/codec/ber/decoder.py:1965]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder -> pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ (dispatch)  [pyasn1/codec/ber/decoder.py:1527]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ -> pyasn1.codec.ber.decoder:BitStringPayloadDecoder.indefLenValueDecoder (dispatch)  [pyasn1/codec/ber/decoder.py:1823]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119196"
+    ],
+    "fixed": [
+     "0.6.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:BitStringPayloadDecoder.indefLenValueDecoder",
+     "pyasn1.codec.ber.decoder:BitStringPayloadDecoder.valueDecoder"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "237f2a60b219325e31e4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-9m75-vc3g-4x39",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 has quadratic-time denial of service in constructed string and indefinite-length ANY decoding",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.codec.ber.decoder:SingleItemDecoder (ref)  [pyasn1/codec/ber/decoder.py:1965]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder -> pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ (dispatch)  [pyasn1/codec/ber/decoder.py:1527]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ -> pyasn1.codec.ber.decoder:OctetStringPayloadDecoder.indefLenValueDecoder (dispatch)  [pyasn1/codec/ber/decoder.py:1823]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119195"
+    ],
+    "fixed": [
+     "0.6.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:AnyPayloadDecoder.indefLenValueDecoder",
+     "pyasn1.codec.ber.decoder:OctetStringPayloadDecoder.indefLenValueDecoder",
+     "pyasn1.codec.ber.decoder:OctetStringPayloadDecoder.valueDecoder"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b97101b679ee554905e1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fm9c-5rcf-2q5p",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 has quadratic CPU use in schemaless BER/CER/DER container decoding",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.codec.ber.decoder:SingleItemDecoder (ref)  [pyasn1/codec/ber/decoder.py:1965]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder -> pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ (dispatch)  [pyasn1/codec/ber/decoder.py:1527]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ -> pyasn1.codec.ber.decoder:ConstructedPayloadDecoderBase.indefLenValueDecoder (dispatch)  [pyasn1/codec/ber/decoder.py:1823]",
+    "pyasn1.codec.ber.decoder:ConstructedPayloadDecoderBase.indefLenValueDecoder -> pyasn1.codec.ber.decoder:ConstructedPayloadDecoderBase._decodeComponentsSchemaless  [pyasn1/codec/ber/decoder.py:926]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119194"
+    ],
+    "fixed": [
+     "0.6.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:ConstructedPayloadDecoderBase._decodeComponentsSchemaless"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "539ad05cc99f13489e70"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mm57-4v3p-rchx",
+   "severity": "HIGH",
+   "message": "pyasn1 0.6.1: pyasn1 has quadratic-complexity denial of service in binary REAL decoding",
+   "path": "uv.lock",
+   "line": 1937,
+   "snippet": "pyasn1==0.6.1",
+   "reach": "possible",
+   "trace": [
+    "redash.authentication.ldap_auth -> ldap3  [redash/authentication/ldap_auth.py:10]",
+    "ldap3 -> ldap3.core.connection  [ldap3/__init__.py:141]",
+    "ldap3.core.connection -> ldap3.strategy.asynchronous  [ldap3/core/connection.py:58]",
+    "ldap3.strategy.asynchronous -> pyasn1.codec.ber.decoder  [ldap3/strategy/asynchronous.py:136]",
+    "pyasn1.codec.ber.decoder -> pyasn1.codec.ber.decoder:SingleItemDecoder (ref)  [pyasn1/codec/ber/decoder.py:1965]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder -> pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ (dispatch)  [pyasn1/codec/ber/decoder.py:1527]",
+    "pyasn1.codec.ber.decoder:SingleItemDecoder.__call__ -> pyasn1.codec.ber.decoder:RealPayloadDecoder.valueDecoder (dispatch)  [pyasn1/codec/ber/decoder.py:1831]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119197"
+    ],
+    "fixed": [
+     "0.6.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "pyasn1.codec.ber.decoder:RealPayloadDecoder.valueDecoder"
+    ],
+    "package": "pyasn1",
+    "version": "0.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2f9da97938eca5184154"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2987",
+   "severity": "LOW",
+   "message": "pygments 2.19.1: Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching",
+   "path": "uv.lock",
+   "line": 2109,
+   "snippet": "pygments==2.19.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-4539",
+     "GHSA-5239-wwwm-4pmq"
+    ],
+    "fixed": [
+     "2.20.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "pygments.lexers.archetype:AdlLexer",
+     "pygments.lexers.archetype:AtomsLexer"
+    ],
+    "package": "pygments",
+    "version": "2.19.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1f2b6c90d9dd7eacaa15"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-98qm-wvgf-w4cf",
+   "severity": "HIGH",
+   "message": "pymongo 4.18.2: MongoDB Python Driver: Out-of-bounds read in BSON decoding via a malformed Regex element",
+   "path": "uv.lock",
+   "line": 2151,
+   "snippet": "pymongo==4.18.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-106435"
+    ],
+    "fixed": [
+     "4.18.3"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pymongo",
+    "version": "4.18.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e03816939709766b1ede"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3002",
+   "severity": "MEDIUM",
+   "message": "pynacl 1.5.0: libsodium has Incomplete List of Disallowed Inputs",
+   "path": "uv.lock",
+   "line": 2187,
+   "snippet": "pynacl==1.5.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-69277",
+     "GHSA-mrfv-m5wm-5w6w"
+    ],
+    "fixed": [
+     "1.6.2"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pynacl",
+    "version": "1.5.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4ecd8a335d544b2a1d91"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-3qgw-g8j9-rcg4",
+   "severity": "HIGH",
+   "message": "semver 3.1.0: python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
+   "path": "uv.lock",
+   "line": 2972,
+   "snippet": "semver==3.1.0",
+   "reach": "reachable",
+   "trace": [
+    "redash.version_check:_compare_and_update -> semver.version:Version.parse  [redash/version_check.py:98]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-140095"
+    ],
+    "fixed": [
+     "3.1.3"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "semver.version:Version",
+     "semver.version:Version.__init__",
+     "semver.version:Version._increment_string",
+     "semver.version:Version.parse"
+    ],
+    "package": "semver",
+    "version": "3.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2af1c0dc866063292bb0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2025-49",
+   "severity": "HIGH",
+   "message": "setuptools 75.3.2: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. A path traversal vulnerability in `PackageIndex` is present in setuptools prior to versio",
+   "path": "uv.lock",
+   "line": 2994,
+   "snippet": "setuptools==75.3.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-47273",
+     "GHSA-5rjg-fvgr-3xxf"
+    ],
+    "fixed": [
+     "78.1.1"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "setuptools",
+    "version": "75.3.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "adc88cd9c0756bc2c002"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3447",
+   "severity": "MEDIUM",
+   "message": "setuptools 75.3.2: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude,",
+   "path": "uv.lock",
+   "line": 2994,
+   "snippet": "setuptools==75.3.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59890",
+     "GHSA-h35f-9h28-mq5c"
+    ],
+    "fixed": [
+     "83.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "setuptools.command.egg_info:translate_pattern"
+    ],
+    "package": "setuptools",
+    "version": "75.3.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6c7511c694c256114b56"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 75.3.2: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "uv.lock",
+   "line": 2994,
+   "snippet": "setuptools==75.3.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "75.3.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "77e39bed68937d1bf348"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-wfjf-896m-7r59",
+   "severity": "HIGH",
+   "message": "snowflake-connector-python 4.7.5:  Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled",
+   "path": "uv.lock",
+   "line": 3059,
+   "snippet": "snowflake-connector-python==4.7.5",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-123859"
+    ],
+    "fixed": [
+     "4.8.1",
+     "5.2.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "snowflake.connector.aio._pandas_tools:write_pandas",
+     "snowflake.connector.pandas_tools:_convert_value_to_sql_option",
+     "snowflake.connector.pandas_tools:write_pandas"
+    ],
+    "package": "snowflake-connector-python",
+    "version": "4.7.5",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f501db7853ffb06a0970"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmww-55xg-h3vc",
+   "severity": "MEDIUM",
+   "message": "sqlparse 0.6.0: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+   "path": "uv.lock",
+   "line": 3145,
+   "snippet": "sqlparse==0.6.0",
+   "reach": "possible",
+   "trace": [
+    "rq.scheduler:RQScheduler.__init__ -> sqlparse.filters.output:OutputPHPFilter._process (dispatch)  [rq/scheduler.py:82]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112307"
+    ],
+    "fixed": [
+     "0.6.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "sqlparse.filters.output:OutputPHPFilter._process"
+    ],
+    "package": "sqlparse",
+    "version": "0.6.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9976a2b606ee1ad5d305"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4312",
+   "severity": "MEDIUM",
+   "message": "werkzeug 3.1.8: Werkzeug safe_join() allows Windows special device names",
+   "path": "uv.lock",
+   "line": 3432,
+   "snippet": "werkzeug==3.1.8",
+   "reach": "reachable",
+   "trace": [
+    "redash.handlers.static:render_index -> werkzeug.security:safe_join  [redash/handlers/static.py:16]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102598",
+     "GHSA-g6x2-hccm-hh4m"
+    ],
+    "fixed": [
+     "3.1.9"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "3.1.8",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "466cd8b4c4a8fbdb9d3f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-26xg-pprf-xrpv",
+   "severity": "HIGH",
+   "message": "zeep 4.3.3: zeep: XML Signature Wrapping in WS-Security signature verification",
+   "path": "uv.lock",
+   "line": 3523,
+   "snippet": "zeep==4.3.3",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-150361"
+    ],
+    "fixed": [
+     "5.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:84 import of a computed name",
+    "symbols": [
+     "zeep.wsse.signature:MemorySignature.__init__",
+     "zeep.wsse.signature:MemorySignature.verify",
+     "zeep.wsse.signature:Signature.__init__",
+     "zeep.wsse.signature:_verify_envelope_with_key",
+     "zeep.wsse.signature:verify_envelope"
+    ],
+    "package": "zeep",
+    "version": "4.3.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9439b129e955c7e4af3c"
+  }
+ ]
+}

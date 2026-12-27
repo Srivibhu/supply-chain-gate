@@ -1,0 +1,84 @@
+rules:
+  - id: jwt-signature-not-checked
+    languages: [python]
+    severity: ERROR
+    message: "The token is decoded without checking its signature, so anyone can forge one."
+    metadata: {cwe: "CWE-347", owasp: "A07:2025 Authentication Failures"}
+    pattern-either:
+      - pattern: |
+          jwt.decode(..., options={..., "verify_signature": False, ...}, ...)
+      - pattern: |
+          jwt.decode(..., algorithms=[..., "none", ...], ...)
+
+  - id: hardcoded-jwt-secret
+    languages: [python]
+    severity: ERROR
+    message: "The signing key is in the source. Anyone who can read the code can mint tokens."
+    metadata: {cwe: "CWE-798", owasp: "A07:2025 Authentication Failures"}
+    pattern: jwt.encode($P, "...", ...)
+
+  - id: fastapi-write-route-without-auth
+    languages: [python]
+    severity: INFO
+    message: "This route changes data and shows no auth dependency. Check whether it should be public."
+    metadata: {cwe: "CWE-306", owasp: "A07:2025 Authentication Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$APP.$M(...)
+              def $F(...): ...
+          - pattern: |
+              @$APP.$M(...)
+              async def $F(...): ...
+      - metavariable-regex: {metavariable: $M, regex: "^(post|put|patch|delete)$"}
+      - pattern-not-regex: "Depends\\(|Security\\(|dependencies\\s*="
+
+  - id: unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    message: "Loading this format can run code chosen by whoever wrote the data. Use JSON or yaml.safe_load."
+    metadata: {cwe: "CWE-502", owasp: "A08:2025 Software or Data Integrity Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: pickle.load(...)
+          - pattern: yaml.load(...)
+          - pattern: yaml.unsafe_load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader, ...)
+      - pattern-not: yaml.load($S, yaml.SafeLoader)
+
+  - id: secret-in-log
+    languages: [python]
+    severity: WARNING
+    message: "A credential is written to the log."
+    metadata: {cwe: "CWE-532", owasp: "A09:2025 Security Logging and Alerting Failures"}
+    patterns:
+      - pattern-either:
+          - pattern: logging.$L(..., $X, ...)
+          - pattern: $LOG.$L(..., $X, ...)
+          - pattern: |
+              $LOG.$L(f"...{$X}...")
+      - metavariable-regex: {metavariable: $L, regex: "^(debug|info|warning|error|exception|critical)$"}
+      - metavariable-regex: {metavariable: $X, regex: "(?i)^[\\w.]*(password|passwd|secret|api_key|access_token)$"}
+
+  - id: swallowed-exception-in-auth
+    languages: [python]
+    severity: WARNING
+    message: "An error in a security check is ignored, so the check can fail open."
+    metadata: {cwe: "CWE-636", owasp: "A10:2025 Mishandling of Exceptional Conditions"}
+    patterns:
+      - pattern-either:
+          - pattern: |
+              def $F(...):
+                ...
+                try: ...
+                except $E: pass
+                ...
+          - pattern: |
+              def $F(...):
+                ...
+                try: ...
+                except: pass
+                ...
+      - metavariable-regex: {metavariable: $F, regex: "(?i).*(auth|verify|permission|login|token).*"}

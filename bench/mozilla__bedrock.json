@@ -1,0 +1,66 @@
+{
+ "repo": "mozilla/bedrock",
+ "sha": "6708411e0367920053ca59dc541dd85edb8342d8",
+ "seconds": 56,
+ "stats": {
+  "pins": 174,
+  "unpinned": 0,
+  "advisories": 2,
+  "no_source": [],
+  "graph_nodes": 72663
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "uv.lock",
+   "line": 1510,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acd6446dfd1480a58125"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmww-55xg-h3vc",
+   "severity": "MEDIUM",
+   "message": "sqlparse 0.6.0: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+   "path": "uv.lock",
+   "line": 2168,
+   "snippet": "sqlparse==0.6.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112307"
+    ],
+    "fixed": [
+     "0.6.1"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "sqlparse.filters.output:OutputPHPFilter._process"
+    ],
+    "package": "sqlparse",
+    "version": "0.6.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9976a2b606ee1ad5d305"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "repo": "Flagsmith/flagsmith",
+ "sha": "28639aba4c1670ac27a3f7b80fc6979ff78bda01",
+ "seconds": 127,
+ "stats": {
+  "pins": 333,
+  "unpinned": 0,
+  "advisories": 1,
+  "no_source": [
+   "flagsmith-private",
+   "pywin32"
+  ],
+  "graph_nodes": 104598
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmww-55xg-h3vc",
+   "severity": "MEDIUM",
+   "message": "sqlparse 0.6.0: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+   "path": "api/uv.lock",
+   "line": 3794,
+   "snippet": "sqlparse==0.6.0",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.protocols.http.zttp_h2_impl:RequestResponseCycle.abort_stream -> prompt_toolkit.key_binding.key_processor:KeyProcessor.reset (dispatch)  [uvicorn/protocols/http/zttp_h2_impl.py:417]",
+    "prompt_toolkit.key_binding.key_processor:KeyProcessor.reset -> sqlparse.filters.output:OutputPHPFilter._process (dispatch)  [prompt_toolkit/key_binding/key_processor.py:119]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112307"
+    ],
+    "fixed": [
+     "0.6.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "sqlparse.filters.output:OutputPHPFilter._process"
+    ],
+    "package": "sqlparse",
+    "version": "0.6.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "78c4fd4a97e7041f8ae7"
+  }
+ ]
+}

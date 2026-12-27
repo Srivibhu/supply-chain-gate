@@ -1,0 +1,396 @@
+{
+ "repo": "TandoorRecipes/recipes",
+ "sha": "ba2e2fa9c27687bbc3b56ce98c840a66458d64a5",
+ "seconds": 152,
+ "stats": {
+  "pins": 64,
+  "unpinned": 0,
+  "advisories": 12,
+  "no_source": [],
+  "graph_nodes": 97875
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c37w-4pqp-2hm7",
+   "severity": "MEDIUM",
+   "message": "django 5.2.18: Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "possible",
+   "trace": [
+    "recipes.settings -> django.contrib.staticfiles.management.commands.collectstatic  [recipes/settings.py:48]",
+    "django.contrib.staticfiles.management.commands.collectstatic -> django.core.checks.registry:Tags (ref)  [django/contrib/staticfiles/management/commands/collectstatic.py:20]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114582"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.gis.apps:GISConfig.ready",
+     "django.contrib.gis.gdal.srs:SpatialReference.import_user_input",
+     "django.core.checks.registry:Tags"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "62f3ca57f7e171f2e225"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cc89-hg86-h2hx",
+   "severity": "MEDIUM",
+   "message": "django 5.2.18: Django\u2019s BaseGeometryWidget allows log injection via crafted geometry values",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111211"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "no path, but the app runs dynamic code at settings.py:212 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.forms.widgets:BaseGeometryWidget.deserialize"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7a3f7e8b2a96c7177e1c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gmp6-3w93-2w6x",
+   "severity": "MEDIUM",
+   "message": "django 5.2.18: Django OGRGeometry allows server-side requests to attacker-selected destinations via crafted GeoJSON CRS members",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111362"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "no path, but the app runs dynamic code at settings.py:212 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.gdal.geometries:OGRGeometry.__init__",
+     "django.contrib.gis.gdal.geometries:OGRGeometry.from_json"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ad88022454c36913c565"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rpcg-ffqj-qpjw",
+   "severity": "LOW",
+   "message": "django 5.2.18: Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "possible",
+   "trace": [
+    "cookbook.views.telegram -> django.views.decorators.csrf  [cookbook/views/telegram.py:8]",
+    "django.views.decorators.csrf -> django.utils.decorators:decorator_from_middleware  [django/views/decorators/csrf.py:8]",
+    "django.utils.decorators:decorator_from_middleware -> django.utils.decorators:make_middleware_decorator  [django/utils/decorators.py:121]",
+    "django.utils.decorators:make_middleware_decorator -> django.middleware.cache:FetchFromCacheMiddleware.process_request (dispatch)  [django/utils/decorators.py:131]",
+    "django.middleware.cache:FetchFromCacheMiddleware.process_request -> django.utils.cache:get_cache_key  [django/middleware/cache.py:179]",
+    "django.utils.cache:get_cache_key -> django.utils.cache:_generate_cache_key  [django/utils/cache.py:394]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113593"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.cache:_generate_cache_key"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bbf6295c6db31ec9cc34"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-2q44-jvmf-fqjp",
+   "severity": "MEDIUM",
+   "message": "django 5.2.18: Django\u2019s truncatechars_html and Truncator.chars() are vulnerable to cross-site scripting in HTML attributes",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "possible",
+   "trace": [
+    "cookbook.models:TreeModel.add_root -> treebeard.mp_tree:MP_Node.add_root  [cookbook/models.py:153]",
+    "treebeard.mp_tree:MP_Node.add_root -> django.utils.text:TruncateCharsHTMLParser.process (dispatch)  [treebeard/mp_tree.py:623]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-115868"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.text:TruncateCharsHTMLParser.process"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1429d3d7560ad4f3e6ba"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6v66-qxmf-99r3",
+   "severity": "LOW",
+   "message": "django 5.2.18: Django cache poisoning via incorrect normalization of dot-segment request paths",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "reachable",
+   "trace": [
+    "cookbook.views.views:redirect_recipe_view -> allauth.utils:build_absolute_uri  [cookbook/views/views.py:61]",
+    "allauth.utils:build_absolute_uri -> django.http.request:HttpRequest.build_absolute_uri  [allauth/utils.py:194]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-125673"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "django.http.request:HttpRequest.build_absolute_uri"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "adce15345ab3d6fbd171"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-863v-qwvv-xg3r",
+   "severity": "LOW",
+   "message": "django 5.2.18: Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "possible",
+   "trace": [
+    "recipes.settings -> django.contrib.admin.options:BaseModelAdmin.lookup_allowed (dispatch)  [recipes/settings.py:42]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-127929"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.admin.options:BaseModelAdmin.lookup_allowed"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ee7f0ba2a4aa1239270f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c7wh-8726-4mmj",
+   "severity": "CRITICAL",
+   "message": "django 5.2.18: Django vulnerable to SQL injection in range and in lookups involving percent signs",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "possible",
+   "trace": [
+    "recipes.settings -> django.contrib.postgres.fields.array:ArrayRHSMixin.process_rhs (dispatch)  [recipes/settings.py:50]",
+    "django.contrib.postgres.fields.array:ArrayRHSMixin.process_rhs -> django.db.models.lookups:In.process_rhs (dispatch)  [django/contrib/postgres/fields/array.py:262]",
+    "django.db.models.lookups:In.process_rhs -> django.db.models.lookups:FieldGetDbPrepValueIterableMixin.batch_process_rhs  [django/db/models/lookups.py:559]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132092"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.db.models.lookups:FieldGetDbPrepValueIterableMixin.batch_process_rhs",
+     "django.db.models.lookups:Range.get_rhs_op"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "244a00aadf69aa3c4638"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fh3p-824r-m74q",
+   "severity": "HIGH",
+   "message": "django 5.2.18: Django GIS RasterField allows arbitrary file creation at attacker-controlled locations",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-124827"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "no path, but the app runs dynamic code at settings.py:212 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.db.models.fields:RasterField.contribute_to_class"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d051d79c502b7e278703"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-hp5x-9rj6-742r",
+   "severity": "MEDIUM",
+   "message": "django 5.2.18: Django\u2019s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132809"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "no path, but the app runs dynamic code at settings.py:212 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.gdal.prototypes.geom:get_wkbsize"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a8710b2b66bf87c858e7"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q4vj-h54x-h77f",
+   "severity": "LOW",
+   "message": "django 5.2.18: Django admin changelist allows related model data enumeration through pk alias lookups",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "django==5.2.18",
+   "reach": "possible",
+   "trace": [
+    "recipes.settings -> django.contrib.admin.options:BaseModelAdmin.lookup_allowed (dispatch)  [recipes/settings.py:42]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119642"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.admin.options:BaseModelAdmin.lookup_allowed"
+    ],
+    "package": "django",
+    "version": "5.2.18",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7041c5e18a99da65330f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "requirements.txt",
+   "line": 15,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ea899f03c58a02c3f032"
+  }
+ ]
+}

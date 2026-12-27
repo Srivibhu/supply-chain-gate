@@ -1,0 +1,986 @@
+{
+ "repo": "tiangolo/sqlmodel",
+ "sha": "6fdfe76eaa1b10e796f6f02dd9ed66bf53da6826",
+ "seconds": 55,
+ "stats": {
+  "pins": 91,
+  "unpinned": 0,
+  "advisories": 31,
+  "no_source": [],
+  "graph_nodes": 38486
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4024",
+   "severity": "MEDIUM",
+   "message": "anyio 4.12.0: AnyIO process-pool workers can block indefinitely on undrained stderr",
+   "path": "uv.lock",
+   "line": 47,
+   "snippet": "anyio==4.12.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-64847",
+     "GHSA-5p39-cfhj-2xmp"
+    ],
+    "fixed": [
+     "4.14.2"
+    ],
+    "reason": "no path, but anyio loads its own modules by computed name",
+    "symbols": [
+     "anyio.to_process:process_worker"
+    ],
+    "package": "anyio",
+    "version": "4.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dfd8b9d099b67d5e050c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4025",
+   "severity": "CRITICAL",
+   "message": "anyio 4.12.0: AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+   "path": "uv.lock",
+   "line": 47,
+   "snippet": "anyio==4.12.0",
+   "reach": "possible",
+   "trace": [
+    "docs_src.tutorial.fastapi.app_testing.tutorial001.main -> fastapi  [docs_src/tutorial/fastapi/app_testing/tutorial001/main.py:3]",
+    "fastapi -> fastapi.routing  [fastapi/__init__.py:23]",
+    "fastapi.routing -> anyio  [fastapi/routing.py:43]",
+    "anyio -> anyio._core._sockets  [anyio/__init__.py:32]",
+    "anyio._core._sockets -> anyio._core._sockets:connect_tcp (ref)  [anyio/_core/_sockets.py:64]",
+    "anyio._core._sockets:connect_tcp -> anyio._core._sockets:getaddrinfo  [anyio/_core/_sockets.py:199]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-63374",
+     "GHSA-82r6-8w77-94w6"
+    ],
+    "fixed": [
+     "4.14.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "anyio._core._sockets:getaddrinfo",
+     "anyio.streams.tls:TLSStream.wrap"
+    ],
+    "package": "anyio",
+    "version": "4.12.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "79d4dd0ade8004b1f835"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4320",
+   "severity": "CRITICAL",
+   "message": "certifi 2025.11.12: certifi bundles emSign root CAs with compromised intermediate CA keys",
+   "path": "uv.lock",
+   "line": 125,
+   "snippet": "certifi==2025.11.12",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144304",
+     "GHSA-6q48-6c7w-9gw2"
+    ],
+    "fixed": [
+     "2026.10.18"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "certifi",
+    "version": "2025.11.12",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1be918f64e05d4095aeb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-215",
+   "severity": "MEDIUM",
+   "message": "idna 3.11: Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior",
+   "path": "uv.lock",
+   "line": 739,
+   "snippet": "idna==3.11",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-45409",
+     "GHSA-65pc-fj4g-8rjx"
+    ],
+    "fixed": [
+     "3.15"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "idna",
+    "version": "3.11",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5ce39de2168b25d16a23"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4243",
+   "severity": "MEDIUM",
+   "message": "mako 1.4.1: Mako: Path traversal via drive-letter URI on Windows in TemplateLookup",
+   "path": "uv.lock",
+   "line": 769,
+   "snippet": "mako==1.4.1",
+   "reach": "possible",
+   "trace": [
+    "docs_src.advanced.datetime.tutorial004 -> alembic  [docs_src/advanced/datetime/tutorial004.py:2]",
+    "alembic -> alembic.runtime.plugins  [alembic/__init__.py:3]",
+    "alembic.runtime.plugins -> alembic.util  [alembic/runtime/plugins.py:11]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:29]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:17]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:486]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:33]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102991",
+     "GHSA-5639-2j2p-m4mx"
+    ],
+    "fixed": [
+     "1.4.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.4.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4b6cb899b4bc0bb086bf"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "uv.lock",
+   "line": 1047,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acd6446dfd1480a58125"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2025-183",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the application that uses the library (admittedly, library users may",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-45768"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "82ee4dec4f7b85e61b5d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-120",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: PyJWT is a JSON Web Token implementation in Python. Prior to 2.12.0, PyJWT does not validate the crit (Critical) Header Parameter defined in RFC 7515 \u00a74.1.11. When a JWS token contains a crit array li",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-32597",
+     "GHSA-752w-5fwx-jx9f"
+    ],
+    "fixed": [
+     "2.12.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "76fd251c52dd09bcff15"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-175",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen() which uses Python stdlib's default OpenerDirector register",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48522",
+     "GHSA-993g-76c3-p5m4"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6d888b6c65620100eadd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-176",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT is a JSON Web Token implementation in Python. From 2.9.0 to 2.12.1, there is a verifier-side algorithm allow-list bypass when jwt.decode() or jwt.decode_complete() are called with a PyJWK key. T",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48523",
+     "GHSA-jq35-7prp-9v3f"
+    ],
+    "fixed": [
+     "2.12.1",
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9499855e6c144c8778e8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-177",
+   "severity": "LOW",
+   "message": "pyjwt 2.10.1: PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient.get_signing_key() forces a fresh HTTP request to the JWKS endpoint for every JWT with an unknown kid value, with no rat",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48524",
+     "GHSA-fhv5-28vv-h8m8"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "453243f5abd32fb15e74"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-178",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT is a JSON Web Token implementation in Python. From 2.8.0 to 2.12.1, when verifying detached JWS tokens using the unencoded-payload option (\"b64\": false, RFC 7797), PyJWT performs Base64URL decod",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48525",
+     "GHSA-w7vc-732c-9m39"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bdf6f38c68a1fd180467"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-179",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, when the verifier is decoding JSON Web Tokens, while supporting both asymmetric and HMAC algorithms, the library does not validate ",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48526",
+     "GHSA-xgmm-8j9v-c9wx"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "15ff4e3f17e3ed65cfbc"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4140",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-101917",
+     "GHSA-2gx3-rcp4-g85q"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "jwt.jwks_client:PyJWKClient.__init__",
+     "jwt.jwks_client:PyJWKClient.fetch_data",
+     "jwt.jwks_client:PyJWKClient.get_signing_key",
+     "jwt.jwks_client:PyJWKClient.get_signing_keys"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "30b315ad2d0453150a17"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4141",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / verify_signature=False)",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jwt  [jwt/__init__.py:9]",
+    "jwt.api_jwt -> jwt.api_jwt:PyJWT.decode_complete (ref)  [jwt/api_jwt.py:432]",
+    "jwt.api_jwt:PyJWT.decode_complete -> jwt.api_jwt:PyJWT._decode_payload  [jwt/api_jwt.py:164]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-101918",
+     "GHSA-42vr-xj54-vc7v"
+    ],
+    "fixed": [
+     "2.15.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.api_jwt:PyJWT._decode_payload"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c16a88a10686f468185e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4144",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: PyJWT: PyJWKClient follows redirects when fetching JWKS",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102267",
+     "GHSA-9v7f-9g4p-ffgj"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "jwt.jwks_client:PyJWKClient.fetch_data"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5679e848ea865267611d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4145",
+   "severity": "CRITICAL",
+   "message": "pyjwt 2.10.1: PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.encode (ref)  [jwt/api_jws.py:340]",
+    "jwt.api_jws:PyJWS.encode -> jwt.algorithms:HMACAlgorithm.prepare_key (dispatch)  [jwt/api_jws.py:170]",
+    "jwt.algorithms:HMACAlgorithm.prepare_key -> jwt.utils:is_pem_format  [jwt/algorithms.py:258]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102268",
+     "GHSA-ffc3-869f-jxw9"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.utils:_PEM_RE",
+     "jwt.utils:is_pem_format"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7f9e592015f21e9e1168"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4147",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "docs_src.advanced.datetime.tutorial001:main -> sqlalchemy.orm.session:Session.refresh  [docs_src/advanced/datetime/tutorial001.py:25]",
+    "sqlalchemy.orm.session:Session.refresh -> sqlalchemy.orm.loading  [sqlalchemy/orm/session.py:3385]",
+    "sqlalchemy.orm.loading -> sqlalchemy.orm.strategies  [sqlalchemy/orm/loading.py:42]",
+    "sqlalchemy.orm.strategies -> jwt.api_jws:PyJWS._load (dispatch)  [sqlalchemy/orm/strategies.py:1842]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102269",
+     "GHSA-hxm8-2xgr-2p9m"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.api_jws:PyJWS._load"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b4ad59d1ea0490a4d0f0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4148",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.encode (ref)  [jwt/api_jws.py:340]",
+    "jwt.api_jws:PyJWS.encode -> jwt.algorithms:HMACAlgorithm.prepare_key (dispatch)  [jwt/api_jws.py:170]",
+    "jwt.algorithms:HMACAlgorithm.prepare_key -> jwt.utils:is_pem_format  [jwt/algorithms.py:258]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102270",
+     "GHSA-jwrc-g2q2-pq5p"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.utils:_PEM_RE",
+     "jwt.utils:is_pem_format"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "106c83e06042a1f93086"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4149",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217 guard",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.encode (ref)  [jwt/api_jws.py:340]",
+    "jwt.api_jws:PyJWS.encode -> jwt.algorithms:HMACAlgorithm.prepare_key (dispatch)  [jwt/api_jws.py:170]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102271",
+     "GHSA-p4g4-x82p-q773"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.algorithms:HMACAlgorithm.prepare_key"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "308c566ec633ff251481"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4152",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.10.1: PyJWT: Malformed RSA JWK aborts parsing of an entire JWK Set",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.encode (ref)  [jwt/api_jws.py:340]",
+    "jwt.api_jws:PyJWS.encode -> jwt.api_jwk:PyJWK (ref)  [jwt/api_jws.py:119]",
+    "jwt.api_jwk:PyJWK -> jwt.api_jwk:PyJWK.__init__  [jwt/api_jwk.py:18]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102274",
+     "GHSA-w6j9-cwv2-h6wq"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.api_jwk:PyJWK.__init__"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ad2fdb91251f42243c43"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4183",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: PyJWT is a Python implementation of JSON Web Token standards. From 2.1.0 until 2.15.0, PyJWT OKPAlgorithm.from_jwk in  jwt/algorithms.py is affected because private-JWK import path does not compare th",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.encode (ref)  [jwt/api_jws.py:340]",
+    "jwt.api_jws:PyJWS.encode -> jwt.api_jwk:PyJWK (ref)  [jwt/api_jws.py:119]",
+    "jwt.api_jwk:PyJWK -> jwt.api_jwk:PyJWK.__init__  [jwt/api_jwk.py:18]",
+    "jwt.api_jwk:PyJWK.__init__ -> jwt.algorithms:OKPAlgorithm.from_jwk (dispatch)  [jwt/api_jwk.py:70]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102275",
+     "GHSA-x33g-cr3x-6449"
+    ],
+    "fixed": [
+     "2.15.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.algorithms:OKPAlgorithm.from_jwk"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6e9c0741647397c9b0bb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-pxh4-856f-4h89",
+   "severity": "HIGH",
+   "message": "pyjwt 2.10.1: PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery",
+   "path": "uv.lock",
+   "line": 1452,
+   "snippet": "pyjwt==2.10.1",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github.Auth  [scripts/deploy_docs_status.py:5]",
+    "github.Auth -> jwt  [github/Auth.py:42]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.encode (ref)  [jwt/api_jws.py:340]",
+    "jwt.api_jws:PyJWS.encode -> jwt.api_jwk:PyJWK (ref)  [jwt/api_jws.py:119]",
+    "jwt.api_jwk:PyJWK -> jwt.api_jwk:PyJWK.__init__  [jwt/api_jwk.py:18]",
+    "jwt.api_jwk:PyJWK.__init__ -> jwt.algorithms:HMACAlgorithm.from_jwk (dispatch)  [jwt/api_jwk.py:70]"
+   ],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.algorithms:HMACAlgorithm.from_jwk"
+    ],
+    "package": "pyjwt",
+    "version": "2.10.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1691dba32f9a7ea08ed4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3002",
+   "severity": "MEDIUM",
+   "message": "pynacl 1.6.1: libsodium has Incomplete List of Disallowed Inputs",
+   "path": "uv.lock",
+   "line": 1493,
+   "snippet": "pynacl==1.6.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-69277",
+     "GHSA-mrfv-m5wm-5w6w"
+    ],
+    "fixed": [
+     "1.6.2"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "pynacl",
+    "version": "1.6.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b41ce9164e3ea4842f34"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2275",
+   "severity": "MEDIUM",
+   "message": "requests 2.32.5: Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te",
+   "path": "uv.lock",
+   "line": 1695,
+   "snippet": "requests==2.32.5",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github  [scripts/deploy_docs_status.py:5]",
+    "github -> github.GithubRetry  [github/__init__.py:69]",
+    "github.GithubRetry -> urllib3.connectionpool  [github/GithubRetry.py:46]",
+    "urllib3.connectionpool -> urllib3.connection  [urllib3/connectionpool.py:16]",
+    "urllib3.connection -> requests.adapters:HTTPAdapter.send (dispatch)  [urllib3/connection.py:266]",
+    "requests.adapters:HTTPAdapter.send -> requests.adapters:HTTPAdapter.cert_verify  [requests/adapters.py:616]",
+    "requests.adapters:HTTPAdapter.cert_verify -> requests.utils:extract_zipped_paths  [requests/adapters.py:300]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-25645",
+     "GHSA-gc5v-m9x4-r6x2"
+    ],
+    "fixed": [
+     "2.33.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "requests.utils:extract_zipped_paths"
+    ],
+    "package": "requests",
+    "version": "2.32.5",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "77b8967096f3245b879b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-141",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.6.2: urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=Fal",
+   "path": "uv.lock",
+   "line": 2164,
+   "snippet": "urllib3==2.6.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44431",
+     "GHSA-qccp-gfcp-xxvc"
+    ],
+    "fixed": [
+     "2.7.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "urllib3",
+    "version": "2.6.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "88d9388f114897b616ec"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-142",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.2: urllib3 is an HTTP client library for Python. From 2.6.0 to before 2.7.0, urllib3 could decompress the whole response instead of the requested portion (1) during the second HTTPResponse.read(amt=N) ca",
+   "path": "uv.lock",
+   "line": 2164,
+   "snippet": "urllib3==2.6.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44432",
+     "GHSA-mf9v-mfxr-j63j"
+    ],
+    "fixed": [
+     "2.7.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "urllib3",
+    "version": "2.6.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "949e61bbee3ba7f3885f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1996",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.2: Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+   "path": "uv.lock",
+   "line": 2164,
+   "snippet": "urllib3==2.6.2",
+   "reach": "possible",
+   "trace": [
+    "scripts.deploy_docs_status -> github  [scripts/deploy_docs_status.py:5]",
+    "github -> github.GithubRetry  [github/__init__.py:69]",
+    "github.GithubRetry -> urllib3.connectionpool  [github/GithubRetry.py:46]",
+    "urllib3.connectionpool -> urllib3.connection  [urllib3/connectionpool.py:16]",
+    "urllib3.connection -> requests.adapters:HTTPAdapter.send (dispatch)  [urllib3/connection.py:266]",
+    "requests.adapters:HTTPAdapter.send -> urllib3.connectionpool:HTTPConnectionPool.urlopen  [requests/adapters.py:644]",
+    "urllib3.connectionpool:HTTPConnectionPool.urlopen -> urllib3.response:HTTPResponse.drain_conn (dispatch)  [urllib3/connectionpool.py:903]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-21441",
+     "GHSA-38jv-5279-wg99"
+    ],
+    "fixed": [
+     "2.6.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:HTTPResponse.drain_conn"
+    ],
+    "package": "urllib3",
+    "version": "2.6.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "77d371ba264489150617"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4175",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.2: urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "path": "uv.lock",
+   "line": 2164,
+   "snippet": "urllib3==2.6.2",
+   "reach": "possible",
+   "trace": [
+    "docs_src.tutorial.relationship_attributes.cascade_delete_relationships.tutorial003:create_db_and_tables -> urllib3.connection:HTTPSConnection.connect (dispatch)  [docs_src/tutorial/relationship_attributes/cascade_delete_relationships/tutorial003.py:33]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97687",
+     "GHSA-8988-9cw3-xx77"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.connection:HTTPSConnection._connect_tls_proxy",
+     "urllib3.connection:HTTPSConnection.connect",
+     "urllib3.poolmanager:ProxyManager.__init__"
+    ],
+    "package": "urllib3",
+    "version": "2.6.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a00006ab9effbb4c84fe"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4176",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.6.2: urllib3: Chunked Deflate streaming can enter an infinite loop",
+   "path": "uv.lock",
+   "line": 2164,
+   "snippet": "urllib3==2.6.2",
+   "reach": "possible",
+   "trace": [
+    "scripts.docs:generate_readme -> typer._click.utils:echo  [scripts/docs.py:76]",
+    "typer._click.utils:echo -> typer._click._compat:auto_wrap_for_ansi  [typer/_click/utils.py:270]",
+    "typer._click._compat:auto_wrap_for_ansi -> urllib3.response:HTTPResponse.stream (dispatch)  [typer/_click/_compat.py:488]",
+    "urllib3.response:HTTPResponse.stream -> urllib3.response:DeflateDecoder.has_unconsumed_tail (dispatch)  [urllib3/response.py:1251]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97688",
+     "GHSA-gh4c-6fx4-qh6g"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:DeflateDecoder.decompress",
+     "urllib3.response:DeflateDecoder.has_unconsumed_tail"
+    ],
+    "package": "urllib3",
+    "version": "2.6.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bc565aa4f854a7a5ce5b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4177",
+   "severity": "HIGH",
+   "message": "urllib3 2.6.2: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "path": "uv.lock",
+   "line": 2164,
+   "snippet": "urllib3==2.6.2",
+   "reach": "possible",
+   "trace": [
+    "scripts.docs:generate_readme -> typer._click.utils:echo  [scripts/docs.py:76]",
+    "typer._click.utils:echo -> typer._click._compat:auto_wrap_for_ansi  [typer/_click/utils.py:270]",
+    "typer._click._compat:auto_wrap_for_ansi -> urllib3.response:HTTPResponse.stream (dispatch)  [typer/_click/_compat.py:488]",
+    "urllib3.response:HTTPResponse.stream -> urllib3.response:HTTPResponse.read_chunked  [urllib3/response.py:1246]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97689",
+     "GHSA-vxq7-64xx-v4gw"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:HTTPResponse._update_chunk_length",
+     "urllib3.response:HTTPResponse.read_chunked"
+    ],
+    "package": "urllib3",
+    "version": "2.6.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1443feaeee2ba1965d58"
+  }
+ ]
+}

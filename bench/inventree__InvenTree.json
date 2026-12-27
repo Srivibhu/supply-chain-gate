@@ -1,0 +1,63 @@
+{
+ "repo": "inventree/InvenTree",
+ "sha": "08acf996380f3c020a5e94c5b77c8363d4e4a387",
+ "seconds": 77,
+ "stats": {
+  "pins": 228,
+  "unpinned": 0,
+  "advisories": 2,
+  "no_source": [],
+  "graph_nodes": 100299
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-217",
+   "severity": "CRITICAL",
+   "message": "mariadb 1.1.14: MariaDB server is a community developed fork of MySQL server. In versions 3.3.18 and 3.4.8, an application that was taking non-validated user input, escaping it with mysql_real_escape_string() and sen",
+   "path": "contrib/container/requirements.txt",
+   "line": 32,
+   "snippet": "mariadb==1.1.14",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44172",
+     "GHSA-pv9p-5w55-55jm"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "mariadb",
+    "version": "1.1.14",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1f1585d1cf788e6d1ddb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "src/backend/requirements-3.14.txt",
+   "line": 1811,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "772e13daf2d37eddbbed"
+  }
+ ]
+}

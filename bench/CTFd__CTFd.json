@@ -1,0 +1,480 @@
+{
+ "repo": "CTFd/CTFd",
+ "sha": "3d2add7268057276f226e0648bf22bd08fc416a9",
+ "seconds": 63,
+ "stats": {
+  "pins": 96,
+  "unpinned": 0,
+  "advisories": 14,
+  "no_source": [],
+  "graph_nodes": 39861
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2151",
+   "severity": "MEDIUM",
+   "message": "flask 2.2.5: Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Us",
+   "path": "requirements.txt",
+   "line": 50,
+   "snippet": "flask==2.2.5",
+   "reach": "reachable",
+   "trace": [
+    "CTFd.utils.sessions -> flask.sessions:SessionMixin  [CTFd/utils/sessions/__init__.py:17]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-27205",
+     "GHSA-68rp-wp8r-4726"
+    ],
+    "fixed": [
+     "3.1.3"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "flask.app:Flask.process_response",
+     "flask.ctx:RequestContext.__init__",
+     "flask.ctx:RequestContext.copy",
+     "flask.ctx:RequestContext.push",
+     "flask.sessions:SecureCookieSession",
+     "flask.sessions:SecureCookieSession.__getitem__",
+     "flask.sessions:SecureCookieSession.__init__",
+     "flask.sessions:SecureCookieSession.get",
+     "flask.sessions:SecureCookieSession.setdefault",
+     "flask.sessions:SessionMixin",
+     "flask.templating:_default_template_ctx_processor"
+    ],
+    "package": "flask",
+    "version": "2.2.5",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e6c7fb5d12fd0f6e59ef"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4243",
+   "severity": "MEDIUM",
+   "message": "mako 1.3.12: Mako: Path traversal via drive-letter URI on Windows in TemplateLookup",
+   "path": "requirements.txt",
+   "line": 102,
+   "snippet": "mako==1.3.12",
+   "reach": "possible",
+   "trace": [
+    "CTFd.plugins.migrations -> alembic.config  [CTFd/plugins/migrations.py:4]",
+    "alembic.config -> alembic.util.pyfiles  [alembic/config.py:28]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:18]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:475]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102991",
+     "GHSA-5639-2j2p-m4mx"
+    ],
+    "fixed": [
+     "1.4.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.12",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "02923b403c8ce41005a4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "requirements.txt",
+   "line": 127,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ea899f03c58a02c3f032"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2270",
+   "severity": "MEDIUM",
+   "message": "python-dotenv 0.21.1: python-dotenv reads key-value pairs from a .env file and can set them as environment variables. Prior to version 1.2.2, `set_key()` and `unset_key()` in python-dotenv follow symbolic links when rewrit",
+   "path": "requirements.txt",
+   "line": 141,
+   "snippet": "python-dotenv==0.21.1",
+   "reach": "possible",
+   "trace": [
+    "serve -> flask.app:Flask.run  [serve.py:43]",
+    "flask.app:Flask.run -> flask.cli:load_dotenv  [flask/app.py:1145]",
+    "flask.cli:load_dotenv -> dotenv  [flask/cli.py:681]",
+    "dotenv -> dotenv.main  [dotenv/__init__.py:3]",
+    "dotenv.main -> dotenv.main:rewrite (ref)  [dotenv/main.py:130]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-28684",
+     "GHSA-mf9w-mj56-hr94"
+    ],
+    "fixed": [
+     "1.2.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "dotenv.main:rewrite",
+     "dotenv.main:set_key",
+     "dotenv.main:unset_key"
+    ],
+    "package": "python-dotenv",
+    "version": "0.21.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e42977e9a18c62e3c535"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 83.0.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "requirements.txt",
+   "line": 162,
+   "snippet": "setuptools==83.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:214 import of a computed name",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "83.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "958eb572dfb2953203b8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2023-221",
+   "severity": "HIGH",
+   "message": "werkzeug 2.2.3: Werkzeug is a comprehensive WSGI web application library. If an upload of a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are ap",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd.admin:view -> flask.helpers:redirect  [CTFd/admin/__init__.py:78]",
+    "flask.helpers:redirect -> werkzeug.utils:redirect  [flask/helpers.py:287]",
+    "werkzeug.utils:redirect -> werkzeug.urls:iri_to_uri  [werkzeug/utils.py:275]",
+    "werkzeug.urls:iri_to_uri -> werkzeug._internal:_to_str  [werkzeug/urls.py:803]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2023-46136",
+     "GHSA-hrfv-mqp8-q5rw"
+    ],
+    "fixed": [
+     "2.3.8",
+     "3.0.1"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug._internal:_to_str",
+     "werkzeug.formparser:MultiPartParser.__init__",
+     "werkzeug.formparser:MultiPartParser.parse",
+     "werkzeug.formparser:MultiPartParser.start_file_streaming",
+     "werkzeug.test:stream_encode_multipart"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9cccef3685190fd82f4a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2043",
+   "severity": "HIGH",
+   "message": "werkzeug 2.2.3: Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "serve -> flask.app:Flask.run  [serve.py:43]",
+    "flask.app:Flask.run -> werkzeug.serving:run_simple  [flask/app.py:1191]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-34069",
+     "GHSA-2g68-c3qc-8985"
+    ],
+    "fixed": [
+     "3.0.3"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.debug:DebuggedApplication.__call__",
+     "werkzeug.debug:DebuggedApplication.__init__",
+     "werkzeug.debug:DebuggedApplication.debug_application",
+     "werkzeug.debug:DebuggedApplication.display_console",
+     "werkzeug.debug:DebuggedApplication.execute_command",
+     "werkzeug.debug:DebuggedApplication.log_pin_request",
+     "werkzeug.debug:DebuggedApplication.pin_auth",
+     "werkzeug.sansio.utils:host_is_trusted",
+     "werkzeug.serving:run_simple"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "706a30d9dc80bfe97b33"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2044",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3:  Werkzeug safe_join() allows Windows special device names with compound extensions",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd:ThemeLoader.get_source -> werkzeug.security:safe_join  [CTFd/__init__.py:172]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-21860",
+     "GHSA-87hc-h4r5-73f7"
+    ],
+    "fixed": [
+     "3.1.5"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0526d65c1e200b4ffdcc"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2045",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug safe_join not safe on Windows",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd:ThemeLoader.get_source -> werkzeug.security:safe_join  [CTFd/__init__.py:172]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-49766",
+     "GHSA-f9vj-2wh5-fj8j"
+    ],
+    "fixed": [
+     "3.0.6"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "55b63c4470c0f5fe0836"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2046",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug safe_join() allows Windows special device names",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd:ThemeLoader.get_source -> werkzeug.security:safe_join  [CTFd/__init__.py:172]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-66221",
+     "GHSA-hgf8-39gv-g3f2"
+    ],
+    "fixed": [
+     "3.1.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join",
+     "werkzeug.utils:_windows_device_files"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "07976d33bc5bd095c2ef"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2320",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug is a comprehensive WSGI web application library. Versions 3.1.5 and below, the safe_join function allows Windows device names as filenames if preceded by other path segments. This was previou",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd:ThemeLoader.get_source -> werkzeug.security:safe_join  [CTFd/__init__.py:172]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-27199",
+     "GHSA-29vq-49wr-vm6x"
+    ],
+    "fixed": [
+     "3.1.6"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:_os_alt_seps",
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "aed6b6f53b00b9d8388f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3417",
+   "severity": "HIGH",
+   "message": "werkzeug 2.2.3: Werkzeug possible resource exhaustion when parsing file data in forms",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd.admin:view -> flask.helpers:redirect  [CTFd/admin/__init__.py:78]",
+    "flask.helpers:redirect -> werkzeug.utils:redirect  [flask/helpers.py:287]",
+    "werkzeug.utils:redirect -> werkzeug.urls:iri_to_uri  [werkzeug/utils.py:275]",
+    "werkzeug.urls:iri_to_uri -> werkzeug._internal:_to_str  [werkzeug/urls.py:803]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-49767",
+     "GHSA-q34m-jh98-gwm2"
+    ],
+    "fixed": [
+     "3.0.6"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.formparser:MultiPartParser.__init__",
+     "werkzeug.formparser:MultiPartParser.parse",
+     "werkzeug.formparser:MultiPartParser.start_file_streaming",
+     "werkzeug._internal:_to_str",
+     "werkzeug.test:stream_encode_multipart"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4b4e29e5ff565292e45f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4312",
+   "severity": "MEDIUM",
+   "message": "werkzeug 2.2.3: Werkzeug safe_join() allows Windows special device names",
+   "path": "requirements.txt",
+   "line": 193,
+   "snippet": "werkzeug==2.2.3",
+   "reach": "reachable",
+   "trace": [
+    "CTFd:ThemeLoader.get_source -> werkzeug.security:safe_join  [CTFd/__init__.py:172]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102598",
+     "GHSA-g6x2-hccm-hh4m"
+    ],
+    "fixed": [
+     "3.1.9"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "2.2.3",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ac883febf89b0f8c83fc"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1845",
+   "severity": "MEDIUM",
+   "message": "pytest 8.4.2: pytest has vulnerable tmpdir handling",
+   "path": "uv.lock",
+   "line": 1017,
+   "snippet": "pytest==8.4.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-71176",
+     "GHSA-6w46-j5rx-g56g"
+    ],
+    "fixed": [
+     "9.0.3"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:214 import of a computed name",
+    "symbols": [
+     "_pytest.tmpdir:TempPathFactory.getbasetemp"
+    ],
+    "package": "pytest",
+    "version": "8.4.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c3a29b03dc1f20eeb110"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# Build once, describe it (SBOM), sign it, then deploy only what verifies.
+name: release
+on:
+  push: {tags: ["v*"]}
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write          # lets Sigstore issue a short-lived signing certificate
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Build the wheel and its SBOM
+        run: |
+          pip install build
+          python -m build --wheel
+          python -m venv clean
+          clean/bin/pip install "$(ls dist/*.whl)[app]"
+          pip install cyclonedx-bom
+          cyclonedx-py environment clean/bin/python --of JSON -o sbom.cdx.json
+      - name: Sign build provenance
+        uses: actions/attest@v4
+        with: {subject-path: "dist/*.whl"}
+      - name: Sign the SBOM
+        uses: actions/attest@v4
+        with: {subject-path: "dist/*.whl", sbom-path: sbom.cdx.json}
+      - uses: actions/upload-artifact@v4
+        with: {name: release, path: "dist/*.whl\nsbom.cdx.json"}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {contents: read, attestations: read}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: release}
+      - name: Refuse anything this workflow did not build from this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          for t in https://slsa.dev/provenance/v1 https://cyclonedx.org/bom; do
+            gh attestation verify dist/*.whl --repo "$REPO" --predicate-type "$t" \
+              --signer-workflow "$REPO/.github/workflows/release.yml" --source-ref "$REF" --deny-self-hosted-runners
+          done
+      - run: echo "Verified. Put the deploy command here."

@@ -1,0 +1,817 @@
+{
+ "repo": "python/pythondotorg",
+ "sha": "0348f6b3a05cf5ebc7df7a71e6b2697696c22358",
+ "seconds": 100,
+ "stats": {
+  "pins": 154,
+  "unpinned": 0,
+  "advisories": 23,
+  "no_source": [],
+  "graph_nodes": 73985
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-76g2-x83x-73r7",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "pydotorg.settings.base -> rest_framework.renderers:JSONRenderer.get_indent (dispatch)  [pydotorg/settings/base.py:415]",
+    "rest_framework.renderers:JSONRenderer.get_indent -> django.utils.http:parse_header_parameters  [rest_framework/renderers.py:75]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-84429"
+    ],
+    "fixed": [
+     "5.2.18",
+     "6.0.9",
+     "6.1.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.http:_parseparam",
+     "django.utils.http:parse_header_parameters"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "381436bff7c1c16e712e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7cqx-w4gp-37v7",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "apps.agreements.apps -> django.db.models.fields:AutoFieldMixin.get_db_prep_value (dispatch)  [apps/agreements/apps.py:12]",
+    "django.db.models.fields:AutoFieldMixin.get_db_prep_value -> django.contrib.gis.db.models.fields:BaseSpatialField.get_prep_value (dispatch)  [django/db/models/fields/__init__.py:2820]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-87890"
+    ],
+    "fixed": [
+     "5.2.18",
+     "6.0.9",
+     "6.1.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.gis.db.models.fields:BaseSpatialField.get_prep_value",
+     "django.contrib.gis.gdal.raster.source:GDALRaster.check_raster_lookup_value"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f55decffbacc34d5ab96"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mxcg-2f2x-4q92",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "apps.sponsors.migrations.0016_auto_20201119_1448 -> django_countries  [apps/sponsors/migrations/0016_auto_20201119_1448.py:25]",
+    "django_countries -> django.utils.translation.trans_real  [django_countries/__init__.py:27]",
+    "django.utils.translation.trans_real -> django.utils.translation.trans_real:reset_cache (ref)  [django/utils/translation/trans_real.py:63]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-77050"
+    ],
+    "fixed": [
+     "5.2.18",
+     "6.0.9",
+     "6.1.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.translation.trans_real:get_supported_language_variant",
+     "django.utils.translation.trans_real:reset_cache"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c82f23d8c48ddb20344c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-x869-hccf-fv7r",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "apps.agreements.forms.contracts:CustomContractForm.save -> django.forms.models:BaseModelFormSet.save (dispatch)  [apps/agreements/forms/contracts.py:96]",
+    "django.forms.models:BaseModelFormSet.save -> django.forms.models:BaseModelFormSet.save_existing_objects  [django/forms/models.py:794]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-87975"
+    ],
+    "fixed": [
+     "5.2.18",
+     "6.0.9",
+     "6.1.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.forms.models:BaseModelFormSet.save_existing_objects"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "42619ef4743bb671faee"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c37w-4pqp-2hm7",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "pydotorg.settings.base -> django.contrib.staticfiles.management.commands.collectstatic  [pydotorg/settings/base.py:185]",
+    "django.contrib.staticfiles.management.commands.collectstatic -> django.core.checks.registry:Tags (ref)  [django/contrib/staticfiles/management/commands/collectstatic.py:20]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114582"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.gis.apps:GISConfig.ready",
+     "django.contrib.gis.gdal.srs:SpatialReference.import_user_input",
+     "django.core.checks.registry:Tags"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "23a8330416e566dab89d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cc89-hg86-h2hx",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django\u2019s BaseGeometryWidget allows log injection via crafted geometry values",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "pydotorg.resources:GenericResource.deserialize -> django.contrib.gis.forms.widgets:BaseGeometryWidget.deserialize (dispatch)  [pydotorg/resources.py:191]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111211"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.gis.forms.widgets:BaseGeometryWidget.deserialize"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4db33152b117aab84987"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gmp6-3w93-2w6x",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django OGRGeometry allows server-side requests to attacker-selected destinations via crafted GeoJSON CRS members",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "reachable",
+   "trace": [
+    "pydotorg.resources -> tastypie.resources  [pydotorg/resources.py:9]",
+    "tastypie.resources -> django.contrib.gis.db.models.fields  [tastypie/resources.py:20]",
+    "django.contrib.gis.db.models.fields -> django.contrib.gis.geos.collections:GeometryCollection  [django/contrib/gis/db/models/fields.py:401]",
+    "django.contrib.gis.geos.collections:GeometryCollection -> django.contrib.gis.geos.collections:GeometryCollection.__init__  [django/contrib/gis/geos/collections.py:14]",
+    "django.contrib.gis.geos.collections:GeometryCollection.__init__ -> django.contrib.gis.geos.geometry:GEOSGeometry.__init__  [django/contrib/gis/geos/collections.py:36]",
+    "django.contrib.gis.geos.geometry:GEOSGeometry.__init__ -> django.contrib.gis.gdal.geometries:OGRGeometry.from_json  [django/contrib/gis/geos/geometry.py:766]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-111362"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "django.contrib.gis.gdal.geometries:OGRGeometry.__init__",
+     "django.contrib.gis.gdal.geometries:OGRGeometry.from_json"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2e52499b56c67d90da50"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rpcg-ffqj-qpjw",
+   "severity": "LOW",
+   "message": "django 5.2.17: Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.protocols.websockets.websockets_sansio_impl:WebSocketsSansIOProtocol.handle_connect -> websockets.server:ServerProtocol.accept  [uvicorn/protocols/websockets/websockets_sansio_impl.py:172]",
+    "websockets.server:ServerProtocol.accept -> django.middleware.cache:FetchFromCacheMiddleware.process_request (dispatch)  [websockets/server.py:140]",
+    "django.middleware.cache:FetchFromCacheMiddleware.process_request -> django.utils.cache:get_cache_key  [django/middleware/cache.py:179]",
+    "django.utils.cache:get_cache_key -> django.utils.cache:_generate_cache_key  [django/utils/cache.py:394]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-113593"
+    ],
+    "fixed": [
+     "5.2.19",
+     "6.0.10",
+     "6.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.cache:_generate_cache_key"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6bd39593dceed1dfcb94"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-2q44-jvmf-fqjp",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django\u2019s truncatechars_html and Truncator.chars() are vulnerable to cross-site scripting in HTML attributes",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.supervisors.basereload:BaseReload.startup -> django.utils.text:TruncateCharsHTMLParser.process (dispatch)  [uvicorn/supervisors/basereload.py:84]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-115868"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.utils.text:TruncateCharsHTMLParser.process"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a2e4692dad7801b9eac4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6v66-qxmf-99r3",
+   "severity": "LOW",
+   "message": "django 5.2.17: Django cache poisoning via incorrect normalization of dot-segment request paths",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "reachable",
+   "trace": [
+    "apps.agreements.notifications:send_signing_link -> django.http.request:HttpRequest.build_absolute_uri  [apps/agreements/notifications.py:40]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-125673"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "django.http.request:HttpRequest.build_absolute_uri"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "16dd4c6362d8d54f445c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-863v-qwvv-xg3r",
+   "severity": "LOW",
+   "message": "django 5.2.17: Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "pydotorg.settings.base -> django.contrib.admin.options:BaseModelAdmin.lookup_allowed (dispatch)  [pydotorg/settings/base.py:189]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-127929"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.admin.options:BaseModelAdmin.lookup_allowed"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "183670a8d1601b478777"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c7wh-8726-4mmj",
+   "severity": "CRITICAL",
+   "message": "django 5.2.17: Django vulnerable to SQL injection in range and in lookups involving percent signs",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "apps.codesamples.managers:CodeSampleQuerySet -> django.db.models.query:QuerySet.__init__  [apps/codesamples/managers.py:6]",
+    "django.db.models.query:QuerySet.__init__ -> django.db.models.sql.query:Query  [django/db/models/query.py:286]",
+    "django.db.models.sql.query:Query -> django.db.models.sql.query:Query.__str__ (dispatch)  [django/db/models/sql/query.py:222]",
+    "django.db.models.sql.query:Query.__str__ -> django.db.models.sql.query:Query.sql_with_params  [django/db/models/sql/query.py:344]",
+    "django.db.models.sql.query:Query.sql_with_params -> django.db.models.lookups:In.as_sql (dispatch)  [django/db/models/sql/query.py:352]",
+    "django.db.models.lookups:In.as_sql -> django.db.models.lookups:In.split_parameter_list_as_sql  [django/db/models/lookups.py:574]",
+    "django.db.models.lookups:In.split_parameter_list_as_sql -> django.db.models.lookups:FieldGetDbPrepValueIterableMixin.batch_process_rhs  [django/db/models/lookups.py:582]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132092"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.db.models.lookups:FieldGetDbPrepValueIterableMixin.batch_process_rhs",
+     "django.db.models.lookups:Range.get_rhs_op"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "912e6ab594f840a7b21b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fh3p-824r-m74q",
+   "severity": "HIGH",
+   "message": "django 5.2.17: Django GIS RasterField allows arbitrary file creation at attacker-controlled locations",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-124827"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "no path, but the app runs dynamic code at create_initial_data.py:36 import of a computed name",
+    "symbols": [
+     "django.contrib.gis.db.models.fields:RasterField.contribute_to_class"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5044e66c4dea537b2bba"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-hp5x-9rj6-742r",
+   "severity": "MEDIUM",
+   "message": "django 5.2.17: Django\u2019s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "reachable",
+   "trace": [
+    "pydotorg.resources -> tastypie.resources  [pydotorg/resources.py:9]",
+    "tastypie.resources -> django.contrib.gis.db.models.fields  [tastypie/resources.py:20]",
+    "django.contrib.gis.db.models.fields -> django.contrib.gis.geos.collections:GeometryCollection  [django/contrib/gis/db/models/fields.py:401]",
+    "django.contrib.gis.geos.collections:GeometryCollection -> django.contrib.gis.geos.collections:GeometryCollection.__init__  [django/contrib/gis/geos/collections.py:14]",
+    "django.contrib.gis.geos.collections:GeometryCollection.__init__ -> django.contrib.gis.geos.geometry:GEOSGeometry.__init__  [django/contrib/gis/geos/collections.py:36]",
+    "django.contrib.gis.geos.geometry:GEOSGeometry.__init__ -> django.contrib.gis.gdal.geometries:OGRGeometry._geos_ptr  [django/contrib/gis/geos/geometry.py:767]",
+    "django.contrib.gis.gdal.geometries:OGRGeometry._geos_ptr -> django.contrib.gis.gdal.geometries:OGRGeometry.wkb  [django/contrib/gis/gdal/geometries.py:372]",
+    "django.contrib.gis.gdal.geometries:OGRGeometry.wkb -> django.contrib.gis.gdal.geometries:OGRGeometry.wkb_size  [django/contrib/gis/gdal/geometries.py:422]",
+    "django.contrib.gis.gdal.geometries:OGRGeometry.wkb_size -> django.contrib.gis.gdal.prototypes.geom:get_wkbsize  [django/contrib/gis/gdal/geometries.py:413]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-132809"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "django.contrib.gis.gdal.prototypes.geom:get_wkbsize"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8f1e22364aa1a151b275"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q4vj-h54x-h77f",
+   "severity": "LOW",
+   "message": "django 5.2.17: Django admin changelist allows related model data enumeration through pk alias lookups",
+   "path": "uv.lock",
+   "line": 509,
+   "snippet": "django==5.2.17",
+   "reach": "possible",
+   "trace": [
+    "pydotorg.settings.base -> django.contrib.admin.options:BaseModelAdmin.lookup_allowed (dispatch)  [pydotorg/settings/base.py:189]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-119642"
+    ],
+    "fixed": [
+     "5.2.20",
+     "6.0.11",
+     "6.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "django.contrib.admin.options:BaseModelAdmin.lookup_allowed"
+    ],
+    "package": "django",
+    "version": "5.2.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c83bbcc3f314e081a310"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "uv.lock",
+   "line": 1493,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acd6446dfd1480a58125"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3447",
+   "severity": "MEDIUM",
+   "message": "setuptools 82.0.0: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude,",
+   "path": "uv.lock",
+   "line": 2039,
+   "snippet": "setuptools==82.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59890",
+     "GHSA-h35f-9h28-mq5c"
+    ],
+    "fixed": [
+     "83.0.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at create_initial_data.py:36 import of a computed name",
+    "symbols": [
+     "setuptools.command.egg_info:translate_pattern"
+    ],
+    "package": "setuptools",
+    "version": "82.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "df414e1e2670408661e5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 82.0.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "uv.lock",
+   "line": 2039,
+   "snippet": "setuptools==82.0.0",
+   "reach": "possible",
+   "trace": [
+    "uvicorn.main:run -> setuptools:Command.run (dispatch)  [uvicorn/main.py:601]",
+    "setuptools:Command.run -> setuptools",
+    "setuptools -> setuptools:setup  [setuptools/__init__.py:120]",
+    "setuptools:setup -> setuptools:_install_setup_requires  [setuptools/__init__.py:114]",
+    "setuptools:_install_setup_requires -> setuptools:_fetch_build_eggs  [setuptools/__init__.py:87]",
+    "setuptools:_fetch_build_eggs -> setuptools.dist:Distribution.fetch_build_eggs  [setuptools/__init__.py:92]",
+    "setuptools.dist:Distribution.fetch_build_eggs -> setuptools.installer:_fetch_build_eggs  [setuptools/dist.py:772]",
+    "setuptools.installer:_fetch_build_eggs -> setuptools.installer:_fetch_build_egg_no_warn  [setuptools/installer.py:54]",
+    "setuptools.installer:_fetch_build_egg_no_warn -> setuptools.wheel:Wheel.install_as_egg  [setuptools/installer.py:126]",
+    "setuptools.wheel:Wheel.install_as_egg -> setuptools.wheel:Wheel._install_as_egg  [setuptools/wheel.py:126]",
+    "setuptools.wheel:Wheel._install_as_egg -> setuptools.wheel:Wheel._fix_namespace_packages  [setuptools/wheel.py:136]"
+   ],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "82.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7b7dea8342ccf59c11f4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-4j63-6c4x-wfg4",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.9: Soup Sieve: General sibling combinator inside :has() matches untrusted HTML in quadratic time",
+   "path": "uv.lock",
+   "line": 2088,
+   "snippet": "soupsieve==2.9",
+   "reach": "possible",
+   "trace": [
+    "apps.agreements.auth:_in_groups -> soupsieve.css_match:SoupSieve.filter (dispatch)  [apps/agreements/auth.py:24]",
+    "soupsieve.css_match:SoupSieve.filter -> soupsieve.css_match:CSSMatch  [soupsieve/css_match.py:1597]",
+    "soupsieve.css_match:CSSMatch -> soupsieve.css_match:CSSMatch.__init__  [soupsieve/css_match.py:544]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126192"
+    ],
+    "fixed": [
+     "2.10.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.match_future_child",
+     "soupsieve.css_match:CSSMatch.match_future_relations",
+     "soupsieve.css_match:CSSMatch.match_past_relations"
+    ],
+    "package": "soupsieve",
+    "version": "2.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "64b3c96d1426586cfc41"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6655-6qjp-jx7x",
+   "severity": "HIGH",
+   "message": "soupsieve 2.9: Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
+   "path": "uv.lock",
+   "line": 2088,
+   "snippet": "soupsieve==2.9",
+   "reach": "reachable",
+   "trace": [
+    "apps.blogs.models -> bs4  [apps/blogs/models.py:4]",
+    "bs4 -> bs4.css  [bs4/__init__.py:71]",
+    "bs4.css -> soupsieve  [bs4/css.py:37]",
+    "soupsieve -> soupsieve.css_parser  [soupsieve/__init__.py:30]",
+    "soupsieve.css_parser -> soupsieve.css_parser:NEWLINE  [soupsieve/css_parser.py:113]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126191"
+    ],
+    "fixed": [
+     "3.0.2"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_parser:ATTR",
+     "soupsieve.css_parser:COMMENTS",
+     "soupsieve.css_parser:CSS_ESCAPES",
+     "soupsieve.css_parser:CSS_STRING_ESCAPES",
+     "soupsieve.css_parser:IDENTIFIER",
+     "soupsieve.css_parser:NEWLINE",
+     "soupsieve.css_parser:NTH",
+     "soupsieve.css_parser:PAT_ATTR",
+     "soupsieve.css_parser:PAT_COMBINE",
+     "soupsieve.css_parser:PAT_PSEUDO_CLASS",
+     "soupsieve.css_parser:PAT_PSEUDO_CLASS_SPECIAL",
+     "soupsieve.css_parser:PAT_PSEUDO_CLOSE"
+    ],
+    "package": "soupsieve",
+    "version": "2.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "df487de648227f85c459"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7g44-g9rc-x53w",
+   "severity": "MEDIUM",
+   "message": "soupsieve 2.9: Soup Sieve: Uncontrolled recursion in CSS parser lets nested pseudo-class selectors exhaust the Python call stack",
+   "path": "uv.lock",
+   "line": 2088,
+   "snippet": "soupsieve==2.9",
+   "reach": "reachable",
+   "trace": [
+    "apps.blogs.models -> bs4  [apps/blogs/models.py:4]",
+    "bs4 -> bs4.css  [bs4/__init__.py:71]",
+    "bs4.css -> soupsieve  [bs4/css.py:37]",
+    "soupsieve -> soupsieve.css_parser  [soupsieve/__init__.py:30]",
+    "soupsieve.css_parser -> soupsieve.css_parser:SpecialPseudoPattern  [soupsieve/css_parser.py:628]",
+    "soupsieve.css_parser:SpecialPseudoPattern -> soupsieve.css_parser:SpecialPseudoPattern.__init__  [soupsieve/css_parser.py:342]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126193"
+    ],
+    "fixed": [
+     "3.0.2"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "soupsieve:closest",
+     "soupsieve:compile",
+     "soupsieve:filter",
+     "soupsieve:iselect",
+     "soupsieve:match",
+     "soupsieve:select",
+     "soupsieve:select_one",
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.closest",
+     "soupsieve.css_match:CSSMatch.find_bidi",
+     "soupsieve.css_match:CSSMatch.match_contains",
+     "soupsieve.css_match:CSSMatch.match_default"
+    ],
+    "package": "soupsieve",
+    "version": "2.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "071fb2daa89745d7b9b2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mmhr-3c5m-f64f",
+   "severity": "HIGH",
+   "message": "soupsieve 2.9: Soup Sieve: Polynomial-time denial of service in the descendant combinator",
+   "path": "uv.lock",
+   "line": 2088,
+   "snippet": "soupsieve==2.9",
+   "reach": "possible",
+   "trace": [
+    "apps.agreements.auth:_in_groups -> soupsieve.css_match:SoupSieve.filter (dispatch)  [apps/agreements/auth.py:24]",
+    "soupsieve.css_match:SoupSieve.filter -> soupsieve.css_match:CSSMatch  [soupsieve/css_match.py:1597]",
+    "soupsieve.css_match:CSSMatch -> soupsieve.css_match:CSSMatch.__init__  [soupsieve/css_match.py:544]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126190"
+    ],
+    "fixed": [
+     "4.0.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "soupsieve.css_match:CSSMatch.__init__",
+     "soupsieve.css_match:CSSMatch.match_past_relations"
+    ],
+    "package": "soupsieve",
+    "version": "2.9",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9b3ef23900e6efff4140"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmww-55xg-h3vc",
+   "severity": "MEDIUM",
+   "message": "sqlparse 0.6.0: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+   "path": "uv.lock",
+   "line": 2196,
+   "snippet": "sqlparse==0.6.0",
+   "reach": "possible",
+   "trace": [
+    "celery.bin.amqp -> click_repl  [celery/bin/amqp.py:7]",
+    "click_repl -> click_repl._repl  [click_repl/__init__.py:2]",
+    "click_repl._repl -> prompt_toolkit  [click_repl/_repl.py:5]",
+    "prompt_toolkit -> prompt_toolkit.shortcuts.prompt  [prompt_toolkit/__init__.py:29]",
+    "prompt_toolkit.shortcuts.prompt -> prompt_toolkit.shortcuts.prompt:prompt  [prompt_toolkit/shortcuts/prompt.py:1498]",
+    "prompt_toolkit.shortcuts.prompt:prompt -> prompt_toolkit.shortcuts.prompt:PromptSession.prompt  [prompt_toolkit/shortcuts/prompt.py:1449]",
+    "prompt_toolkit.shortcuts.prompt:PromptSession.prompt -> prompt_toolkit.application.application:Application.run  [prompt_toolkit/shortcuts/prompt.py:1055]",
+    "prompt_toolkit.application.application:Application.run -> prompt_toolkit.application.application:Application.run_async  [prompt_toolkit/application/application.py:957]",
+    "prompt_toolkit.application.application:Application.run_async -> prompt_toolkit.application.application:Application.reset  [prompt_toolkit/application/application.py:672]",
+    "prompt_toolkit.application.application:Application.reset -> prompt_toolkit.key_binding.key_processor:KeyProcessor.reset  [prompt_toolkit/application/application.py:425]",
+    "prompt_toolkit.key_binding.key_processor:KeyProcessor.reset -> sqlparse.filters.output:OutputPHPFilter._process (dispatch)  [prompt_toolkit/key_binding/key_processor.py:118]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112307"
+    ],
+    "fixed": [
+     "0.6.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "sqlparse.filters.output:OutputPHPFilter._process"
+    ],
+    "package": "sqlparse",
+    "version": "0.6.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9976a2b606ee1ad5d305"
+  }
+ ]
+}

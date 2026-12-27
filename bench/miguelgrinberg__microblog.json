@@ -1,0 +1,1981 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "sha": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "seconds": 96,
+ "stats": {
+  "pins": 54,
+  "unpinned": 0,
+  "advisories": 61,
+  "no_source": [],
+  "graph_nodes": 28979
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2024-221",
+   "severity": "MEDIUM",
+   "message": "aiosmtpd 1.4.4.post2: aiosmtpd is a reimplementation of the Python stdlib smtpd.py based on asyncio. aiosmtpd is vulnerable to inbound SMTP smuggling. SMTP smuggling is a novel vulnerability based on not so novel interpret",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "aiosmtpd==1.4.4.post2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-27305",
+     "GHSA-pr2m-px7j-xg65"
+    ],
+    "fixed": [
+     "1.4.5"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "aiosmtpd.smtp:NEWLINE",
+     "aiosmtpd.smtp:SMTP.smtp_DATA"
+    ],
+    "package": "aiosmtpd",
+    "version": "1.4.4.post2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "08cac05513e3d7ed8793"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1111",
+   "severity": "MEDIUM",
+   "message": "aiosmtpd 1.4.4.post2: aiosmtpd STARTTLS unencrypted commands injection",
+   "path": "requirements.txt",
+   "line": 1,
+   "snippet": "aiosmtpd==1.4.4.post2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-34083",
+     "GHSA-wgjv-9j3q-jhg8"
+    ],
+    "fixed": [
+     "1.4.6"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "aiosmtpd.smtp:SMTP.connection_made"
+    ],
+    "package": "aiosmtpd",
+    "version": "1.4.4.post2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "632f90d5b2d1d6c06e77"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2024-230",
+   "severity": "HIGH",
+   "message": "certifi 2023.11.17: Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. Certifi starting in 2021.05.30 and prior to 2024.",
+   "path": "requirements.txt",
+   "line": 7,
+   "snippet": "certifi==2023.11.17",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-39689",
+     "GHSA-248v-346w-9cwc"
+    ],
+    "fixed": [
+     "2024.7.4"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "certifi",
+    "version": "2023.11.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "fb7e988aacafaf4edc93"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4320",
+   "severity": "CRITICAL",
+   "message": "certifi 2023.11.17: certifi bundles emSign root CAs with compromised intermediate CA keys",
+   "path": "requirements.txt",
+   "line": 7,
+   "snippet": "certifi==2023.11.17",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144304",
+     "GHSA-6q48-6c7w-9gw2"
+    ],
+    "fixed": [
+     "2026.10.18"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "certifi",
+    "version": "2023.11.17",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cc122708898c28e064a8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1307",
+   "severity": "MEDIUM",
+   "message": "dnspython 2.4.2: Potential DoS via the Tudoor mechanism in eventlet and dnspython",
+   "path": "requirements.txt",
+   "line": 11,
+   "snippet": "dnspython==2.4.2",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.http.message:Request.__init__ -> dns.nameserver:Do53Nameserver.query (dispatch)  [gunicorn/http/message.py:173]",
+    "dns.nameserver:Do53Nameserver.query -> dns.query:udp  [dns/nameserver.py:108]",
+    "dns.query:udp -> dns.query:receive_udp  [dns/query.py:706]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2023-29483",
+     "GHSA-3rq5-2g8h-59hc"
+    ],
+    "fixed": [
+     "2.6.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "dns.asyncquery:receive_udp",
+     "dns.query:receive_udp"
+    ],
+    "package": "dnspython",
+    "version": "2.4.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8049e763fc0effc16ccb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-45c3-73f7-pv4m",
+   "severity": "HIGH",
+   "message": "dnspython 2.4.2: dnspython dns.name.from_wire_parser() excessive CPU use",
+   "path": "requirements.txt",
+   "line": 11,
+   "snippet": "dnspython==2.4.2",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.app.pasterapp:has_logging_config -> dns.message:_WireReader.read (dispatch)  [gunicorn/app/pasterapp.py:29]",
+    "dns.message:_WireReader.read -> dns.message:_WireReader._get_question  [dns/message.py:1209]",
+    "dns.message:_WireReader._get_question -> dns.wire:Parser.get_name  [dns/message.py:1084]",
+    "dns.wire:Parser.get_name -> dns.name:from_wire_parser  [dns/wire.py:55]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114605"
+    ],
+    "fixed": [
+     "2.9.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "dns.name:from_wire_parser"
+    ],
+    "package": "dnspython",
+    "version": "2.4.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "be8af492753a7f646ae4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vvf4-9x63-8xvv",
+   "severity": "HIGH",
+   "message": "dnspython 2.4.2: dnspython has excessive memory and CPU use",
+   "path": "requirements.txt",
+   "line": 11,
+   "snippet": "dnspython==2.4.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-128089"
+    ],
+    "fixed": [
+     "2.9.2"
+    ],
+    "reason": "no path, but dns loads its own modules by computed name",
+    "symbols": [
+     "dns.rdtypes.IN.WKS:WKS.__init__",
+     "dns.rdtypes.IN.WKS:WKS.from_text"
+    ],
+    "package": "dnspython",
+    "version": "2.4.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3a2c5e57ad224589494c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2151",
+   "severity": "MEDIUM",
+   "message": "flask 3.0.0: Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Us",
+   "path": "requirements.txt",
+   "line": 15,
+   "snippet": "flask==3.0.0",
+   "reach": "possible",
+   "trace": [
+    "app.api.users:get_users -> flask.sessions:SecureCookieSession.get (dispatch)  [app/api/users.py:19]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-27205",
+     "GHSA-68rp-wp8r-4726"
+    ],
+    "fixed": [
+     "3.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "flask.app:Flask.process_response",
+     "flask.ctx:RequestContext.__init__",
+     "flask.ctx:RequestContext.copy",
+     "flask.ctx:RequestContext.push",
+     "flask.sessions:SecureCookieSession",
+     "flask.sessions:SecureCookieSession.__getitem__",
+     "flask.sessions:SecureCookieSession.__init__",
+     "flask.sessions:SecureCookieSession.get",
+     "flask.sessions:SecureCookieSession.setdefault",
+     "flask.sessions:SessionMixin",
+     "flask.templating:_default_template_ctx_processor"
+    ],
+    "package": "flask",
+    "version": "3.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3861b0ef193fe42cc5c0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2152",
+   "severity": "HIGH",
+   "message": "flask-httpauth 4.8.0: Flask-HTTPAuth provides Basic, Digest and Token HTTP authentication for Flask routes. Prior to version 4.8.1, in a situation where the client makes a request to a token protected resource without pass",
+   "path": "requirements.txt",
+   "line": 17,
+   "snippet": "flask-httpauth==4.8.0",
+   "reach": "possible",
+   "trace": [
+    "app.api.tokens -> flask_httpauth:HTTPAuth.login_required  [app/api/tokens.py:7]",
+    "flask_httpauth:HTTPAuth.login_required -> flask_httpauth:HTTPTokenAuth.authenticate (dispatch)  [flask_httpauth.py:161]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-34531",
+     "GHSA-p44q-vqpr-4xmg"
+    ],
+    "fixed": [
+     "4.8.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "flask_httpauth:HTTPTokenAuth.authenticate"
+    ],
+    "package": "flask-httpauth",
+    "version": "4.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cbf5af557761b0da8a90"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1433",
+   "severity": "HIGH",
+   "message": "gunicorn 21.2.0: Gunicorn HTTP Request/Response Smuggling vulnerability",
+   "path": "requirements.txt",
+   "line": 25,
+   "snippet": "gunicorn==21.2.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-6827",
+     "GHSA-hc5x-x2vx-497g"
+    ],
+    "fixed": [
+     "22.0.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "gunicorn",
+    "version": "21.2.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1b8ada66906e337ff287"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1434",
+   "severity": "HIGH",
+   "message": "gunicorn 21.2.0: Request smuggling leading to endpoint restriction bypass in Gunicorn",
+   "path": "requirements.txt",
+   "line": 25,
+   "snippet": "gunicorn==21.2.0",
+   "reach": "reachable",
+   "trace": [
+    "gunicorn.http.message:Message.__init__"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-1135",
+     "GHSA-w3h3-4rj7-4ph4"
+    ],
+    "fixed": [
+     "22.0.0"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "gunicorn.http.message:Message.__init__",
+     "gunicorn.http.message:Message.set_body_reader",
+     "gunicorn.http.message:Message.should_close"
+    ],
+    "package": "gunicorn",
+    "version": "21.2.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "36644ebddcfd070bf17c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2023-242",
+   "severity": "HIGH",
+   "message": "httpie 3.2.2: Missing SSL certificate validation in HTTPie v3.2.2 allows attackers to eavesdrop on communications between the host and server via a man-in-the-middle attack.",
+   "path": "requirements.txt",
+   "line": 26,
+   "snippet": "httpie==3.2.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2023-48052",
+     "GHSA-8r96-8889-qg2x"
+    ],
+    "fixed": [
+     "3.2.3"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "httpie",
+    "version": "3.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "77a95066a8e58a9c5045"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2024-60",
+   "severity": "HIGH",
+   "message": "idna 3.4: A vulnerability was identified in the kjd/idna library, specifically within the `idna.encode()` function, affecting version 3.6. The issue arises from the function's handling of crafted input strings,",
+   "path": "requirements.txt",
+   "line": 27,
+   "snippet": "idna==3.4",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-3651",
+     "GHSA-jjg7-2v4v-x38h"
+    ],
+    "fixed": [
+     "3.7"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "idna",
+    "version": "3.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c62ab59579ba8caf295c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-215",
+   "severity": "MEDIUM",
+   "message": "idna 3.4: Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior",
+   "path": "requirements.txt",
+   "line": 27,
+   "snippet": "idna==3.4",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-45409",
+     "GHSA-65pc-fj4g-8rjx"
+    ],
+    "fixed": [
+     "3.15"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "idna",
+    "version": "3.4",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "bd2f533da86071f6a3e9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1471",
+   "severity": "MEDIUM",
+   "message": "jinja2 3.1.2: Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+   "path": "requirements.txt",
+   "line": 29,
+   "snippet": "jinja2==3.1.2",
+   "reach": "possible",
+   "trace": [
+    "app -> flask  [app/__init__.py:4]",
+    "flask -> flask.templating  [flask/__init__.py:38]",
+    "flask.templating -> jinja2  [flask/templating.py:5]",
+    "jinja2 -> jinja2.environment  [jinja2/__init__.py:8]",
+    "jinja2.environment -> jinja2.defaults  [jinja2/environment.py:19]",
+    "jinja2.defaults -> jinja2.filters  [jinja2/defaults.py:3]",
+    "jinja2.filters -> jinja2.filters:do_attr (ref)  [jinja2/filters.py:1373]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-27516",
+     "GHSA-cpwx-vrp4-4pq7"
+    ],
+    "fixed": [
+     "3.1.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jinja2.filters:do_attr"
+    ],
+    "package": "jinja2",
+    "version": "3.1.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "d2799b09448e1351898e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1472",
+   "severity": "HIGH",
+   "message": "jinja2 3.1.2: Jinja has a sandbox breakout through malicious filenames",
+   "path": "requirements.txt",
+   "line": 29,
+   "snippet": "jinja2==3.1.2",
+   "reach": "possible",
+   "trace": [
+    "app -> flask  [app/__init__.py:4]",
+    "flask -> flask.templating  [flask/__init__.py:38]",
+    "flask.templating -> jinja2  [flask/templating.py:5]",
+    "jinja2 -> jinja2.environment  [jinja2/__init__.py:8]",
+    "jinja2.environment -> jinja2.compiler  [jinja2/environment.py:17]",
+    "jinja2.compiler -> jinja2.compiler:_make_binop  [jinja2/compiler.py:1671]",
+    "jinja2.compiler:_make_binop -> jinja2.visitor:NodeVisitor.visit (dispatch)  [jinja2/compiler.py:67]",
+    "jinja2.visitor:NodeVisitor.visit -> jinja2.visitor:NodeVisitor.get_visitor  [jinja2/visitor.py:37]",
+    "jinja2.visitor:NodeVisitor.get_visitor -> jinja2.compiler:CodeGenerator.visit_FromImport (dispatch)  [jinja2/visitor.py:33]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-56201",
+     "GHSA-gmj6-6f8f-6699"
+    ],
+    "fixed": [
+     "3.1.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jinja2.compiler:CodeGenerator.visit_FromImport"
+    ],
+    "package": "jinja2",
+    "version": "3.1.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "6cc45be1dc41733bf1cb"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1473",
+   "severity": "MEDIUM",
+   "message": "jinja2 3.1.2: Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+   "path": "requirements.txt",
+   "line": 29,
+   "snippet": "jinja2==3.1.2",
+   "reach": "possible",
+   "trace": [
+    "app -> flask  [app/__init__.py:4]",
+    "flask -> flask.templating  [flask/__init__.py:38]",
+    "flask.templating -> jinja2  [flask/templating.py:5]",
+    "jinja2 -> jinja2.environment  [jinja2/__init__.py:8]",
+    "jinja2.environment -> jinja2.defaults  [jinja2/environment.py:19]",
+    "jinja2.defaults -> jinja2.filters  [jinja2/defaults.py:3]",
+    "jinja2.filters -> jinja2.filters:do_xmlattr (ref)  [jinja2/filters.py:252]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-22195",
+     "GHSA-h5c8-rqwp-cp95"
+    ],
+    "fixed": [
+     "3.1.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jinja2.filters:do_xmlattr"
+    ],
+    "package": "jinja2",
+    "version": "3.1.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f8a5f264b50d0d36b638"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1474",
+   "severity": "MEDIUM",
+   "message": "jinja2 3.1.2: Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+   "path": "requirements.txt",
+   "line": 29,
+   "snippet": "jinja2==3.1.2",
+   "reach": "possible",
+   "trace": [
+    "app -> flask  [app/__init__.py:4]",
+    "flask -> flask.templating  [flask/__init__.py:38]",
+    "flask.templating -> jinja2  [flask/templating.py:5]",
+    "jinja2 -> jinja2.environment  [jinja2/__init__.py:8]",
+    "jinja2.environment -> jinja2.defaults  [jinja2/environment.py:19]",
+    "jinja2.defaults -> jinja2.filters  [jinja2/defaults.py:3]",
+    "jinja2.filters -> jinja2.filters:do_xmlattr (ref)  [jinja2/filters.py:252]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-34064",
+     "GHSA-h75v-3vvj-5mfj"
+    ],
+    "fixed": [
+     "3.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jinja2.filters:do_xmlattr"
+    ],
+    "package": "jinja2",
+    "version": "3.1.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8fafcc96e336e74597a0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1475",
+   "severity": "HIGH",
+   "message": "jinja2 3.1.2: Jinja has a sandbox breakout through indirect reference to format method",
+   "path": "requirements.txt",
+   "line": 29,
+   "snippet": "jinja2==3.1.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-56326",
+     "GHSA-q2x7-8rv6-6q7h"
+    ],
+    "fixed": [
+     "3.1.5"
+    ],
+    "reason": "no path, but jinja2 loads its own modules by computed name",
+    "symbols": [
+     "jinja2.sandbox:SandboxedEnvironment.call",
+     "jinja2.sandbox:SandboxedEnvironment.format_string",
+     "jinja2.sandbox:SandboxedEnvironment.getattr",
+     "jinja2.sandbox:SandboxedEnvironment.getitem",
+     "jinja2.sandbox:inspect_format_method"
+    ],
+    "package": "jinja2",
+    "version": "3.1.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dd7c9216e8d7b450f7fc"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2617",
+   "severity": "HIGH",
+   "message": "mako 1.3.0: Mako vulnerable to path traversal via backslash URI on Windows in TemplateLookup",
+   "path": "requirements.txt",
+   "line": 31,
+   "snippet": "mako==1.3.0",
+   "reach": "possible",
+   "trace": [
+    "app -> flask_migrate  [app/__init__.py:6]",
+    "flask_migrate -> alembic.util  [flask_migrate/__init__.py:10]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:24]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:14]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:481]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44307",
+     "GHSA-2h4p-vjrc-8xpq"
+    ],
+    "fixed": [
+     "1.3.12"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.lookup:TemplateLookup.get_template",
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "51d39c41fe9f346270b4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4243",
+   "severity": "MEDIUM",
+   "message": "mako 1.3.0: Mako: Path traversal via drive-letter URI on Windows in TemplateLookup",
+   "path": "requirements.txt",
+   "line": 31,
+   "snippet": "mako==1.3.0",
+   "reach": "possible",
+   "trace": [
+    "app -> flask_migrate  [app/__init__.py:6]",
+    "flask_migrate -> alembic.util  [flask_migrate/__init__.py:10]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:24]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:14]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:481]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102991",
+     "GHSA-5639-2j2p-m4mx"
+    ],
+    "fixed": [
+     "1.4.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e0129f8418c38611d7c9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-88",
+   "severity": "HIGH",
+   "message": "mako 1.3.0: Mako is a template library written in Python. Prior to 1.3.11, TemplateLookup.get_template() is vulnerable to path traversal when a URI starts with // (e.g., //../../../secret.txt). The root cause is ",
+   "path": "requirements.txt",
+   "line": 31,
+   "snippet": "mako==1.3.0",
+   "reach": "possible",
+   "trace": [
+    "app -> flask_migrate  [app/__init__.py:6]",
+    "flask_migrate -> alembic.util  [flask_migrate/__init__.py:10]",
+    "alembic.util -> alembic.util.pyfiles  [alembic/util/__init__.py:24]",
+    "alembic.util.pyfiles -> mako.template  [alembic/util/pyfiles.py:14]",
+    "mako.template -> mako.template:Template (ref)  [mako/template.py:481]",
+    "mako.template:Template -> mako.template:Template.__init__  [mako/template.py:28]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-41205",
+     "GHSA-v92g-xgxw-vvmm"
+    ],
+    "fixed": [
+     "1.3.11"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "mako.template:Template.__init__"
+    ],
+    "package": "mako",
+    "version": "1.3.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "df9b517d78a6a40c0a5d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2987",
+   "severity": "LOW",
+   "message": "pygments 2.17.1: Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching",
+   "path": "requirements.txt",
+   "line": 38,
+   "snippet": "pygments==2.17.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-4539",
+     "GHSA-5239-wwwm-4pmq"
+    ],
+    "fixed": [
+     "2.20.0"
+    ],
+    "reason": "no path, but pygments loads its own modules by computed name",
+    "symbols": [
+     "pygments.lexers.archetype:AdlLexer",
+     "pygments.lexers.archetype:AtomsLexer"
+    ],
+    "package": "pygments",
+    "version": "2.17.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "17c88be121e795190982"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2025-183",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the application that uses the library (admittedly, library users may",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-45768"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4bdf810e9124dffebbe4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-120",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: PyJWT is a JSON Web Token implementation in Python. Prior to 2.12.0, PyJWT does not validate the crit (Critical) Header Parameter defined in RFC 7515 \u00a74.1.11. When a JWS token contains a crit array li",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-32597",
+     "GHSA-752w-5fwx-jx9f"
+    ],
+    "fixed": [
+     "2.12.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "31dac188ee7e9f4023b8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-175",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.8.0: PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen() which uses Python stdlib's default OpenerDirector register",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48522",
+     "GHSA-993g-76c3-p5m4"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "338aed17a001a369a0f8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-177",
+   "severity": "LOW",
+   "message": "pyjwt 2.8.0: PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient.get_signing_key() forces a fresh HTTP request to the JWKS endpoint for every JWT with an unknown kid value, with no rat",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48524",
+     "GHSA-fhv5-28vv-h8m8"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "04cfe41d15559908b435"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-178",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.8.0: PyJWT is a JSON Web Token implementation in Python. From 2.8.0 to 2.12.1, when verifying detached JWS tokens using the unencoded-payload option (\"b64\": false, RFC 7797), PyJWT performs Base64URL decod",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48525",
+     "GHSA-w7vc-732c-9m39"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "96e573cada7add7079d6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-179",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, when the verifier is decoding JSON Web Tokens, while supporting both asymmetric and HMAC algorithms, the library does not validate ",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-48526",
+     "GHSA-xgmm-8j9v-c9wx"
+    ],
+    "fixed": [
+     "2.13.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f3fc816965153913409a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4140",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.8.0: PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-101917",
+     "GHSA-2gx3-rcp4-g85q"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "jwt.jwks_client:PyJWKClient.__init__",
+     "jwt.jwks_client:PyJWKClient.fetch_data",
+     "jwt.jwks_client:PyJWKClient.get_signing_key",
+     "jwt.jwks_client:PyJWKClient.get_signing_keys"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2e8a9cd6e730798afe92"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4141",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.8.0: PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / verify_signature=False)",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "possible",
+   "trace": [
+    "app.models -> jwt  [app/models.py:12]",
+    "jwt -> jwt.api_jwt  [jwt/__init__.py:9]",
+    "jwt.api_jwt -> jwt.api_jwt:PyJWT.decode_complete (ref)  [jwt/api_jwt.py:371]",
+    "jwt.api_jwt:PyJWT.decode_complete -> jwt.api_jwt:PyJWT._decode_payload  [jwt/api_jwt.py:159]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-101918",
+     "GHSA-42vr-xj54-vc7v"
+    ],
+    "fixed": [
+     "2.15.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.api_jwt:PyJWT._decode_payload"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0479a3f7fece75c68236"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4144",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: PyJWT: PyJWKClient follows redirects when fetching JWKS",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102267",
+     "GHSA-9v7f-9g4p-ffgj"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "jwt.jwks_client:PyJWKClient.fetch_data"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "548c3544053e019286be"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4145",
+   "severity": "CRITICAL",
+   "message": "pyjwt 2.8.0: PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "possible",
+   "trace": [
+    "app.models:User.avatar -> jwt.api_jws:PyJWS.encode (dispatch)  [app/models.py:141]",
+    "jwt.api_jws:PyJWS.encode -> jwt.algorithms:HMACAlgorithm.prepare_key (dispatch)  [jwt/api_jws.py:160]",
+    "jwt.algorithms:HMACAlgorithm.prepare_key -> jwt.utils:is_pem_format  [jwt/algorithms.py:267]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102268",
+     "GHSA-ffc3-869f-jxw9"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.utils:_PEM_RE",
+     "jwt.utils:is_pem_format"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f9744449caaa311ed28c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4147",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.8.0: PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "possible",
+   "trace": [
+    "app.models -> jwt  [app/models.py:12]",
+    "jwt -> jwt.api_jws  [jwt/__init__.py:2]",
+    "jwt.api_jws -> jwt.api_jws:PyJWS.decode_complete (ref)  [jwt/api_jws.py:323]",
+    "jwt.api_jws:PyJWS.decode_complete -> jwt.api_jws:PyJWS._load  [jwt/api_jws.py:198]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102269",
+     "GHSA-hxm8-2xgr-2p9m"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.api_jws:PyJWS._load"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a004ba0abee805f828d8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4148",
+   "severity": "MEDIUM",
+   "message": "pyjwt 2.8.0: PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "possible",
+   "trace": [
+    "app.models:User.avatar -> jwt.api_jws:PyJWS.encode (dispatch)  [app/models.py:141]",
+    "jwt.api_jws:PyJWS.encode -> jwt.algorithms:HMACAlgorithm.prepare_key (dispatch)  [jwt/api_jws.py:160]",
+    "jwt.algorithms:HMACAlgorithm.prepare_key -> jwt.utils:is_pem_format  [jwt/algorithms.py:267]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102270",
+     "GHSA-jwrc-g2q2-pq5p"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.utils:_PEM_RE",
+     "jwt.utils:is_pem_format"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9587ccb84439cef7b6dd"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4149",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217 guard",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "possible",
+   "trace": [
+    "app.models:User.avatar -> jwt.api_jws:PyJWS.encode (dispatch)  [app/models.py:141]",
+    "jwt.api_jws:PyJWS.encode -> jwt.algorithms:HMACAlgorithm.prepare_key (dispatch)  [jwt/api_jws.py:160]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102271",
+     "GHSA-p4g4-x82p-q773"
+    ],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "jwt.algorithms:HMACAlgorithm.prepare_key"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "81f270383140ccab3e17"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4183",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: PyJWT is a Python implementation of JSON Web Token standards. From 2.1.0 until 2.15.0, PyJWT OKPAlgorithm.from_jwk in  jwt/algorithms.py is affected because private-JWK import path does not compare th",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102275",
+     "GHSA-x33g-cr3x-6449"
+    ],
+    "fixed": [
+     "2.15.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "jwt.algorithms:OKPAlgorithm.from_jwk"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "de61dd1b349f67ad8970"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-pxh4-856f-4h89",
+   "severity": "HIGH",
+   "message": "pyjwt 2.8.0: PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery",
+   "path": "requirements.txt",
+   "line": 39,
+   "snippet": "pyjwt==2.8.0",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "2.14.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "jwt.algorithms:HMACAlgorithm.from_jwk"
+    ],
+    "package": "pyjwt",
+    "version": "2.8.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1fde85fbe011a1ed46a5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2270",
+   "severity": "MEDIUM",
+   "message": "python-dotenv 1.0.0: python-dotenv reads key-value pairs from a .env file and can set them as environment variables. Prior to version 1.2.2, `set_key()` and `unset_key()` in python-dotenv follow symbolic links when rewrit",
+   "path": "requirements.txt",
+   "line": 41,
+   "snippet": "python-dotenv==1.0.0",
+   "reach": "possible",
+   "trace": [
+    "config -> dotenv  [config.py:2]",
+    "dotenv -> dotenv.main  [dotenv/__init__.py:3]",
+    "dotenv.main -> dotenv.main:rewrite (ref)  [dotenv/main.py:130]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-28684",
+     "GHSA-mf9w-mj56-hr94"
+    ],
+    "fixed": [
+     "1.2.2"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "dotenv.main:rewrite",
+     "dotenv.main:set_key",
+     "dotenv.main:unset_key"
+    ],
+    "package": "python-dotenv",
+    "version": "1.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a0bc1b4f850b02343e84"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1872",
+   "severity": "MEDIUM",
+   "message": "requests 2.31.0: Requests vulnerable to .netrc credentials leak via malicious URLs",
+   "path": "requirements.txt",
+   "line": 44,
+   "snippet": "requests==2.31.0",
+   "reach": "reachable",
+   "trace": [
+    "app.translate:translate -> requests.api:post  [app/translate.py:14]",
+    "requests.api:post -> requests.api:request  [requests/api.py:115]",
+    "requests.api:request -> requests.sessions:Session.request  [requests/api.py:59]",
+    "requests.sessions:Session.request -> requests.sessions:Session.prepare_request  [requests/sessions.py:575]",
+    "requests.sessions:Session.prepare_request -> requests.utils:get_netrc_auth  [requests/sessions.py:483]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-47081",
+     "GHSA-9hjg-9r4m-mvj7"
+    ],
+    "fixed": [
+     "2.32.4"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "requests.utils:get_netrc_auth"
+    ],
+    "package": "requests",
+    "version": "2.31.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a4b0d8707710d438eb17"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1873",
+   "severity": "MEDIUM",
+   "message": "requests 2.31.0: Requests `Session` object does not verify requests after making first request with verify=False",
+   "path": "requirements.txt",
+   "line": 44,
+   "snippet": "requests==2.31.0",
+   "reach": "possible",
+   "trace": [
+    "app.email:send_async_email -> requests.adapters:HTTPAdapter.send (dispatch)  [app/email.py:9]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-35195",
+     "GHSA-9wx4-h78v-vm56"
+    ],
+    "fixed": [
+     "2.32.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "requests.adapters:HTTPAdapter.send"
+    ],
+    "package": "requests",
+    "version": "2.31.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "213351210687c97e7a2f"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2275",
+   "severity": "MEDIUM",
+   "message": "requests 2.31.0: Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te",
+   "path": "requirements.txt",
+   "line": 44,
+   "snippet": "requests==2.31.0",
+   "reach": "possible",
+   "trace": [
+    "app.email:send_async_email -> requests.adapters:HTTPAdapter.send (dispatch)  [app/email.py:9]",
+    "requests.adapters:HTTPAdapter.send -> requests.adapters:HTTPAdapter.cert_verify  [requests/adapters.py:458]",
+    "requests.adapters:HTTPAdapter.cert_verify -> requests.utils:extract_zipped_paths  [requests/adapters.py:258]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-25645",
+     "GHSA-gc5v-m9x4-r6x2"
+    ],
+    "fixed": [
+     "2.33.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "requests.utils:extract_zipped_paths"
+    ],
+    "package": "requests",
+    "version": "2.31.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "693a82f8a4407028420a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2025-49",
+   "severity": "HIGH",
+   "message": "setuptools 68.2.2: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. A path traversal vulnerability in `PackageIndex` is present in setuptools prior to versio",
+   "path": "requirements.txt",
+   "line": 48,
+   "snippet": "setuptools==68.2.2",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2025-47273",
+     "GHSA-5rjg-fvgr-3xxf"
+    ],
+    "fixed": [
+     "78.1.1"
+    ],
+    "reason": "affected functions not found in the installed source",
+    "symbols": [],
+    "package": "setuptools",
+    "version": "68.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2f1cf2cb4496be6cd3c6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1918",
+   "severity": "HIGH",
+   "message": "setuptools 68.2.2: setuptools vulnerable to Command Injection via package URL",
+   "path": "requirements.txt",
+   "line": 48,
+   "snippet": "setuptools==68.2.2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2024-6345",
+     "GHSA-cx63-2mw6-8hw5"
+    ],
+    "fixed": [
+     "70.0.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "setuptools.package_index:PackageIndex._download_git",
+     "setuptools.package_index:PackageIndex._download_hg",
+     "setuptools.package_index:PackageIndex._download_svn",
+     "setuptools.package_index:PackageIndex._download_url",
+     "setuptools.package_index:PackageIndex._vcs_split_rev_from_url",
+     "setuptools.package_index:PackageIndex.download"
+    ],
+    "package": "setuptools",
+    "version": "68.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "ed8c00d9f64e87665ac9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3447",
+   "severity": "MEDIUM",
+   "message": "setuptools 68.2.2: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude,",
+   "path": "requirements.txt",
+   "line": 48,
+   "snippet": "setuptools==68.2.2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-59890",
+     "GHSA-h35f-9h28-mq5c"
+    ],
+    "fixed": [
+     "83.0.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "setuptools.command.egg_info:translate_pattern"
+    ],
+    "package": "setuptools",
+    "version": "68.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c6e31ddd5859dac0ebbe"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmj3-9gf7-h52w",
+   "severity": "LOW",
+   "message": "setuptools 68.2.2: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+   "path": "requirements.txt",
+   "line": 48,
+   "snippet": "setuptools==68.2.2",
+   "reach": "not_reachable",
+   "trace": [],
+   "extra": {
+    "aliases": [],
+    "fixed": [
+     "84.1.0"
+    ],
+    "reason": "no path; symbols from fix commit",
+    "symbols": [
+     "setuptools.wheel:Wheel._fix_namespace_packages"
+    ],
+    "package": "setuptools",
+    "version": "68.2.2",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "899f3ef83fe68f708b67"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-141",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.1.0: urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=Fal",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-44431",
+     "GHSA-qccp-gfcp-xxvc"
+    ],
+    "fixed": [
+     "2.7.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1ea5bf0f1bcc1db8cc80"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1994",
+   "severity": "HIGH",
+   "message": "urllib3 2.1.0: urllib3 streaming API improperly handles highly compressed data",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "possible",
+   "trace": [
+    "app.api.users:get_users -> urllib3.response:BytesQueueBuffer.get (dispatch)  [app/api/users.py:19]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-66471",
+     "GHSA-2xpw-w6gg-jr37"
+    ],
+    "fixed": [
+     "2.6.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:BaseHTTPResponse._decode",
+     "urllib3.response:BrotliDecoder.__init__",
+     "urllib3.response:BytesQueueBuffer.get",
+     "urllib3.response:ContentDecoder.decompress",
+     "urllib3.response:DeflateDecoder.__init__",
+     "urllib3.response:DeflateDecoder.decompress",
+     "urllib3.response:GzipDecoder.__init__",
+     "urllib3.response:GzipDecoder.decompress",
+     "urllib3.response:HTTPResponse.read",
+     "urllib3.response:HTTPResponse.read_chunked",
+     "urllib3.response:HTTPResponse.stream",
+     "urllib3.response:MultiDecoder.decompress"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "68adf67c10f284351dbe"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1995",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.1.0: urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "reachable",
+   "trace": [
+    "app.translate -> requests  [app/translate.py:1]",
+    "requests -> urllib3  [requests/__init__.py:43]",
+    "urllib3 -> urllib3.poolmanager  [urllib3/__init__.py:19]",
+    "urllib3.poolmanager -> urllib3.util.retry:Retry  [urllib3/poolmanager.py:69]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-37891",
+     "GHSA-34jh-p97f-mpxf"
+    ],
+    "fixed": [
+     "1.26.19",
+     "2.2.2"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "urllib3.util.retry:Retry"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "80521f1ad11b7ade09ed"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1996",
+   "severity": "HIGH",
+   "message": "urllib3 2.1.0: Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "possible",
+   "trace": [
+    "app.email:send_async_email -> requests.adapters:HTTPAdapter.send (dispatch)  [app/email.py:9]",
+    "requests.adapters:HTTPAdapter.send -> urllib3.connectionpool:HTTPConnectionPool.urlopen  [requests/adapters.py:486]",
+    "urllib3.connectionpool:HTTPConnectionPool.urlopen -> urllib3.response:HTTPResponse.drain_conn (dispatch)  [urllib3/connectionpool.py:906]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-21441",
+     "GHSA-38jv-5279-wg99"
+    ],
+    "fixed": [
+     "2.6.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:HTTPResponse.drain_conn"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b0f527320ee68c35c289"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1998",
+   "severity": "HIGH",
+   "message": "urllib3 2.1.0: urllib3 allows an unbounded number of links in the decompression chain",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.app.pasterapp:has_logging_config -> urllib3.response:HTTPResponse.read (dispatch)  [gunicorn/app/pasterapp.py:29]",
+    "urllib3.response:HTTPResponse.read -> urllib3.response:BaseHTTPResponse._init_decoder  [urllib3/response.py:867]",
+    "urllib3.response:BaseHTTPResponse._init_decoder -> urllib3.response:_get_decoder  [urllib3/response.py:421]",
+    "urllib3.response:_get_decoder -> urllib3.response:MultiDecoder  [urllib3/response.py:209]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-66418",
+     "GHSA-gm62-xv2j-4w53"
+    ],
+    "fixed": [
+     "2.6.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:MultiDecoder",
+     "urllib3.response:MultiDecoder.__init__"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c429d60d824b77237e55"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-1999",
+   "severity": "MEDIUM",
+   "message": "urllib3 2.1.0: urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "reachable",
+   "trace": [
+    "app.translate -> requests  [app/translate.py:1]",
+    "requests -> urllib3  [requests/__init__.py:43]",
+    "urllib3 -> urllib3.poolmanager:PoolManager  [urllib3/__init__.py:113]",
+    "urllib3.poolmanager:PoolManager -> urllib3.poolmanager:PoolManager.__init__  [urllib3/poolmanager.py:163]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-50181",
+     "GHSA-pq67-6m6q-mj2v"
+    ],
+    "fixed": [
+     "2.5.0"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "urllib3.poolmanager:PoolManager.__init__",
+     "urllib3.poolmanager:PoolManager.urlopen"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0933448939e13cc3de99"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4175",
+   "severity": "HIGH",
+   "message": "urllib3 2.1.0: urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "possible",
+   "trace": [
+    "migrations.env:run_migrations_online -> urllib3.connection:HTTPSConnection.connect (dispatch)  [migrations/env.py:72]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97687",
+     "GHSA-8988-9cw3-xx77"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.connection:HTTPSConnection._connect_tls_proxy",
+     "urllib3.connection:HTTPSConnection.connect",
+     "urllib3.poolmanager:ProxyManager.__init__"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c57e77cd2b760551a824"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4177",
+   "severity": "HIGH",
+   "message": "urllib3 2.1.0: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "path": "requirements.txt",
+   "line": 52,
+   "snippet": "urllib3==2.1.0",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.glogging:Logger.reopen_files -> urllib3.response:HTTPResponse.stream (dispatch)  [gunicorn/glogging.py:388]",
+    "urllib3.response:HTTPResponse.stream -> urllib3.response:HTTPResponse.read_chunked  [urllib3/response.py:931]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-97689",
+     "GHSA-vxq7-64xx-v4gw"
+    ],
+    "fixed": [
+     "2.8.0"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "urllib3.response:HTTPResponse._update_chunk_length",
+     "urllib3.response:HTTPResponse.read_chunked"
+    ],
+    "package": "urllib3",
+    "version": "2.1.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "df6e821fba6e9e87b20b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2043",
+   "severity": "HIGH",
+   "message": "werkzeug 3.0.1: Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "rq.command:send_command -> redis.commands.core:PubSubCommands.publish  [rq/command.py:35]",
+    "redis.commands.core:PubSubCommands.publish -> werkzeug.debug:DebuggedApplication.execute_command (dispatch)  [redis/commands/core.py:5191]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-34069",
+     "GHSA-2g68-c3qc-8985"
+    ],
+    "fixed": [
+     "3.0.3"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.debug:DebuggedApplication.__call__",
+     "werkzeug.debug:DebuggedApplication.__init__",
+     "werkzeug.debug:DebuggedApplication.debug_application",
+     "werkzeug.debug:DebuggedApplication.display_console",
+     "werkzeug.debug:DebuggedApplication.execute_command",
+     "werkzeug.debug:DebuggedApplication.log_pin_request",
+     "werkzeug.debug:DebuggedApplication.pin_auth",
+     "werkzeug.sansio.utils:host_is_trusted",
+     "werkzeug.serving:run_simple"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "4b07a775f5634248b421"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2044",
+   "severity": "MEDIUM",
+   "message": "werkzeug 3.0.1:  Werkzeug safe_join() allows Windows special device names with compound extensions",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "app:create_app -> flask.app:Flask  [app/__init__.py:32]",
+    "flask.app:Flask -> flask.app:Flask.__init__  [flask/app.py:76]",
+    "flask.app:Flask.__init__ -> flask.blueprints:Blueprint.send_static_file (dispatch)  [flask/app.py:257]",
+    "flask.blueprints:Blueprint.send_static_file -> flask.helpers:send_from_directory  [flask/blueprints.py:62]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:554]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:563]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-21860",
+     "GHSA-87hc-h4r5-73f7"
+    ],
+    "fixed": [
+     "3.1.5"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "dd36d1a96dddabf040cf"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2045",
+   "severity": "MEDIUM",
+   "message": "werkzeug 3.0.1: Werkzeug safe_join not safe on Windows",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "app:create_app -> flask.app:Flask  [app/__init__.py:32]",
+    "flask.app:Flask -> flask.app:Flask.__init__  [flask/app.py:76]",
+    "flask.app:Flask.__init__ -> flask.blueprints:Blueprint.send_static_file (dispatch)  [flask/app.py:257]",
+    "flask.blueprints:Blueprint.send_static_file -> flask.helpers:send_from_directory  [flask/blueprints.py:62]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:554]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:563]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-49766",
+     "GHSA-f9vj-2wh5-fj8j"
+    ],
+    "fixed": [
+     "3.0.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9ba42cdc34cb68448960"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2046",
+   "severity": "MEDIUM",
+   "message": "werkzeug 3.0.1: Werkzeug safe_join() allows Windows special device names",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "app:create_app -> flask.app:Flask  [app/__init__.py:32]",
+    "flask.app:Flask -> flask.app:Flask.__init__  [flask/app.py:76]",
+    "flask.app:Flask.__init__ -> flask.blueprints:Blueprint.send_static_file (dispatch)  [flask/app.py:257]",
+    "flask.blueprints:Blueprint.send_static_file -> flask.helpers:send_from_directory  [flask/blueprints.py:62]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:554]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:563]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2025-66221",
+     "GHSA-hgf8-39gv-g3f2"
+    ],
+    "fixed": [
+     "3.1.4"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join",
+     "werkzeug.utils:_windows_device_files"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "02193c1ad67ba9141ee8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-2320",
+   "severity": "MEDIUM",
+   "message": "werkzeug 3.0.1: Werkzeug is a comprehensive WSGI web application library. Versions 3.1.5 and below, the safe_join function allows Windows device names as filenames if preceded by other path segments. This was previou",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "app:create_app -> flask.app:Flask  [app/__init__.py:32]",
+    "flask.app:Flask -> flask.app:Flask.__init__  [flask/app.py:76]",
+    "flask.app:Flask.__init__ -> flask.blueprints:Blueprint.send_static_file (dispatch)  [flask/app.py:257]",
+    "flask.blueprints:Blueprint.send_static_file -> flask.helpers:send_from_directory  [flask/blueprints.py:62]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:554]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:563]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-27199",
+     "GHSA-29vq-49wr-vm6x"
+    ],
+    "fixed": [
+     "3.1.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:_os_alt_seps",
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "367e497fc41f437e3617"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-3417",
+   "severity": "HIGH",
+   "message": "werkzeug 3.0.1: Werkzeug possible resource exhaustion when parsing file data in forms",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "gunicorn.http.message:Message.__init__ -> werkzeug.formparser:MultiPartParser.parse (dispatch)  [gunicorn/http/message.py:55]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2024-49767",
+     "GHSA-q34m-jh98-gwm2"
+    ],
+    "fixed": [
+     "3.0.6"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.formparser:MultiPartParser.__init__",
+     "werkzeug.formparser:MultiPartParser.parse",
+     "werkzeug.formparser:MultiPartParser.start_file_streaming",
+     "werkzeug.test:stream_encode_multipart"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c7cc82c0b948de397b41"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "PYSEC-2026-4312",
+   "severity": "MEDIUM",
+   "message": "werkzeug 3.0.1: Werkzeug safe_join() allows Windows special device names",
+   "path": "requirements.txt",
+   "line": 53,
+   "snippet": "werkzeug==3.0.1",
+   "reach": "possible",
+   "trace": [
+    "app:create_app -> flask.app:Flask  [app/__init__.py:32]",
+    "flask.app:Flask -> flask.app:Flask.__init__  [flask/app.py:76]",
+    "flask.app:Flask.__init__ -> flask.blueprints:Blueprint.send_static_file (dispatch)  [flask/app.py:257]",
+    "flask.blueprints:Blueprint.send_static_file -> flask.helpers:send_from_directory  [flask/blueprints.py:62]",
+    "flask.helpers:send_from_directory -> werkzeug.utils:send_from_directory  [flask/helpers.py:554]",
+    "werkzeug.utils:send_from_directory -> werkzeug.security:safe_join  [werkzeug/utils.py:563]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-102598",
+     "GHSA-g6x2-hccm-hh4m"
+    ],
+    "fixed": [
+     "3.1.9"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "werkzeug.security:safe_join"
+    ],
+    "package": "werkzeug",
+    "version": "3.0.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8263b7c4536189f8b441"
+  }
+ ]
+}

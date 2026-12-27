@@ -1,0 +1,1072 @@
+{
+ "repo": "saleor/saleor",
+ "sha": "30e96205b5ec2045a8f298aea62f831a296eecfe",
+ "seconds": 100,
+ "stats": {
+  "pins": 232,
+  "unpinned": 0,
+  "advisories": 34,
+  "no_source": [
+   "python-magic-bin",
+   "pywin32"
+  ],
+  "graph_nodes": 127387
+ },
+ "findings": [
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-22wc-j8c9-7gxg",
+   "severity": "MEDIUM",
+   "message": "filelock 4.2.1: filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144395"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:_SWEPT_DATABASES",
+     "filelock._read_write:_connect_through_descriptor",
+     "filelock._read_write:_link_beside",
+     "filelock._read_write:_link_beside_on_windows",
+     "filelock._read_write:_link_prefix",
+     "filelock._read_write:_owner_is_gone",
+     "filelock._read_write:_remove_dead_links",
+     "filelock._read_write:_remove_link_directory",
+     "filelock._read_write:_sweep_links_of_the_dead"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8f4e7e9bfae9ce85cde2"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-386w-3w6q-9c53",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144405"
+    ],
+    "fixed": [
+     "4.2.12"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft_rw._storage:OsFiles._admit",
+     "filelock._soft_rw._storage:OsFiles._directory",
+     "filelock._soft_rw._storage:OsFiles.prepare",
+     "filelock._strict:_ensure_protocol_directory",
+     "filelock._unix:UnixFileLock._finalize_locked_fd",
+     "filelock._util:foreign_directory_owner"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "130a638c5bc4f488a2e4"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-57mc-wxv7-332q",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144339"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._windows:WindowsFileLock._acquire"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e77e9864a44a07ee22e0"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-5qxg-3g64-7g62",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Shared-directory entries delay read-write locks beyond timeout",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144338"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:_SWEPT_DATABASES",
+     "filelock._read_write:_connect_through_descriptor",
+     "filelock._read_write:_link_beside",
+     "filelock._read_write:_link_beside_on_windows",
+     "filelock._read_write:_link_prefix",
+     "filelock._read_write:_owner_is_gone",
+     "filelock._read_write:_remove_dead_links",
+     "filelock._read_write:_remove_link_directory",
+     "filelock._read_write:_sweep_links_of_the_dead"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "190a33fc99fdc5e9b41a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-69rv-9gxw-r2jh",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144351"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft:SoftFileLock._restore_claimed"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b707aa9b6c5fb6bca685"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6hxh-7x44-pwfg",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144389"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._util:_pinned_for_rename"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "aaded65151acc59d1289"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-6w8w-m5rc-xhvp",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144403"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:StrictSoftFileLock._acquire"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8eead09e5728c6ea1766"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-7mx6-8qvh-pvc4",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Linux overflow UID can admit attacker-owned lock trees",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144382"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "2905744a77b27088a46d"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8f2v-28m2-26xx",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144388"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:_probe_link_follow_symlinks"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "98dfa6305b553d899e71"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-8gxc-gmm5-cjc4",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Failed async release can unlock under a later holder",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144383"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._async_read_write:AsyncReadWriteLock._submit",
+     "filelock._soft_rw._async:AsyncSoftReadWriteLock._submit"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5d02eba799f048eaf85c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-c7vg-7rqj-fjhq",
+   "severity": "MEDIUM",
+   "message": "filelock 4.2.1: filelock: Untrusted lock waits can stall release of private async locks",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144340"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._async:_TaskOwners.__init__",
+     "filelock._async:_TaskOwners._admit",
+     "filelock._async:_TaskOwners._drop_holds_via",
+     "filelock._async:_TaskOwners._finish_transition",
+     "filelock._async:_TaskOwners._forget",
+     "filelock._async:_TaskOwners._notify",
+     "filelock._async:_TaskOwners._ticket",
+     "filelock._async:_TaskOwners.acquire",
+     "filelock._async_read_write:AsyncReadWriteLock.__init__",
+     "filelock._async_read_write:AsyncReadWriteLock._acquire",
+     "filelock._async_read_write:AsyncReadWriteLock._run_acquire",
+     "filelock._async_read_write:AsyncReadWriteLock.close"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "58f4e36448b013603551"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-cx2x-xp53-fq3w",
+   "severity": "MEDIUM",
+   "message": "filelock 4.2.1: filelock: Failed async lock construction disables fork resets for other locks",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144335"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._async_read_write:AsyncReadWriteLock.__init__"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "068120d3a7d29fcc9408"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f37p-fqrx-f498",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144392"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:_OccupantState",
+     "filelock._strict:_inspect_lock_path",
+     "filelock._strict:_open_record",
+     "filelock._strict:_open_sentinel",
+     "filelock._windows:_open_existing_without_oplock_wait",
+     "filelock._windows:open_read_without_oplock_wait"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "8a1e700dcd4354ebbeb1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-f65c-c2qh-wf3m",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144333"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._attempt_doorway",
+     "filelock._strict:StrictSoftFileLock.claims",
+     "filelock._strict:_list_claim_names",
+     "filelock._strict:_public_claim_names",
+     "filelock._strict:_read_claim_records",
+     "filelock._strict:_read_claims",
+     "filelock._strict:_read_existing_claims",
+     "filelock._strict:_reclaim_sentinel_private_records"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7cfe09bdc1b03897ed16"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fff3-xpx8-wvvv",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144394"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft_rw._storage:OsFiles.__init__",
+     "filelock._soft_rw._storage:OsFiles._admit",
+     "filelock._soft_rw._storage:OsFiles._directory",
+     "filelock._soft_rw._storage:OsFiles.prepare"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "5ac25c2adf6140155124"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-fmp2-7mgr-gp5h",
+   "severity": "MEDIUM",
+   "message": "filelock 4.2.1: filelock: Planted Windows path prevents private soft-lock recovery",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144334"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._identity:host_name"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "f116071a12f36938b6a8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gqj6-5294-r46r",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Strict soft lock can chmod unrelated directory",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144381"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:_ensure_claim_directory",
+     "filelock._strict:_ensure_protocol_directory",
+     "filelock._strict:_settle_directory_mode"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cc62d7877a92dd71c9b8"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-gvhc-qmqx-22pq",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: SoftFileLock recovery can admit two holders through a live break name",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144350"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft:SoftFileLock._stranded_candidates"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "513be690c6976138efc6"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-h4mc-mqxc-5vrm",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144384"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._identity:process_start_token"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0d753aad734e1796a76a"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-hjx8-83j4-9x3q",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144353"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:_connect",
+     "filelock._read_write:_connect_through_descriptor"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e3ba621c1e96ea01f3d9"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-j77v-qg7h-37qr",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: SoftReadWriteLock timeout overrun on growing generation log",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144387"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft_rw._protocol:GenerationLog.__init__",
+     "filelock._soft_rw._protocol:GenerationLog._probe",
+     "filelock._soft_rw._protocol:GenerationLog._read",
+     "filelock._soft_rw._protocol:GenerationLog.latest",
+     "filelock._soft_rw._protocol:Participant.leave"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cdcad8292a6f73fbf358"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jcf5-mpj4-xfg8",
+   "severity": "MEDIUM",
+   "message": "filelock 4.2.1: filelock: ReadWriteLock can remove unrelated empty directories",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144349"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:_remove_dead_links",
+     "filelock._read_write:_unlink_link_to"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "0703be32f95ac1db584c"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jcqr-c9r9-vgjh",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Read-only local account can stall strict lock acquisition on Windows",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144342"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:_reclaim_private_record"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "55f04ea65ec6fd93dbea"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-jw9g-h6rh-jp8v",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144393"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft_rw._storage:OsFiles.__init__",
+     "filelock._soft_rw._storage:OsFiles._admit",
+     "filelock._soft_rw._storage:OsFiles._directory",
+     "filelock._soft_rw._storage:OsFiles.prepare"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "cdb9bdaef853799008ec"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-q5j8-xrw5-8mhf",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Writable strict sentinel can admit a soft lock beside its holder",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144391"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._strict:_publish_record_in_directory"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "1c12b76e0c6f74b2a216"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qg3h-xpfc-449f",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Crafted lock database delays free ReadWriteLock acquisition",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144336"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:_bounded_schema"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "b57c4d28fb084b2cddc1"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-qhq2-c99f-cqjv",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: Read-only handles can strand strict lock claims on Windows",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144404"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._api:BaseFileLock._poll_until_acquired",
+     "filelock._api:BaseFileLock._reset_after_fork_in_child",
+     "filelock._api:FileLockContext",
+     "filelock._strict:StrictSoftFileLock._acquire",
+     "filelock._strict:StrictSoftFileLock._discard_doorway",
+     "filelock._strict:StrictSoftFileLock._discard_pending_doorways",
+     "filelock._strict:StrictSoftFileLock._release",
+     "filelock._strict:StrictSoftFileLock._release_abandoned_holds",
+     "filelock._strict:StrictSoftFileLock._unlink_owner_claims",
+     "filelock._strict:_ensure_claim_directory",
+     "filelock._strict:_pin_claim_directory",
+     "filelock._strict:_read_existing_claims"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "7f6eaba6693437312a24"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-v72p-9mx4-gh3c",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144352"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:_connect",
+     "filelock._read_write:_connect_through_descriptor",
+     "filelock._read_write:_raise_if_wal"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "e7f9b588222b48e2810b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-vggp-mrgc-7g8j",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: ReadWriteLock write holds overlap after WAL header race",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144385"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._read_write:ReadWriteLock._configure_and_begin"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "c59182e925ff15eb8c76"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-x3f4-g3q6-f985",
+   "severity": "LOW",
+   "message": "filelock 4.2.1: filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+   "path": "uv.lock",
+   "line": 852,
+   "snippet": "filelock==4.2.1",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-144386"
+    ],
+    "fixed": [
+     "4.3.0"
+    ],
+    "reason": "no path, but the app runs dynamic code at __init__.py:31 import of a computed name",
+    "symbols": [
+     "filelock._soft_rw._protocol:Participant._refresh_nonce",
+     "filelock._soft_rw._protocol:encode_holder",
+     "filelock._soft_rw._storage:OsFiles.overwrite"
+    ],
+    "package": "filelock",
+    "version": "4.2.1",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "a46f90139eb71667dfc5"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xcq7-p3pf-p88h",
+   "severity": "MEDIUM",
+   "message": "opentelemetry-api 1.37.0: OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+   "path": "uv.lock",
+   "line": 1578,
+   "snippet": "opentelemetry-api==1.37.0",
+   "reach": "possible",
+   "trace": [
+    "saleor.core.telemetry.trace:Tracer.extract_context -> opentelemetry.propagate:extract  [saleor/core/telemetry/trace.py:66]",
+    "opentelemetry.propagate:extract -> opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator.extract (dispatch)  [opentelemetry/propagate/__init__.py:101]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-114603"
+    ],
+    "fixed": [
+     "1.45.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator.extract",
+     "opentelemetry.trace.span:TraceState.from_header",
+     "opentelemetry.trace.span:_delimiter_pattern",
+     "opentelemetry.trace.span:_member_pattern"
+    ],
+    "package": "opentelemetry-api",
+    "version": "1.37.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "3d578eaabc85b6ac9e0e"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-mf5v-w3w3-f6cg",
+   "severity": "MEDIUM",
+   "message": "opentelemetry-api 1.37.0: OpenTelemetry Python API: Denial of service through quadratic-time traceparent parsing",
+   "path": "uv.lock",
+   "line": 1578,
+   "snippet": "opentelemetry-api==1.37.0",
+   "reach": "reachable",
+   "trace": [
+    "saleor.core.telemetry -> opentelemetry.sdk._configuration  [saleor/core/telemetry/__init__.py:9]",
+    "opentelemetry.sdk._configuration -> opentelemetry.sdk.metrics  [opentelemetry/sdk/_configuration/__init__.py:52]",
+    "opentelemetry.sdk.metrics -> opentelemetry.sdk.metrics._internal  [opentelemetry/sdk/metrics/__init__.py:16]",
+    "opentelemetry.sdk.metrics._internal -> opentelemetry.sdk.metrics._internal.measurement_consumer  [opentelemetry/sdk/metrics/_internal/__init__.py:57]",
+    "opentelemetry.sdk.metrics._internal.measurement_consumer -> opentelemetry.sdk.metrics._internal.metric_reader_storage  [opentelemetry/sdk/metrics/_internal/measurement_consumer.py:29]",
+    "opentelemetry.sdk.metrics._internal.metric_reader_storage -> opentelemetry.sdk.metrics._internal.view:View  [opentelemetry/sdk/metrics/_internal/metric_reader_storage.py:58]",
+    "opentelemetry.sdk.metrics._internal.view:View -> opentelemetry.sdk.metrics._internal.view:View.__init__  [opentelemetry/sdk/metrics/_internal/view.py:48]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-126360"
+    ],
+    "fixed": [
+     "1.45.2"
+    ],
+    "reason": "path found; symbols from fix commit",
+    "symbols": [
+     "opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator",
+     "opentelemetry.trace.propagation.tracecontext:TraceContextTextMapPropagator.extract",
+     "opentelemetry.sdk.metrics._internal._view_instrument_match:_ViewInstrumentMatch.__init__",
+     "opentelemetry.sdk.metrics._internal._view_instrument_match:_ViewInstrumentMatch.collect",
+     "opentelemetry.sdk.metrics._internal._view_instrument_match:_ViewInstrumentMatch.consume_measurement",
+     "opentelemetry.sdk.metrics._internal.export:InMemoryMetricReader.__init__",
+     "opentelemetry.sdk.metrics._internal.export:MetricReader.__init__",
+     "opentelemetry.sdk.metrics._internal.export:PeriodicExportingMetricReader.__init__",
+     "opentelemetry.sdk.metrics._internal.measurement_consumer:SynchronousMeasurementConsumer.__init__",
+     "opentelemetry.sdk.metrics._internal.metric_reader_storage:MetricReaderStorage.__init__",
+     "opentelemetry.sdk.metrics._internal.metric_reader_storage:MetricReaderStorage._get_or_init_view_instrument_match",
+     "opentelemetry.sdk.metrics._internal.metric_reader_storage:MetricReaderStorage._handle_view_instrument_match"
+    ],
+    "package": "opentelemetry-api",
+    "version": "1.37.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "58bc1bba3953e7fb0b9b"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-rr9w-vmjp-9cg9",
+   "severity": "MEDIUM",
+   "message": "pillow 13.0.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "path": "uv.lock",
+   "line": 1890,
+   "snippet": "pillow==13.0.0",
+   "reach": "unknown",
+   "trace": [],
+   "extra": {
+    "aliases": [
+     "CVE-2026-137940"
+    ],
+    "fixed": [],
+    "reason": "no affected-function data for this advisory",
+    "symbols": [],
+    "package": "pillow",
+    "version": "13.0.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "acd6446dfd1480a58125"
+  },
+  {
+   "scanner": "deps",
+   "rule_id": "GHSA-xmww-55xg-h3vc",
+   "severity": "MEDIUM",
+   "message": "sqlparse 0.6.0: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+   "path": "uv.lock",
+   "line": 2889,
+   "snippet": "sqlparse==0.6.0",
+   "reach": "possible",
+   "trace": [
+    "celery.bin.shell:_ipython_terminal -> IPython.terminal.interactiveshell:TerminalInteractiveShell.mainloop  [celery/bin/shell.py:56]",
+    "IPython.terminal.interactiveshell:TerminalInteractiveShell.mainloop -> IPython.terminal.interactiveshell:TerminalInteractiveShell.interact  [IPython/terminal/interactiveshell.py:1012]",
+    "IPython.terminal.interactiveshell:TerminalInteractiveShell.interact -> IPython.terminal.interactiveshell:TerminalInteractiveShell.prompt_for_code  [IPython/terminal/interactiveshell.py:997]",
+    "IPython.terminal.interactiveshell:TerminalInteractiveShell.prompt_for_code -> prompt_toolkit.shortcuts.prompt:PromptSession.prompt_async  [IPython/terminal/interactiveshell.py:942]",
+    "prompt_toolkit.shortcuts.prompt:PromptSession.prompt_async -> prompt_toolkit.application.application:Application.run_async  [prompt_toolkit/shortcuts/prompt.py:1252]",
+    "prompt_toolkit.application.application:Application.run_async -> prompt_toolkit.application.application:Application.reset  [prompt_toolkit/application/application.py:672]",
+    "prompt_toolkit.application.application:Application.reset -> prompt_toolkit.key_binding.key_processor:KeyProcessor.reset  [prompt_toolkit/application/application.py:425]",
+    "prompt_toolkit.key_binding.key_processor:KeyProcessor.reset -> sqlparse.filters.output:OutputPHPFilter._process (dispatch)  [prompt_toolkit/key_binding/key_processor.py:118]"
+   ],
+   "extra": {
+    "aliases": [
+     "CVE-2026-112307"
+    ],
+    "fixed": [
+     "0.6.1"
+    ],
+    "reason": "path depends on a call that can't be resolved; symbols from fix commit",
+    "symbols": [
+     "sqlparse.filters.output:OutputPHPFilter._process"
+    ],
+    "package": "sqlparse",
+    "version": "0.6.0",
+    "severity_known": true
+   },
+   "occurrence": 0,
+   "fingerprint": "9976a2b606ee1ad5d305"
+  }
+ ]
+}
