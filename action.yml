@@ -1,5 +1,5 @@
-name: Supply-Chain Security Gate
-description: Scan code, credentials and packages. Block a pull request only for what it adds, and list the rest in the Security tab.
+name: scgate Python security scanner
+description: Find injection, path traversal, missing login checks, secrets and reachable vulnerable packages. Blocks only what a pull request adds.
 author: Srivibhu
 branding: {icon: shield, color: blue}
 inputs:
@@ -23,9 +23,7 @@ runs:
     - shell: bash
       env: {ACTION: "${{ github.action_path }}"}
       run: |
-        pipx install semgrep==1.190.0
-        pipx install checkov
-        pipx install detect-secrets==1.5.0
+        pipx install checkov     # ships its own detect-secrets, so it can't share an environment
         python -m venv "$RUNNER_TEMP/scgate"
         "$RUNNER_TEMP/scgate/bin/pip" install -q "$ACTION"
     - id: decide

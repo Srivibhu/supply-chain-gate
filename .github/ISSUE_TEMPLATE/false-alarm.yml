@@ -1,0 +1,11 @@
+name: False alarm or missed bug
+description: scgate flagged safe code, or stayed quiet on unsafe code
+body:
+  - type: dropdown
+    attributes: {label: What happened, options: [It flagged safe code, It missed a problem]}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Smallest code that shows it, render: python}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Rule name, placeholder: flow-path-traversal}

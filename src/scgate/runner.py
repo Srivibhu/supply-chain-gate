@@ -5,6 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import guide
 from .config import Config
 from .deps import ecosystems
 from .deps import scan as deps_scan
@@ -48,6 +49,14 @@ def scan(root: Path, cfg: Config, cache: Path, advisory_db: list[Path] | None = 
         res.findings += [f for f in got if name in ("secrets", "deps") or not cfg.excluded(f.path)]
     ours = {(f.path, f.line) for f in res.findings if f.scanner in ("flow", "semgrep")}      # say each problem once
     res.findings = [f for f in res.findings if f.scanner != "bandit" or (f.path, f.line) not in ours]
+    flows: dict[tuple, int] = {}
+    for f in res.findings:
+        if f.scanner == "flow":
+            k = (f.path, f.line, guide.cwe(f))
+            flows[k] = max(flows.get(k, 0), f.severity)
+    # a rule that matches the same call adds nothing, unless it rates the problem higher
+    res.findings = [f for f in res.findings
+                    if f.scanner != "semgrep" or flows.get((f.path, f.line, guide.cwe(f)), -1) < f.severity]
     done = [s for s in cfg.scanners if not any(e.startswith(f"{s}: ") for e in res.errors)]
     res.stats["scanners"] = {s: sum(f.scanner == s and f.severity > 0 for f in res.findings) for s in done}
     number_occurrences(res.findings)

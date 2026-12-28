@@ -96,10 +96,15 @@ def test_same_line_is_reported_once(tree):
     root = tree({"a.py": "import pickle\ndef f(x):\n    return pickle.loads(x)\n"})
     got = scan(root, Config(scanners=["semgrep", "bandit"]), root / ".c").findings
     assert [f.scanner for f in got if f.line == 3] == ["semgrep"]
+    root = tree({"b.py": "import pickle\nfrom flask import Flask, request\napp = Flask(__name__)\n@app.route('/')\ndef f():\n"
+                         "    return pickle.loads(request.data)\n"}, "b")
+    got = scan(root, Config(scanners=["semgrep", "flow", "bandit"]), root / ".c").findings
+    assert [f.scanner for f in got if f.line == 6] == ["flow"]
 
 
 def test_missing_tool_is_an_error_not_a_pass(tree, monkeypatch):
     monkeypatch.setenv("PATH", "")
+    monkeypatch.setattr("sys.executable", "/nowhere/python")
     res = scan(tree({"a.py": "x=1"}), Config(scanners=["semgrep", "secrets"]), tree({}, "c"))
     assert len(res.errors) == 2 and "not installed" in res.errors[0]
 

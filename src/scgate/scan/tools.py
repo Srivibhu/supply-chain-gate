@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -22,10 +23,12 @@ class ScanError(RuntimeError):
 
 def _run(cmd: list[str], cwd: Path, ok: tuple[int, ...], timeout: int = 600) -> str:
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "GATE_"))}   # no tokens for tools
+    # pipx doesn't put the tools installed next to scgate on the PATH, so look there last
+    env["PATH"] = os.pathsep.join([env.get("PATH", os.defpath), str(Path(sys.executable).parent)])
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
     except FileNotFoundError as e:
-        raise ScanError(f"{cmd[0]} is not installed") from e
+        raise ScanError(f"{cmd[0]} is not installed. Run: pipx install {cmd[0]}") from e
     except subprocess.TimeoutExpired as e:
         raise ScanError(f"{cmd[0]} timed out after {timeout}s") from e
     if r.returncode not in ok:

@@ -50,3 +50,17 @@ jobs:
               --signer-workflow "$REPO/.github/workflows/release.yml" --source-ref "$REF" --deny-self-hosted-runners
           done
       - run: echo "Verified. Put the deploy command here."
+  publish:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: release, path: out}
+      - name: Create the GitHub release from the changelog
+        env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ github.ref_name }}"}
+        run: |
+          awk -v v="## ${TAG#v} " 'index($0, v) == 1 {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          gh release create "$TAG" --verify-tag --title "scgate $TAG" --notes-file notes.md $(find out -type f)
