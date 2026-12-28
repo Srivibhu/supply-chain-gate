@@ -97,7 +97,7 @@ def test_same_line_is_reported_once(tree):
     got = scan(root, Config(scanners=["semgrep", "bandit"]), root / ".c").findings
     assert [f.scanner for f in got if f.line == 3] == ["semgrep"]
     root = tree({"b.py": "import pickle\nfrom flask import Flask, request\napp = Flask(__name__)\n@app.route('/')\ndef f():\n"
-                         "    return pickle.loads(request.data)\n"}, "b")
+                         "    x = pickle.loads(request.data)\n"}, "b")
     got = scan(root, Config(scanners=["semgrep", "flow", "bandit"]), root / ".c").findings
     assert [f.scanner for f in got if f.line == 6] == ["flow"]
 
