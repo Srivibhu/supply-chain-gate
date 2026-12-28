@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Srivibhu/supply-chain-gate@v0.1.0
+      - uses: Srivibhu/supply-chain-gate@main
 ```
 
 Results appear on the pull request and in the repository's Security tab.
